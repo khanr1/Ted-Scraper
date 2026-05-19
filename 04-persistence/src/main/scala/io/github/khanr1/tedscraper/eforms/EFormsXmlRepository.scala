@@ -7,12 +7,13 @@ import cats.effect.Async
 import cats.syntax.all.*
 import fs2.Stream
 import fs2.io.file.{Files, Path}
+import org.typelevel.log4cats.Logger
 
 import io.github.khanr1.tedscraper.repositories.eforms.EFormsNoticeRepository
 
 object EFormsXmlRepository:
 
-  def make[F[_]: Async: Files](
+  def make[F[_]: Async: Files: Logger](
       path: String,
       parallelism: Int = Runtime.getRuntime.availableProcessors * 2
   ): EFormsNoticeRepository[F] =
@@ -28,14 +29,10 @@ object EFormsXmlRepository:
               notice.some.pure[F]
 
             case Left(ParseError.XmlLoadError(file, cause)) =>
-              Async[F]
-                .delay(System.err.println(s"[WARN] XML error in '$file': ${cause.getMessage}"))
-                .as(none[NoticeForm])
+              Logger[F].warn(cause)(s"XML error in '$file'").as(none[NoticeForm])
 
             case Left(err) =>
-              Async[F]
-                .delay(System.err.println(s"[WARN] ${err.message}"))
-                .as(none[NoticeForm])
+              Logger[F].warn(s"${p.fileName}: ${err.message}").as(none[NoticeForm])
           }
 
       def getAll: Stream[F, NoticeForm] =

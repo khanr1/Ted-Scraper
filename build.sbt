@@ -103,7 +103,8 @@ lazy val persistence =
     .settings(testDependencies)
     .settings(
       libraryDependencies ++= Seq(
-        Library.xml.value
+        Library.xml.value,
+        Library.log4cats
       )
     )
     .dependsOn(core % Cctt)

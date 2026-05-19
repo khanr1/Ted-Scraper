@@ -4,6 +4,7 @@ import cats.effect.Async
 import cats.syntax.all.*
 import fs2.Stream
 import fs2.io.file.{Files, Path}
+import org.typelevel.log4cats.Logger
 
 import scala.util.{Try, Using}
 import java.io.FileInputStream
@@ -31,7 +32,7 @@ object TedXmlRepository:
       }.getOrElse("")
       if sample.contains("<TED_EXPORT") then
         if sample.contains("VERSION=\"") then Some(TedFormat.R209) else Some(TedFormat.R208)
-      else if eformsRoots.exists(r => sample.contains(s"<$r ") || sample.contains(s"<$r>")) then
+      else if eformsRoots.exists(r => sample.contains(s"<$r") || sample.contains(s":$r")) then
         Some(TedFormat.EForms)
       else None
     }.toOption.flatten
@@ -42,7 +43,7 @@ object TedXmlRepository:
     * Format detection reads only the first 2 KB of each file (fast); full
     * parsing happens on demand in each repository's `getAll` stream.
     */
-  def make[F[_]: Async: Files](
+  def make[F[_]: Async: Files: Logger](
     path:        String,
     parallelism: Int = Runtime.getRuntime.availableProcessors * 2
   ): TedRepos[F] =
@@ -66,8 +67,7 @@ object TedXmlRepository:
                 .flatMap {
                   case Right(n)  => n.some.pure[F]
                   case Left(err) =>
-                    Async[F].delay(System.err.println(s"[WARN] r208 ${err.message}"))
-                      .as(none[r208.Notice])
+                    Logger[F].warn(s"r208 ${p.fileName}: ${err.message}").as(none[r208.Notice])
                 }
             }
             .unNone,
@@ -80,8 +80,7 @@ object TedXmlRepository:
                 .flatMap {
                   case Right(n)  => n.some.pure[F]
                   case Left(err) =>
-                    Async[F].delay(System.err.println(s"[WARN] r209 ${err.message}"))
-                      .as(none[r209.Notice])
+                    Logger[F].warn(s"r209 ${p.fileName}: ${err.message}").as(none[r209.Notice])
                 }
             }
             .unNone,
@@ -94,8 +93,7 @@ object TedXmlRepository:
                 .flatMap {
                   case Right(n)  => n.some.pure[F]
                   case Left(err) =>
-                    Async[F].delay(System.err.println(s"[WARN] eforms ${err.message}"))
-                      .as(none[eforms.NoticeForm])
+                    Logger[F].warn(s"eforms ${p.fileName}: ${err.message}").as(none[eforms.NoticeForm])
                 }
             }
             .unNone

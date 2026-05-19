@@ -4,19 +4,21 @@ package io.github.khanr1.tedscraper.eforms
 // Fields: BT-701(noticeId), OPT-002(sdkVersion), BT-04(contractFolderId),
 //         BT-05(a)(issueDate), BT-05(b)(issueTime), BT-02(noticeTypeCode),
 //         BT-702(a)(language), BT-01(regulatoryDomain), BT-757(versionId)
+//         OPP-010(noticePublicationId), OPP-011(gazetteId), OPP-012(publicationDate)
 
 final case class NoticeMetadata(
   noticeId: NoticeId,
   sdkVersion: SdkVersion,
   contractFolderId: Option[ContractFolderId],
-  issueDate: Option[DateString],
+  issueDate: Option[DateString],           // BT-05(a): dispatch date (sent to TED)
   issueTime: Option[TimeString],
   noticeTypeCode: NoticeSubtypeCode,
   language: Option[PlainText],
   regulatoryDomain: Option[PlainText],
   versionId: Option[PlainText],
-  noticePublicationId: Option[PlainText], // efac:Publication/efbc:NoticePublicationID[@schemeName='ojs-notice-id']
-  gazetteId: Option[PlainText]            // efac:Publication/efbc:GazetteID[@schemeName='ojs-id']
+  noticePublicationId: Option[PlainText],  // OPP-010: efac:Publication/efbc:NoticePublicationID[@schemeName='ojs-notice-id']
+  gazetteId: Option[PlainText],            // OPP-011: efac:Publication/efbc:GazetteID[@schemeName='ojs-id']
+  publicationDate: Option[DateString]      // OPP-012: efac:Publication/efbc:PublicationDate (OJ print date)
 )
 
 // ── ND-ContractingParty / ND-Buyer → BuyerRef ────────────────────────────────
@@ -68,6 +70,7 @@ final case class Organization(
 // ── ND-LotProcurementScope → LotScope ─────────────────────────────────────────
 // Fields: BT-21(lotTitle), BT-24(lotDescription), BT-23(contractNature),
 //         BT-22(mainCpvCode), BT-300(additionalInfo), NUTS from RealizedLocation
+//         BT-27(estimatedValue/estimatedCurrency): cac:RequestedTenderTotal/cbc:EstimatedOverallContractAmount
 
 final case class LotScope(
   lotTitle: Option[PlainText],
@@ -75,7 +78,9 @@ final case class LotScope(
   contractNature: Option[ContractNature],
   mainCpvCode: Option[CpvCode],
   additionalInfo: Option[PlainText],
-  nutsCode: List[NutsCode]
+  nutsCode: List[NutsCode],
+  estimatedValue: Option[Amount],
+  estimatedCurrency: Option[PlainText]
 )
 
 // ── ND-LotTenderingProcess → LotProcess ───────────────────────────────────────

@@ -108,6 +108,9 @@ object EFormsXmlParser:
       val gazId  = child(pub, EFBC, "GazetteID")
                      .headOption.map(_.text.trim).filter(_.nonEmpty)
                      .map(PlainText.unsafe)
+      val pubDate = child(pub, EFBC, "PublicationDate")
+                     .headOption.map(_.text.trim).filter(_.nonEmpty)
+                     .flatMap(d => DateString.from(d).toOption)
 
       NoticeMetadata(
         noticeId            = noticeId,
@@ -120,7 +123,8 @@ object EFormsXmlParser:
         regulatoryDomain    = Option(regRaw).filter(_.nonEmpty).map(PlainText.unsafe),
         versionId           = Option(verRaw).filter(_.nonEmpty).map(PlainText.unsafe),
         noticePublicationId = pubId,
-        gazetteId           = gazId
+        gazetteId           = gazId,
+        publicationDate     = pubDate
       )
 
   // ── ND-ContractingParty / ND-Buyer → BuyerRef ────────────────────────────────
@@ -235,7 +239,14 @@ object EFormsXmlParser:
       .flatMap(n => NutsCode.from(n.text.trim).toOption)
       .toList
 
-    LotScope(title, desc, contractNature, cpvCode, addl, nuts)
+    val estNode     = child(pSeq, CAC, "RequestedTenderTotal")
+    val estAmtNode  = child(estNode, CBC, "EstimatedOverallContractAmount").headOption
+    val estValue    = estAmtNode.map(_.text.trim).filter(_.nonEmpty)
+                       .flatMap(s => scala.util.Try(s.toDouble).toOption)
+                       .flatMap(Amount.from(_).toOption)
+    val estCurrency = estAmtNode.map(_ \@ "currencyID").filter(_.nonEmpty).map(PlainText.unsafe)
+
+    LotScope(title, desc, contractNature, cpvCode, addl, nuts, estValue, estCurrency)
 
   // ── ND-LotTenderingProcess → LotProcess ───────────────────────────────────────
 

@@ -1,6 +1,8 @@
 package io.github.khanr1.tedscraper
 
 import cats.effect.IO
+import org.typelevel.log4cats.Logger
+import org.typelevel.log4cats.noop.NoOpLogger
 import weaver.*
 
 import java.io.File
@@ -9,6 +11,8 @@ import java.nio.file.Files as JFiles
 import io.github.khanr1.tedscraper.services.TedNoticeService
 
 object TedXmlRepositorySuite extends SimpleIOSuite:
+
+  private given Logger[IO] = NoOpLogger[IO]
 
   private lazy val projectRoot: File =
     var dir = new File(".").getAbsoluteFile

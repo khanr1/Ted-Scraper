@@ -148,7 +148,9 @@ object r209Services:
       case None => row.copy(
         awardContractNumber = item.contractNo.fold("")(_.value),
         awardContractTitle  = item.title.fold("")(_.value),
-        lotNumber           = item.lotNo.fold("")(_.value)
+        lotNumber           = item.lotNo.fold("")(_.value),
+        totalFinalValue     = "",
+        totalFinalCurrency  = ""
       )
       case Some(a) =>
         val winner = a.contractors.headOption.map(_.address)

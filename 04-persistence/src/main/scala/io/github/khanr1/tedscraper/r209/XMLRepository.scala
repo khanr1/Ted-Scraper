@@ -7,10 +7,11 @@ import cats.effect.Async
 import cats.syntax.all.*
 import fs2.Stream
 import fs2.io.file.{Files, Path}
+import org.typelevel.log4cats.Logger
 
 object XMLRepository:
 
-  def make[F[_]: Async: Files](
+  def make[F[_]: Async: Files: Logger](
       path: String,
       parallelism: Int = Runtime.getRuntime.availableProcessors * 2
   ): repositories.r209.NoticeRepository[F] =
@@ -24,13 +25,9 @@ object XMLRepository:
           .flatMap {
             case Right(notice) => notice.some.pure[F]
             case Left(ParseError.XmlError(file, cause)) =>
-              Async[F]
-                .delay(System.err.println(s"[WARN] XML error in '$file': ${cause.getMessage}"))
-                .as(none[Notice])
+              Logger[F].warn(cause)(s"XML error in '$file'").as(none[Notice])
             case Left(err) =>
-              Async[F]
-                .delay(System.err.println(s"[WARN] ${err.message}"))
-                .as(none[Notice])
+              Logger[F].warn(s"${p.fileName}: ${err.message}").as(none[Notice])
           }
 
       def getAll: Stream[F, Notice] =

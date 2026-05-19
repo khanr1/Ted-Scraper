@@ -10,8 +10,9 @@ import io.github.khanr1.tedscraper.repositories.eforms.EFormsNoticeRepository
 import io.github.khanr1.tedscraper.services.r208.r208Services
 import io.github.khanr1.tedscraper.services.r209.r209Services
 import io.github.khanr1.tedscraper.services.eforms.EFormsNoticeService
+import cats.Monad
 
-trait TedNoticeService[F[_]]:
+trait TedNoticeService[F[_]:Monad]:
   def toCSV: Stream[F, String]
 
 object TedNoticeService:

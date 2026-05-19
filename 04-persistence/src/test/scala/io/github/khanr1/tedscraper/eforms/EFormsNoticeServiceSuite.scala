@@ -23,7 +23,8 @@ object EFormsNoticeServiceSuite extends SimpleIOSuite:
       regulatoryDomain    = None,
       versionId           = None,
       noticePublicationId = None,
-      gazetteId           = None
+      gazetteId           = None,
+      publicationDate     = None
     )
 
   private def notice(

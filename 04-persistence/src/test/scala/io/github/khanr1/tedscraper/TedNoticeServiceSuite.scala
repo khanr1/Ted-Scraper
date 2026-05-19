@@ -2,6 +2,8 @@ package io.github.khanr1.tedscraper
 
 import cats.effect.IO
 import fs2.Stream
+import org.typelevel.log4cats.Logger
+import org.typelevel.log4cats.noop.NoOpLogger
 import weaver.*
 
 import java.io.File
@@ -16,6 +18,8 @@ import io.github.khanr1.tedscraper.repositories.r209.{NoticeRepository as R209Re
 import io.github.khanr1.tedscraper.eforms.NoticeForm
 
 object TedNoticeServiceSuite extends SimpleIOSuite:
+
+  private given Logger[IO] = NoOpLogger[IO]
 
   // ── Stub repositories (all empty) ─────────────────────────────────────────
 

@@ -86,6 +86,31 @@ object EFormsNoticeService:
 
   // ── Field helpers ────────────────────────────────────────────────────────────
 
+  // ISO 3166-1 alpha-3 → alpha-2 for ca_country / winner_country
+  private val alpha3to2: Map[String, String] = Map(
+    "AUT" -> "AT", "BEL" -> "BE", "BGR" -> "BG", "HRV" -> "HR",
+    "CYP" -> "CY", "CZE" -> "CZ", "DNK" -> "DK", "EST" -> "EE",
+    "FIN" -> "FI", "FRA" -> "FR", "DEU" -> "DE", "GRC" -> "GR",
+    "HUN" -> "HU", "IRL" -> "IE", "ITA" -> "IT", "LVA" -> "LV",
+    "LTU" -> "LT", "LUX" -> "LU", "MLT" -> "MT", "NLD" -> "NL",
+    "POL" -> "PL", "PRT" -> "PT", "ROU" -> "RO", "SVK" -> "SK",
+    "SVN" -> "SI", "ESP" -> "ES", "SWE" -> "SE",
+    "GBR" -> "GB", "NOR" -> "NO", "CHE" -> "CH", "ISL" -> "IS",
+    "LIE" -> "LI", "TUR" -> "TR", "MKD" -> "MK", "SRB" -> "RS",
+    "ALB" -> "AL", "BIH" -> "BA", "MNE" -> "ME", "XKX" -> "XK",
+    "UKR" -> "UA", "GEO" -> "GE", "ARM" -> "AM", "AZE" -> "AZ",
+    "BLR" -> "BY", "MDA" -> "MD", "RUS" -> "RU", "TUN" -> "TN",
+    "MAR" -> "MA", "EGY" -> "EG", "ISR" -> "IL", "JOR" -> "JO",
+    "USA" -> "US", "CAN" -> "CA", "JPN" -> "JP", "CHN" -> "CN",
+    "AUS" -> "AU", "BRA" -> "BR", "IND" -> "IN", "KOR" -> "KR"
+  )
+  private def toAlpha2(s: String): String = alpha3to2.getOrElse(s, s)
+
+  // Format Amount as integer when the fractional part is zero (321000.0 → 321000)
+  private def fmtAmount(a: Amount): String =
+    val d = a.value
+    if d == d.toLong then d.toLong.toString else d.toString
+
   // Build the OJ reference string from GazetteID ("NNN/YYYY") + NoticePublicationID ("NNNNNNNN-YYYY").
   // Produces "YYYY/S NNN-NNNNNN" matching the traditional TED format; falls back to NoticePublicationID alone.
   private def ojRef(meta: NoticeMetadata): String =
@@ -152,7 +177,7 @@ object EFormsNoticeService:
     val buyerOrg   = firstBuyer.flatMap(b => orgMap.get(b.organizationRef))
     val caName     = buyerOrg.flatMap(_.company.name).map(_.value).getOrElse("")
     val caTown     = buyerOrg.flatMap(_.company.address).flatMap(_.city).map(_.value).getOrElse("")
-    val caCountry  = buyerOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse("")
+    val caCountry  = toAlpha2(buyerOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse(""))
     val authType   = firstBuyer.flatMap(_.legalType).map(_.toString).getOrElse("")
 
     // Procedure-level scope (ND-ProcedureProcurementScope)
@@ -172,13 +197,19 @@ object EFormsNoticeService:
                              .orElse(n.lots.headOption.flatMap(_.scope.mainCpvCode).map(_.value))
                              .getOrElse("")
 
+    // Estimated value: procedure scope first, fall back to first lot
+    val procEstValue    = procScope.flatMap(_.estimatedValue)
+                           .orElse(n.lots.headOption.flatMap(_.scope.estimatedValue))
+    val procEstCurrency = procScope.flatMap(_.estimatedCurrency)
+                           .orElse(n.lots.headOption.flatMap(_.scope.estimatedCurrency))
+
     // Notice-level base row
     val baseRow = Row(
       schemaVersion  = meta.sdkVersion.value,
       noticeOjId     = ojRef(meta),
       noticeType     = noticeTypeLabel(nf),
-      publicationDate= meta.issueDate.map(_.value).getOrElse(""),
-      dispatchDate   = "",   // efbc:TransmissionDate — not in current domain
+      publicationDate= meta.publicationDate.map(_.value).getOrElse(""),
+      dispatchDate   = meta.issueDate.map(_.value).getOrElse(""),
       caName         = caName,
       caTown         = caTown,
       caCountry      = caCountry,
@@ -187,12 +218,14 @@ object EFormsNoticeService:
       contractTitle  = procTitle,
       shortDescription = procDesc,
       cpvCode        = procCpv,
-      cpvAdditional  = "",  // AdditionalCommodityClassification — not parsed
+      cpvAdditional  = "",  // BT-26 — not parsed
       procedureType  = procedureTypeLabel(n.procedureCode),
       awardCriteriaSummary = "", // BT-539 — not parsed
       procJustification    = n.procedureJustification.map(_.value).getOrElse(""),
+      estimatedValue       = procEstValue.map(fmtAmount).getOrElse(""),
+      estimatedCurrency    = procEstCurrency.map(_.value).getOrElse(""),
       refNoticeNumber      = "", // not parsed
-      relatesToEuProject   = ""  // not parsed
+      relatesToEuProject   = ""  // BT-6165 — not parsed
     )
 
     // Index maps for result section lookups
@@ -207,7 +240,7 @@ object EFormsNoticeService:
       case Some(nr) if nr.lotResults.isEmpty =>
         // CAN with no lot results: one row with notice totals
         List(baseRow.copy(
-          totalFinalValue   = nr.totalAmount.map(_.value.toString).getOrElse(""),
+          totalFinalValue   = nr.totalAmount.map(fmtAmount).getOrElse(""),
           totalFinalCurrency= nr.currency.map(_.value).getOrElse("")
         ).toCsvLine)
 
@@ -219,8 +252,8 @@ object EFormsNoticeService:
         nr.lotResults.map { lr =>
           val lot      = lr.lotRef.flatMap(lotMap.get)
           val scope    = lot.map(_.scope)
-          val tender   = lr.tenderRef.flatMap(tenderMap.get)
           val contract = lr.contractRef.flatMap(contractMap.get)
+          val tender   = contract.flatMap(_.tenderRef).flatMap(tenderMap.get)
           val tp       = tender.flatMap(_.tenderingPartyRef).flatMap(tpMap.get)
           val winOrg   = tp.flatMap(_.tendererOrgRefs.headOption).flatMap(orgMap.get)
 
@@ -232,7 +265,7 @@ object EFormsNoticeService:
           val wName    = tp.flatMap(_.name).map(_.value)
                            .orElse(winOrg.flatMap(_.company.name).map(_.value)).getOrElse("")
           val wTown    = winOrg.flatMap(_.company.address).flatMap(_.city).map(_.value).getOrElse("")
-          val wCountry = winOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse("")
+          val wCountry = toAlpha2(winOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse(""))
 
           baseRow.copy(
             nutsCode           = nutsCode,
@@ -243,8 +276,8 @@ object EFormsNoticeService:
             lotDescription     = scope.flatMap(_.lotDescription).map(_.value).getOrElse(""),
             lotCpv             = lotCpv,
             awardDate          = contract.flatMap(_.awardDate).map(_.value).getOrElse(""),
-            totalFinalValue    = tender.flatMap(_.payableAmount).map(_.value.toString)
-                                   .orElse(nr.totalAmount.map(_.value.toString)).getOrElse(""),
+            totalFinalValue    = tender.flatMap(_.payableAmount).map(fmtAmount)
+                                   .orElse(nr.totalAmount.map(fmtAmount)).getOrElse(""),
             totalFinalCurrency = tender.flatMap(_.currency).map(_.value)
                                    .orElse(nr.currency.map(_.value)).getOrElse(""),
             offersReceived     = lr.offersReceived.fold("")(_.toString),
