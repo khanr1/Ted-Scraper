@@ -187,7 +187,7 @@ object EFormsNoticeServiceSuite extends SimpleIOSuite:
 
   test("ca_name containing a comma is double-quoted in CSV output") {
     val orgId = OrganizationId.unsafe("org-comma")
-    val co    = Company(orgId, Some(PlainText.unsafe("Acme, Inc.")), None, None, None, None, None)
+    val co    = Company(orgId, LocalizedText(List("" -> PlainText.unsafe("Acme, Inc."))), None, None, None, None, None)
     val org   = Organization(co, None, None, None, None, None)
     val n     = notice("n-comma", "pin-buyer", buyers = List(BuyerRef(orgId, None, None)), orgs = List(org))
     val svc   = EFormsNoticeService.make[IO](repo())
@@ -198,7 +198,7 @@ object EFormsNoticeServiceSuite extends SimpleIOSuite:
 
   test("ca_name containing a double-quote uses doubled-quote escaping") {
     val orgId = OrganizationId.unsafe("org-quote")
-    val co    = Company(orgId, Some(PlainText.unsafe("Acme \"Best\" Ltd")), None, None, None, None, None)
+    val co    = Company(orgId, LocalizedText(List("" -> PlainText.unsafe("Acme \"Best\" Ltd"))), None, None, None, None, None)
     val org   = Organization(co, None, None, None, None, None)
     val n     = notice("n-quote", "pin-buyer", buyers = List(BuyerRef(orgId, None, None)), orgs = List(org))
     val svc   = EFormsNoticeService.make[IO](repo())

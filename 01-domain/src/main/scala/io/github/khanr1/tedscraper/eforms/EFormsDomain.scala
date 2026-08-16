@@ -46,7 +46,7 @@ final case class CompanyAddress(
 
 final case class Company(
   organizationId: OrganizationId,
-  name: Option[PlainText],
+  name: LocalizedText, // BT-500, repeats once per language
   website: Option[UrlString],
   endpoint: Option[UrlString],
   address: Option[CompanyAddress],
@@ -73,8 +73,8 @@ final case class Organization(
 //         BT-27(estimatedValue/estimatedCurrency): cac:RequestedTenderTotal/cbc:EstimatedOverallContractAmount
 
 final case class LotScope(
-  lotTitle: Option[PlainText],
-  lotDescription: Option[PlainText],
+  lotTitle: LocalizedText, // BT-21, repeats once per language
+  lotDescription: LocalizedText, // BT-24, repeats once per language
   contractNature: Option[ContractNature],
   mainCpvCode: Option[CpvCode],
   additionalInfo: Option[PlainText],
@@ -125,7 +125,7 @@ final case class Part(
 
 final case class TenderingParty(
   tenderingPartyId: TenderingPartyId,
-  name: Option[PlainText],
+  name: LocalizedText, // OPT-211, repeats once per language
   tendererOrgRefs: List[OrganizationId]
 )
 
@@ -136,7 +136,7 @@ final case class TenderingParty(
 
 final case class SettledContract(
   contractId: ContractId,
-  title: Option[PlainText],
+  title: LocalizedText, // BT-721, repeats once per language
   issueDate: Option[DateString],
   awardDate: Option[DateString],
   contractReference: Option[PlainText],

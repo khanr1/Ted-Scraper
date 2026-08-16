@@ -86,6 +86,14 @@ object PlainText:
   def unsafe(s: String): PlainText                 = s
   extension (v: PlainText) def value: String       = v
 
+// A text value that repeats once per language in the source XML (e.g. sibling
+// cbc:Name[@languageID] elements for the same BT field). The parser preserves every
+// variant it finds, in document order; picking a single language to display/export is
+// a service-layer decision, not a parsing decision.
+final case class LocalizedText(values: List[(String, PlainText)]) // (languageID, text)
+object LocalizedText:
+  val empty: LocalizedText = LocalizedText(Nil)
+
 object CodeValue:
   def from(s: String): Either[String, CodeValue]   = nonEmpty(s, "CodeValue")
   def unsafe(s: String): CodeValue                 = s

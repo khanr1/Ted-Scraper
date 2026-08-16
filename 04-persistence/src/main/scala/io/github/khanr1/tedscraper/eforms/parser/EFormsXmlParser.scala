@@ -35,6 +35,18 @@ object EFormsXmlParser:
     val v = txt(n, ns, local)
     if v.isEmpty then None else Some(v)
 
+  /** Every matching child's text, paired with its languageID attribute ("" if absent).
+   *  Some fields (e.g. cbc:Name, cbc:Description) repeat once per language as sibling
+   *  elements — this preserves all of them; picking a single language is a service-layer
+   *  decision, not a parsing decision. */
+  private def localized(n: NodeSeq, ns: String, local: String): LocalizedText =
+    LocalizedText(
+      child(n, ns, local).toList
+        .map(e => (e \@ "languageID", norm(e.text)))
+        .filter(_._2.nonEmpty)
+        .map { case (lang, text) => lang -> PlainText.unsafe(text) }
+    )
+
   /** Attribute value by name on the first node in n. */
   private def atr(n: NodeSeq, attrName: String): String =
     n.headOption.map(_ \@ attrName).getOrElse("")
@@ -174,7 +186,7 @@ object EFormsXmlParser:
     requireNonEmpty(idRaw, "OPT-200/cbc:ID", "ND-Company")
       .map(OrganizationId.unsafe)
       .map { orgId =>
-        val name    = opt(child(company, CAC, "PartyName"), CBC, "Name").map(PlainText.unsafe)
+        val name    = localized(child(company, CAC, "PartyName"), CBC, "Name")
         val website = opt(company, CBC, "WebsiteURI").map(UrlString.unsafe)
         val endpoint= opt(company, CBC, "EndpointID").map(UrlString.unsafe)
         val contact = child(company, CAC, "Contact")
@@ -205,8 +217,8 @@ object EFormsXmlParser:
 
   private def parseLotScope(project: Node): LotScope =
     val pSeq = NodeSeq.fromSeq(Seq(project))
-    val title = opt(pSeq, CBC, "Name").map(PlainText.unsafe)
-    val desc  = opt(pSeq, CBC, "Description").map(PlainText.unsafe)
+    val title = localized(pSeq, CBC, "Name")
+    val desc  = localized(pSeq, CBC, "Description")
     val addl  = opt(pSeq, CBC, "Note").map(PlainText.unsafe)
 
     val contractNatureRaw =
@@ -310,7 +322,7 @@ object EFormsXmlParser:
     requireNonEmpty(idRaw, "OPT-316/cbc:ID[@schemeName='contract']", "ND-SettledContract")
       .map(ContractId.unsafe)
       .map { contractId =>
-        val title      = opt(scSeq, CBC, "Title").map(PlainText.unsafe)
+        val title      = localized(scSeq, CBC, "Title")
         val issueDate  = opt(scSeq, CBC, "IssueDate").flatMap(d => DateString.from(d).toOption)
         val awardDate  = opt(scSeq, CBC, "AwardDate").flatMap(d => DateString.from(d).toOption)
         val contractRef= opt(child(scSeq, EFAC, "ContractReference"), CBC, "ID").map(PlainText.unsafe)
@@ -356,7 +368,7 @@ object EFormsXmlParser:
     requireNonEmpty(idRaw, "OPT-210/cbc:ID[@schemeName='tendering-party']", "ND-TenderingParty")
       .map(TenderingPartyId.unsafe)
       .map { tpId =>
-        val name       = opt(tpSeq, CBC, "Name").map(PlainText.unsafe)
+        val name       = localized(tpSeq, CBC, "Name")
         val tenderers  = child(tpSeq, EFAC, "Tenderer")
                            .flatMap(t => child(NodeSeq.fromSeq(Seq(t)), CBC, "ID"))
                            .map(_.text.trim).filter(_.nonEmpty).map(OrganizationId.unsafe).toList

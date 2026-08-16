@@ -110,6 +110,13 @@ object r209Services:
     case Some(ProcedureType2014.AwardWithoutPublication) => "Award without Publication"
     case Some(ProcedureType2014.Unknown(raw))            => raw
 
+  // Normalize a date string to YYYY-MM-DD: DATE_CONCLUSION_CONTRACT is documented as
+  // "YYYY-MM-DD or YYYYMMDD" depending on the source notice — the raw text is passed
+  // through unconverted by the parser, so normalize it here.
+  private def isoDatePart(s: String): String =
+    if s.matches("""\d{8}""") then s"${s.take(4)}-${s.slice(4, 6)}-${s.slice(6, 8)}"
+    else s
+
   private def awardCriteriaStr(criteria: Option[AwardCriteria]): String =
     criteria match
       case None                                   => ""
@@ -158,7 +165,7 @@ object r209Services:
           lotNumber           = item.lotNo.fold("")(_.value),
           awardContractNumber = item.contractNo.fold("")(_.value),
           awardContractTitle  = item.title.fold("")(_.value),
-          awardDate           = a.dateConclusion.getOrElse(""),
+          awardDate           = a.dateConclusion.map(isoDatePart).getOrElse(""),
           totalFinalValue     = valStr(a.valTotal.orElse(a.valRangeLow)),
           totalFinalCurrency  = curStr(a.valTotalCurrency.orElse(a.valRangeCurrency)),
           offersReceived      = a.tendersReceived.fold("")(_.toString),
@@ -173,8 +180,13 @@ object r209Services:
 
   // ── Top-level dispatch ──────────────────────────────────────────────────────
 
+  // The XML repeats the whole notice once per language (sibling FORM_SECTION children).
+  // Emit rows for a single language only: prefer English, else whichever comes first.
+  private def selectForm(forms: List[FormBody]): Option[FormBody] =
+    forms.find(_.meta.language == Language.EN).orElse(forms.headOption)
+
   private def noticeToRows(n: r209.Notice): List[String] =
-    n.formSection.forms.flatMap(formToRows(n, _))
+    selectForm(n.formSection.forms).toList.flatMap(formToRows(n, _))
 
   private def formToRows(n: r209.Notice, fb: FormBody): List[String] = fb match
     case f: F01PriorInfo2014               => f01Rows(n, f)

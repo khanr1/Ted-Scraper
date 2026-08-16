@@ -4,7 +4,12 @@ import io.github.khanr1.tedscraper.common.FormMeta
 
 // ── sealed trait ──────────────────────────────────────────────────────────────
 
-sealed trait FormBody
+// Every notice's whole content is repeated once per language as sibling FORM_SECTION
+// children (each an independent copy of the same F0X form). `meta.language` exposes
+// which one a given FormBody is, so callers can pick a single preferred-language copy
+// instead of rendering every language's copy as separate output.
+sealed trait FormBody:
+  def meta: FormMeta
 
 // ── F01_2014 — Prior Information Notice ──────────────────────────────────────
 // XSD: 6 sections: LEGAL_BASIS, NOTICE, CONTRACTING_BODY, OBJECT_CONTRACT(×100),

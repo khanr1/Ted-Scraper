@@ -111,6 +111,18 @@ object EFormsNoticeService:
     val d = a.value
     if d == d.toLong then d.toLong.toString else d.toString
 
+  // Normalize a date string to YYYY-MM-DD: yyyymmdd -> ISO, or strip a trailing
+  // time/timezone suffix off an already-ISO string (e.g. "2024-10-04+00:00" -> "2024-10-04").
+  private def isoDatePart(s: String): String =
+    if s.matches("""\d{8}""") then s"${s.take(4)}-${s.slice(4, 6)}-${s.slice(6, 8)}"
+    else if s.length >= 10 && s.charAt(4) == '-' && s.charAt(7) == '-' then s.take(10)
+    else s
+
+  // Policy: when a field repeats once per language (LocalizedText), prefer English;
+  // otherwise keep whichever language appears first in the source XML.
+  private def preferred(lt: LocalizedText): Option[PlainText] =
+    lt.values.find(_._1 == "ENG").orElse(lt.values.headOption).map(_._2)
+
   // Build the OJ reference string from GazetteID ("NNN/YYYY") + NoticePublicationID ("NNNNNNNN-YYYY").
   // Produces "YYYY/S NNN-NNNNNN" matching the traditional TED format; falls back to NoticePublicationID alone.
   private def ojRef(meta: NoticeMetadata): String =
@@ -175,7 +187,7 @@ object EFormsNoticeService:
     // Buyer: first buyer → look up org
     val firstBuyer = n.buyers.headOption
     val buyerOrg   = firstBuyer.flatMap(b => orgMap.get(b.organizationRef))
-    val caName     = buyerOrg.flatMap(_.company.name).map(_.value).getOrElse("")
+    val caName     = buyerOrg.flatMap(o => preferred(o.company.name)).map(_.value).getOrElse("")
     val caTown     = buyerOrg.flatMap(_.company.address).flatMap(_.city).map(_.value).getOrElse("")
     val caCountry  = toAlpha2(buyerOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse(""))
     val authType   = firstBuyer.flatMap(_.legalType).map(_.toString).getOrElse("")
@@ -187,12 +199,12 @@ object EFormsNoticeService:
     val procContractType = procScope.flatMap(_.contractNature)
                              .orElse(n.lots.headOption.flatMap(_.scope.contractNature))
                              .map(_.toString).getOrElse("")
-    val procTitle        = procScope.flatMap(_.lotTitle).map(_.value)
-                             .orElse(n.lots.headOption.flatMap(_.scope.lotTitle).map(_.value))
-                             .getOrElse("")
-    val procDesc         = procScope.flatMap(_.lotDescription).map(_.value)
-                             .orElse(n.lots.headOption.flatMap(_.scope.lotDescription).map(_.value))
-                             .getOrElse("")
+    val procTitle        = procScope.flatMap(s => preferred(s.lotTitle))
+                             .orElse(n.lots.headOption.flatMap(l => preferred(l.scope.lotTitle)))
+                             .map(_.value).getOrElse("")
+    val procDesc         = procScope.flatMap(s => preferred(s.lotDescription))
+                             .orElse(n.lots.headOption.flatMap(l => preferred(l.scope.lotDescription)))
+                             .map(_.value).getOrElse("")
     val procCpv          = procScope.flatMap(_.mainCpvCode).map(_.value)
                              .orElse(n.lots.headOption.flatMap(_.scope.mainCpvCode).map(_.value))
                              .getOrElse("")
@@ -208,8 +220,8 @@ object EFormsNoticeService:
       schemaVersion  = meta.sdkVersion.value,
       noticeOjId     = ojRef(meta),
       noticeType     = noticeTypeLabel(nf),
-      publicationDate= meta.publicationDate.map(_.value).getOrElse(""),
-      dispatchDate   = meta.issueDate.map(_.value).getOrElse(""),
+      publicationDate= meta.publicationDate.map(_.value).map(isoDatePart).getOrElse(""),
+      dispatchDate   = meta.issueDate.map(_.value).map(isoDatePart).getOrElse(""),
       caName         = caName,
       caTown         = caTown,
       caCountry      = caCountry,
@@ -262,8 +274,8 @@ object EFormsNoticeService:
           val nutsCode = scope.map(_.nutsCode.map(_.value).mkString(";")).getOrElse("")
 
           // Winner info: prefer TenderingParty.name, fall back to winner org
-          val wName    = tp.flatMap(_.name).map(_.value)
-                           .orElse(winOrg.flatMap(_.company.name).map(_.value)).getOrElse("")
+          val wName    = tp.flatMap(t => preferred(t.name))
+                           .orElse(winOrg.flatMap(o => preferred(o.company.name))).map(_.value).getOrElse("")
           val wTown    = winOrg.flatMap(_.company.address).flatMap(_.city).map(_.value).getOrElse("")
           val wCountry = toAlpha2(winOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse(""))
 
@@ -271,11 +283,11 @@ object EFormsNoticeService:
             nutsCode           = nutsCode,
             lotNumber          = lr.lotRef.map(_.value).getOrElse(""),
             awardContractNumber= contract.flatMap(_.contractReference).map(_.value).getOrElse(""),
-            awardContractTitle = scope.flatMap(_.lotTitle).map(_.value)
-                                   .orElse(contract.flatMap(_.title).map(_.value)).getOrElse(""),
-            lotDescription     = scope.flatMap(_.lotDescription).map(_.value).getOrElse(""),
+            awardContractTitle = scope.flatMap(s => preferred(s.lotTitle))
+                                   .orElse(contract.flatMap(c => preferred(c.title))).map(_.value).getOrElse(""),
+            lotDescription     = scope.flatMap(s => preferred(s.lotDescription)).map(_.value).getOrElse(""),
             lotCpv             = lotCpv,
-            awardDate          = contract.flatMap(_.awardDate).map(_.value).getOrElse(""),
+            awardDate          = contract.flatMap(_.awardDate).map(_.value).map(isoDatePart).getOrElse(""),
             totalFinalValue    = tender.flatMap(_.payableAmount).map(fmtAmount)
                                    .orElse(nr.totalAmount.map(fmtAmount)).getOrElse(""),
             totalFinalCurrency = tender.flatMap(_.currency).map(_.value)

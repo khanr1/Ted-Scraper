@@ -110,7 +110,11 @@ object r208Services:
     loc.fold("")(_.nutsCodes.map(_.value).mkString(";"))
 
   private def awardDateStr(d: Option[StructuredDate]): String =
-    d.fold("")(s => s"${s.year.value}-${s.month.value}-${s.day.value}")
+    d.fold("") { s =>
+      val mm = s.month.value.reverse.padTo(2, '0').reverse
+      val dd = s.day.value.reverse.padTo(2, '0').reverse
+      s"${s.year.value}-$mm-$dd"
+    }
 
   private def winnerFields(cd: Option[ContactData]): (String, String, String) =
     cd.fold(("", "", "")) { c =>
@@ -217,8 +221,13 @@ object r208Services:
 
   // ── Top-level dispatch ──────────────────────────────────────────────────────
 
+  // The XML repeats the whole notice once per language (sibling FORM_SECTION children).
+  // Emit rows for a single language only: prefer English, else whichever comes first.
+  private def selectForm(forms: List[FormBody]): Option[FormBody] =
+    forms.find(_.language == Language.EN).orElse(forms.headOption)
+
   private def noticeToRows(n: Notice): List[String] =
-    n.formSection.forms.flatMap(formToRows(n, _))
+    selectForm(n.formSection.forms).toList.flatMap(formToRows(n, _))
 
   private def formToRows(n: Notice, fb: FormBody): List[String] = fb match
     case PriorInformationForm(d)                 => f01Rows(n, d)
