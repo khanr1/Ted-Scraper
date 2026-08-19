@@ -77,7 +77,8 @@ lazy val core =
     .settings(
       libraryDependencies ++= Seq(
         Library.catsEffect.value,
-        Library.fs2IO.value
+        Library.fs2IO.value,
+        Library.log4cats
       )
     )
 
@@ -104,7 +105,11 @@ lazy val persistence =
     .settings(
       libraryDependencies ++= Seq(
         Library.xml.value,
-        Library.log4cats
+        Library.log4cats,
+        Library.htt4sEmberClient.value,
+        Library.htt4sCirce.value,
+        Library.circe.value,
+        Library.circeParser.value
       )
     )
     .dependsOn(core % Cctt)
@@ -117,6 +122,12 @@ lazy val main =
     .dependsOn(delivery % Cctt)
     .dependsOn(persistence % Cctt)
     .settings(testDependencies)
+    .settings(
+      libraryDependencies ++= Seq(
+        Library.htt4sEmberClient.value,
+        Library.logbackClassic
+      )
+    )
 
 import org.scalajs.linker.interface.ModuleSplitStyle
 

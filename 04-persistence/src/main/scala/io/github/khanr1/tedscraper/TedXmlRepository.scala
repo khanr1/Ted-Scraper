@@ -25,7 +25,9 @@ object TedXmlRepository:
 
   // Peek at the first 2 KB to identify format without full XML parse.
   // TED_EXPORT + VERSION attr → r209; TED_EXPORT without → r208; UBL root → eforms.
-  private def detectFormat(path: Path): Option[TedFormat] =
+  // private[tedscraper], not private: reused by FileNoticeArchive (ted/FileNoticeArchive.scala) to
+  // parse freshly-fetched notices the same way local ones are parsed.
+  private[tedscraper] def detectFormat(path: Path): Option[TedFormat] =
     Try {
       val sample = Using(new FileInputStream(path.toNioPath.toFile)) { is =>
         new String(is.readNBytes(2048), "UTF-8")

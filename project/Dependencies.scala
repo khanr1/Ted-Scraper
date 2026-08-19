@@ -14,6 +14,7 @@ object Dependencies {
     val squants = "1.8.3"
     val http4s = "0.23.30"
     val log4cats = "2.7.1"
+    val logback = "1.5.18"
     val laminar = "17.2.1"
     val chimney = "1.8.1"
     val xml = "2.4.0"
@@ -64,6 +65,7 @@ object Dependencies {
     val kitten = Def.setting("org.typelevel" %% "kittens" % Version.kitten)
     val log4cats = "org.typelevel" %% "log4cats-core" % Version.log4cats
     val log4catslf4j = "org.typelevel" %% "log4cats-slf4j" % Version.log4cats
+    val logbackClassic = "ch.qos.logback" % "logback-classic" % Version.logback
     val monocle = Def.setting("dev.optics" %% "monocle-core" % Version.monocle)
     val skunkCirce = "org.tpolecat" %% "skunk-circe" % Version.skunk
     val skunkCore = "org.tpolecat" %% "skunk-core" % Version.skunk
