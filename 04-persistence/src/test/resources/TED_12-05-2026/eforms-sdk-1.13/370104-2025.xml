@@ -1,0 +1,1668 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><ContractNotice xmlns="urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns:xsi="http://www.w3.org/2001/XMLSchema">
+  <ext:UBLExtensions>
+    <ext:UBLExtension>
+      <ext:ExtensionContent>
+        <efext:EformsExtension>
+          <efbc:TransmissionDate>2025-06-05+02:00</efbc:TransmissionDate>
+          <efbc:TransmissionTime>10:26:26+02:00</efbc:TransmissionTime>
+          <efac:NoticeSubType>
+            <cbc:SubTypeCode listName="notice-subtype">16</cbc:SubTypeCode>
+          </efac:NoticeSubType>
+          <efac:Organizations>
+            <efac:Organization>
+              <efbc:AcquiringCPBIndicator>false</efbc:AcquiringCPBIndicator>
+              <efbc:AwardingCPBIndicator>false</efbc:AwardingCPBIndicator>
+              <efac:Company>
+                <cbc:WebsiteURI>https://soproniszc.hu/</cbc:WebsiteURI>
+                <cac:PartyIdentification>
+                  <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+                </cac:PartyIdentification>
+                <cac:PartyName>
+                  <cbc:Name languageID="HUN">Soproni Szakképzési Centrum</cbc:Name>
+                </cac:PartyName>
+                <cac:PostalAddress>
+                  <cbc:StreetName>Virágoskert Utca 7 561/3</cbc:StreetName>
+                  <cbc:CityName>Sopron</cbc:CityName>
+                  <cbc:PostalZone>9400</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+                  <cac:Country>
+                    <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+                  </cac:Country>
+                </cac:PostalAddress>
+                <cac:PartyLegalEntity>
+                  <cbc:CompanyID>15832135208</cbc:CompanyID>
+                </cac:PartyLegalEntity>
+                <cac:Contact>
+                  <cbc:Name>Marton Ida</cbc:Name>
+                  <cbc:Telephone>+36 209927912</cbc:Telephone>
+                  <cbc:Telefax>+36 99999244</cbc:Telefax>
+                  <cbc:ElectronicMail>drmartonida@gmail.com</cbc:ElectronicMail>
+                </cac:Contact>
+              </efac:Company>
+            </efac:Organization>
+            <efac:Organization>
+              <efac:Company>
+                <cbc:WebsiteURI>https://soproniszc.hu/</cbc:WebsiteURI>
+                <cac:PartyIdentification>
+                  <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+                </cac:PartyIdentification>
+                <cac:PartyName>
+                  <cbc:Name languageID="HUN">LINE UP Közbeszerzési Tanácsadó Korlátolt Felelősségű Társaság</cbc:Name>
+                </cac:PartyName>
+                <cac:PostalAddress>
+                  <cbc:StreetName>San Marco Utca 51. 1. em. 1. a.</cbc:StreetName>
+                  <cbc:CityName>Budapest</cbc:CityName>
+                  <cbc:PostalZone>1034</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">HU110</cbc:CountrySubentityCode>
+                  <cac:Country>
+                    <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+                  </cac:Country>
+                </cac:PostalAddress>
+                <cac:PartyLegalEntity>
+                  <cbc:CompanyID>26171946241</cbc:CompanyID>
+                </cac:PartyLegalEntity>
+                <cac:Contact>
+                  <cbc:Name>Marton Ida</cbc:Name>
+                  <cbc:Telephone>+36 209927912</cbc:Telephone>
+                  <cbc:ElectronicMail>sath.adrienn@lineupkft.hu</cbc:ElectronicMail>
+                </cac:Contact>
+              </efac:Company>
+            </efac:Organization>
+            <efac:Organization>
+              <efac:Company>
+                <cbc:WebsiteURI>https://kozbeszerzes.hu</cbc:WebsiteURI>
+                <cac:PartyIdentification>
+                  <cbc:ID schemeName="organization">ORG-0003</cbc:ID>
+                </cac:PartyIdentification>
+                <cac:PartyName>
+                  <cbc:Name languageID="HUN">Közbeszerzési Hatóság Közbeszerzési Döntőbizottság</cbc:Name>
+                </cac:PartyName>
+                <cac:PostalAddress>
+                  <cbc:StreetName>Riadó u. 5</cbc:StreetName>
+                  <cbc:CityName>Budapest</cbc:CityName>
+                  <cbc:PostalZone>1026</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">HU110</cbc:CountrySubentityCode>
+                  <cac:Country>
+                    <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+                  </cac:Country>
+                </cac:PostalAddress>
+                <cac:PartyLegalEntity>
+                  <cbc:CompanyID>EKRSZ_40664534_2</cbc:CompanyID>
+                </cac:PartyLegalEntity>
+                <cac:Contact>
+                  <cbc:Telephone>+36 18828592</cbc:Telephone>
+                  <cbc:Telefax>+36 18828593</cbc:Telefax>
+                  <cbc:ElectronicMail>dontobizottsag@kt.hu</cbc:ElectronicMail>
+                </cac:Contact>
+              </efac:Company>
+            </efac:Organization>
+            <efac:Organization>
+              <efac:Company>
+                <cbc:WebsiteURI>https://kozbeszerzes.hu</cbc:WebsiteURI>
+                <cac:PartyIdentification>
+                  <cbc:ID schemeName="organization">ORG-0004</cbc:ID>
+                </cac:PartyIdentification>
+                <cac:PartyName>
+                  <cbc:Name languageID="HUN">Közbeszerzési Hatóság Közbeszerzési Döntőbizottság</cbc:Name>
+                </cac:PartyName>
+                <cac:PostalAddress>
+                  <cbc:StreetName>Riadó u. 5</cbc:StreetName>
+                  <cbc:CityName>Budapest</cbc:CityName>
+                  <cbc:PostalZone>1026</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">HU110</cbc:CountrySubentityCode>
+                  <cac:Country>
+                    <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+                  </cac:Country>
+                </cac:PostalAddress>
+                <cac:PartyLegalEntity>
+                  <cbc:CompanyID>15329190-2-41</cbc:CompanyID>
+                </cac:PartyLegalEntity>
+                <cac:Contact>
+                  <cbc:Telephone>+36 18828592</cbc:Telephone>
+                  <cbc:Telefax>+36 18828593</cbc:Telefax>
+                  <cbc:ElectronicMail>dontobizottsag@kt.hu</cbc:ElectronicMail>
+                </cac:Contact>
+              </efac:Company>
+            </efac:Organization>
+            <efac:Organization>
+              <efac:Company>
+                <cbc:WebsiteURI>https://kozbeszerzes.hu</cbc:WebsiteURI>
+                <cac:PartyIdentification>
+                  <cbc:ID schemeName="organization">ORG-0005</cbc:ID>
+                </cac:PartyIdentification>
+                <cac:PartyName>
+                  <cbc:Name languageID="HUN">Közbeszerzési Hatóság</cbc:Name>
+                </cac:PartyName>
+                <cac:PostalAddress>
+                  <cbc:StreetName>Riadó utca 5.</cbc:StreetName>
+                  <cbc:CityName>Budapest</cbc:CityName>
+                  <cbc:PostalZone>1026</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">HU110</cbc:CountrySubentityCode>
+                  <cac:Country>
+                    <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+                  </cac:Country>
+                </cac:PostalAddress>
+                <cac:PartyLegalEntity>
+                  <cbc:CompanyID>EKRSZ_40664534</cbc:CompanyID>
+                </cac:PartyLegalEntity>
+                <cac:Contact>
+                  <cbc:Telephone>+36 18828635</cbc:Telephone>
+                  <cbc:ElectronicMail>hirdetmeny@kt.hu</cbc:ElectronicMail>
+                </cac:Contact>
+              </efac:Company>
+            </efac:Organization>
+          </efac:Organizations>
+        <efac:Publication><efbc:NoticePublicationID schemeName="ojs-notice-id">00370104-2025</efbc:NoticePublicationID><efbc:GazetteID schemeName="ojs-id">109/2025</efbc:GazetteID><efbc:PublicationDate>2025-06-10+02:00</efbc:PublicationDate></efac:Publication></efext:EformsExtension>
+      </ext:ExtensionContent>
+    </ext:UBLExtension>
+  </ext:UBLExtensions>
+  <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+  <cbc:CustomizationID>eforms-sdk-1.13</cbc:CustomizationID>
+  <cbc:ID schemeName="notice-id">bbf0093b-fa47-47d8-9360-cb38ed902dfe</cbc:ID>
+  <cbc:ContractFolderID>009c7a73-2225-4227-afb3-a2a42d88add0</cbc:ContractFolderID>
+  <cbc:IssueDate>2025-06-06+02:00</cbc:IssueDate>
+  <cbc:IssueTime>11:43:38+02:00</cbc:IssueTime>
+  <cbc:VersionID>01</cbc:VersionID>
+  <cbc:RegulatoryDomain>32014L0024</cbc:RegulatoryDomain>
+  <cbc:NoticeTypeCode listName="competition">cn-standard</cbc:NoticeTypeCode>
+  <cbc:NoticeLanguageCode>HUN</cbc:NoticeLanguageCode>
+  <cac:ContractingParty>
+    <cac:ContractingPartyType>
+      <cbc:PartyTypeCode listName="buyer-legal-type">body-pl</cbc:PartyTypeCode>
+    </cac:ContractingPartyType>
+    <cac:ContractingActivity>
+      <cbc:ActivityTypeCode listName="authority-activity">education</cbc:ActivityTypeCode>
+    </cac:ContractingActivity>
+    <cac:Party>
+      <cac:PartyIdentification>
+        <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+      </cac:PartyIdentification>
+      <cac:ServiceProviderParty>
+        <cbc:ServiceTypeCode listName="organisation-role">serv-prov</cbc:ServiceTypeCode>
+        <cac:Party>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:Party>
+      </cac:ServiceProviderParty>
+      <cac:ServiceProviderParty>
+        <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+        <cac:Party>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0005</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:Party>
+      </cac:ServiceProviderParty>
+    </cac:Party>
+  </cac:ContractingParty>
+  <cac:TenderingTerms>
+    <cac:TendererQualificationRequest>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-grounds-source">epo-notice</cbc:TendererRequirementTypeCode>
+      </cac:SpecificTendererRequirement>
+    </cac:TendererQualificationRequest>
+    <cac:TendererQualificationRequest>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-sitn-other</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">Az eljárásban nem lehet ajánlattevő, alvállalkozó, és nem vehet részt alkalmasság igazolásában olyan gazdasági szereplő, akivel szemben a Kbt. 62. § (1)-(2) bekezdéseiben foglalt kizáró okok bármelyike fennáll. A Kbt. 74. § (1) bekezdése alapján az ajánlatkérő kizárja az eljárásból azt az ajánlattevőt, alvállalkozót vagy az alkalmasság igazolásában részt vevő szervezetet, aki a kizáró okok hatálya alá tartozik; vagy részéről a kizáró ok az eljárás során következett be. Az ajánlatkérő felhívja a figyelmet a Kbt. 64. § (1) és (2) bekezdése szerinti öntisztázás lehetőségére. Az ajánlattevőnek a kizáró okok fenn nem állását a 321/2015. (X. 30.) Korm. rendelet (a továbbiakban: Korm. rendelet) 1. § (1)-(5) és (7) bekezdése, 2. § (1) és (4) bekezdése, 3. §, 4. § (1), (3) és (4) bekezdése, 6-8. §-ai és 10. §-a, valamint a 12-16. §-ai szerint kell igazolnia, ennek során: - a Korm. rendelet 1. § (1) bekezdése alapján valamennyi ajánlattevőnek az ajánlatában ajánlatának benyújtásakor a Korm. rendelet II. Fejezetének megfelelően, az egységes európai közbeszerzési dokumentum benyújtásával kell előzetesen igazolnia, hogy nem tartozik az előírt kizáró okok hatálya alá, - majd a Kbt. 69. § (4) bekezdése szerinti vizsgálat során - az ajánlatkérő felhívására - az ajánlattevőnek a kizáró okok fenn nem állásáról a Korm. rendelet 8. §-a és 10. §-a szerint kell nyilatkozatokat, illetve igazolásokat benyújtania. A Kbt. 62 § (1) bekezdés k) pont kb) alpontja tekintetében - EKR űrlap kitöltésével - az ajánlattevőnek nyilatkoznia kell arról, hogy a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló 2017. évi LIII. törvény 3. § 38. pont a)-b) vagy d) alpontja szerinti tényleges tulajdonosát képes-e megnevezni, és valamennyi tényleges tulajdonos személyazonosító adatainak, adóazonosító adatainak, külső nyilvántartás szerinti személy-, illetve adóazonosító adatainak, valamint érdekeltségének a pénzmosásról szóló törvény 3. § 38. pont a)–b) vagy d) alpontja szerinti jellege és mértéke bemutatását tartalmazó nyilatkozatot szükséges benyújtani. Ha a gazdasági szereplőnek nincs a pénzmosásról szóló törvény 2017. évi LIII. törvény 3. § 38. pont a)-b) vagy d) alpontja szerinti tényleges tulajdonosa, úgy erre vonatkozó nyilatkozatot szükséges csatolni. A Kbt. 62 § (1) bekezdés k) pont kc) alpontja tekintetében - EKR űrlap kitöltésével - az ajánlattevőnek nyilatkoznia kell arról, hogy a gazdasági szereplőben közvetetten vagy közvetlenül több, mint 25%-os tulajdoni résszel vagy szavazati joggal rendelkezik-e olyan jogi személy vagy személyes joga szerint jogképes szervezet, amelynek tekintetében a kb) alpont szerinti feltétel fennáll. Ajánlatkérő felhívja a figyelmet a Kbt. 69. § (5)-(7) és (9)-(11a), (13)-(14) bekezdésében foglaltakra. Közös ajánlattétel esetén a közös ajánlattevők képviseletében az egységes európai közbeszerzési dokumentumban foglalt nyilatkozatot az ajánlatot benyújtó gazdasági szereplő teszi meg. Ha az ajánlattevő az előírt alkalmassági követelményeknek más szervezet vagy személy kapacitásaira támaszkodva kíván megfelelni, az érintett szervezetek vagy személyek mindegyike tekintetében külön egységes európai közbeszerzési dokumentumot is be kell nyújtania ajánlattevőnek az ajánlatban. Az egységes európai közbeszerzési dokumentumo(ka)t a Korm. rendelet 3-7. §-ai szerint kitöltve, az Elektronikus Közbeszerzési Rendszerben (a továbbiakban: EKR) kell csatolni az ajánlathoz. A Kbt. 67. § (4) bekezdése alapján minden ajánlattevőnek nyilatkoznia kell az ajánlatában, hogy a szerződés teljesítéséhez nem vesz igénybe a Kbt. 62. § (1) és (2) bekezdése szerinti kizáró okok hatálya alá eső alvállalkozót.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-sitn-bankr</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-crim-corrpt</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-sitn-cred-arran</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-crim-part</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-mis-distortion</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-crim-laund</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-crim-fraud</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-crim-traffick</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-sitn-insolvency</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-sitn-liq-admin</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-natl</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-mis-partic-confl</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-mis-misrepresent</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-mis-prep-confl</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-pmt-bre-ssc</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-sitn-as-susp</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-pmt</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+      <cac:SpecificTendererRequirement>
+        <cbc:TendererRequirementTypeCode listName="exclusion-ground">exg-crim-terror</cbc:TendererRequirementTypeCode>
+        <cbc:Description languageID="HUN">A kizáró okok megkövetelt igazolási módjának összegző leírása a "Nemzeti törvények értelmében a csődhöz hasonló helyzet" kizáró ok rövid ismertetése leírásban szerepel.</cbc:Description>
+      </cac:SpecificTendererRequirement>
+    </cac:TendererQualificationRequest>
+    <cac:LotDistribution>
+      <cbc:MaximumLotsAwardedNumeric>6</cbc:MaximumLotsAwardedNumeric>
+      <cbc:MaximumLotsSubmittedNumeric>6</cbc:MaximumLotsSubmittedNumeric>
+    </cac:LotDistribution>
+  </cac:TenderingTerms>
+  <cac:TenderingProcess>
+    <cbc:Description languageID="HUN">Ajánlatkérő valamennyi értékelési szempont esetében 0-10 pont közötti pontszámot oszt ki. A módszer(ek) meghatározása, amellyel a ponthatárok közötti pontszám megadásra kerül: - Az ajánlati összár esetén fordított arányosítás - A többletjótállás esetén egyenes arányosítás.</cbc:Description>
+    <cbc:ProcedureCode listName="procurement-procedure-type">open</cbc:ProcedureCode>
+    <cac:ProcessJustification>
+      <cbc:ProcessReasonCode listName="accelerated-procedure">false</cbc:ProcessReasonCode>
+    </cac:ProcessJustification>
+  </cac:TenderingProcess>
+  <cac:ProcurementProject>
+    <cbc:ID schemeName="InternalID">EKR000394082025</cbc:ID>
+    <cbc:Name languageID="HUN">Gépjármű-mechatronika,mechatronika,villanyszerelő</cbc:Name>
+    <cbc:Description languageID="HUN">Eszközök beszerzése 6 részajánlati körben, a szakképzésről szóló törvény végrehajtásáról szóló 12/2020. (II. 7.) Korm. rendelet 1. sz. melléklete szerinti, specializált gép- és járműgyártás körébe tartozó szakmák oktatása céljából, az alábbiak szerint: Gépjármű-mechatronika szakmákhoz: 1. rész: Autószerelő szakma eszközei 2. rész: Magasraklap emelő 3. rész: Elektromos kerékpár Mechatronika szakmákhoz: 4. rész: Mechatronika oktató készlet 5. rész: Robotika Villanyszerelő szakmához: 6. rész: Villanyszerelő szakma eszközei A nyertes ajánlattevő feladata a fenti új (nem használt) eszközök leszállítása. Részletek a jelen felhívás BT-24 mezőiben, valamint a műszaki leírásban és a szerződéstervezetben találhatók.</cbc:Description>
+    <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+    <cbc:Note languageID="HUN">1. Az ajánlatkérő az eljárást az elektronikus közbeszerzési rendszerben (EKR) folytatja le. Az ajánlatokat az EKR-ben kell benyújtani. 2. Az ajánlatkérő felhívja a figyelmet, hogy az EKR használatához, így az ajánlat elkészítéséhez és benyújtásához az arra jogosult személy részéről történő regisztráció szükséges. 3. Az ajánlatkérő az EKR-ben elektronikus úton tett nyilatkozatot benyújtó személy képviseleti jogának és a közös ajánlattevőkre vonatkozó képviseleti jog megfelelőségét a Kbt. 35. § (2a) bekezdés és a Kbt. 41/A. §-a alapján vizsgálja. 4. Az ajánlatban csatolni kell a Kbt. 68. § (4) bekezdése szerinti adatokat tartalmazó - az EKR rendszerben megfelelően kitöltött - felolvasólapot. 5. Az ajánlatkérő mindegyik rész tekintetében előírja, hogy az ajánlattevőnek az ajánlatában meg kell jelölnie a megajánlott termékek egységárát, gyártóját, típusát és származási helyét. A megajánlott termékek gyártója, típusa szakmai ajánlatnak minősül. 6. Ajánlattevőknek csatolniuk kell a megajánlott termékek műszaki leírását, amely lehet az ajánlattevő által összeállított nyilatkozat vagy a gyártó által közzétett termékismertető (termékkatalógus) is. A műszaki leírásnak alá kell támasztania, hogy a megajánlott termék az Ajánlatkérő által előírt paramétereknek megfelel. A tartozékok tekintetében nem kell külön műszaki leírást csatolni. Ajánlattevő felelős azért, hogy a nyertessége esetén a szállított tartozékok kompatibilisek legyenek az ajánlott eszközökkel (adott esetben). 7. Az ajánlattevők kizárólag új, korábban még soha nem használt termékekre tehet(nek)ajánlatot. 8. Nyertes ajánlattevőnek legkésőbb a termékek leszállításakor (Ajánlatkérő részére történő átadásakor) át kell adnia Ajánlatkérő részére a leszállított eszközök tekintetében a gyártói, vagy forgalmazói megfelelőségi nyilatkozat(ok)at, vagy bármely nemzeti rendszerben akkreditált tanúsító szervezettől származó CE megfelelőség értékelési tanúsítvány(oka)t, vagy egyéb, a gazdasági szereplők számára szabadon hozzáférhető tanúsítást/igazolást. A megfelelőségi nyilatkozatnak/tanúsításnak/igazolásnak és a CE tanúsítványnak a konkrétan megajánlott termékre kell vonatkoznia. Amennyiben az ajánlattevő egyedi gyártású (azaz a sorozatgyártástól akár csak egyetlen paraméterben is eltérő) terméket ajánl meg, abban az esetben be kell nyújtania a CE engedély módosításához benyújtott igazolásokat is, és egyértelműen igazolnia kell, hogy a megfelelőségi nyilatkozat/tanúsítás/igazolás és a CE tanúsítvány a sorozatgyártástól eltérő, a konkrétan megajánlott egyedi gyártású termékre vonatkozik. 9. Amennyiben az ajánlatkérő az ajánlati felhívásban, vagy a közbeszerzési dokumentumokban meghatározott gyártmányú, eredetű, típusú dologra hivatkozik, az ajánlatkérő azzal minőségében és funkcionalitásában egyenértékűt is elfogad, tekintettel arra, hogy a megnevezés csak a tárgy jellegének egyértelmű meghatározása érdekében történt. Az egyenértékűséget az ajánlattevőnek kell ajánlatában a Kbt. és a 321/2015. (X.30.) Korm.rendelet 46. §-ában foglaltaknak megfelelően (például a megajánlott eszköz műszaki leírásának ismertetésével) igazolnia. 10. Az alkalmasság feltételei és ennek igazolása a minősített ajánlattevők jegyzékéhez képest szigorúbb az ajánlati felhívás BT-750 mezők M/1. pontja tekintetében. 11. Az ajánlatban csatolni kell az ajánlattevő Kbt. 66. § (2) bekezdése szerinti nyilatkozatát. 12. Az ajánlatkérő a Kbt. 81. § (4) és (5) bekezdését alkalmazza. 13. Az ajánlatkérő a szerződés teljesítése érdekében (közös) gazdálkodó szervezet (projekttársaság) alapítását nem követeli meg és nem teszi lehetővé a nyertes (közös) ajánlattevő(k) számára, továbbá AK nem teszi lehetővé többváltozatú (alternatív) ajánlat benyújtását. 14. Ha bármely, az eljárás során csatolt dokumentum nem magyar nyelven került kiállításra, akkor az ajánlattevő általi magyar nyelvű fordítását is csatolni kell. 15. Az ajánlatkérő nem alkalmazza a Kbt. 75. § (2) bekezdésének e) pontja szerinti eredménytelenségi okot, mert az eljárás előzményeként előzetes piaci konzultáció került lefolytatásra, melynek elérhetősége: www.ekr.gov.hu, azonosítószáma: EKR000241362025. 16. Ajánlattevőnek az ajánlatában nyilatkoznia kell arról is, hogy tekintetében van-e folyamatban változásbejegyzési eljárás. Folyamatban lévő változásbejegyzési eljárás esetében az ajánlattevő köteles csatolni a cégbírósághoz benyújtott változásbejegyzési kérelmet és az annak érkezéséről a cégbíróság által megküldött igazolást [Korm. rendelet 13. §]. A folyamatban lévő változásbejegyzési eljárásról nemleges tartalommal is nyilatkozni szükséges. 17. A felhívás és közbeszerzési dokumentumok ellentmondása esetén előbbi, a felhívás és jogszabály ellentmondása esetén utóbbi irányadó. 18. Nem szabályozott kérdésekben a Kbt. és a vonatkozó rendeletek irányadók. 19. Alkalmazott jog: magyar jog. 20. Irányadó idő: magyarországi helyi idő. 21. FAKSZ: dr. Marton Ida, levelezési címe: 1034 Budapest, San Marco u. 51. 1/1., e-mail címe: drmartonida@gmail.com , lajstromszáma: 00972. 22. Ajánlattevőnek az ajánlatban nyilatkoznia kell az ukrajnai helyzetet destabilizáló orosz intézkedések miatt hozott korlátozó intézkedésekről szóló 833/2014/EU rendelet módosításáról szóló, 2022/576 EU rendelet 1. cikk 23. pontja nyomán életbe lépett, 833/2014/EU rendelet 5k. cikk szerinti tilalom vonatkozásában.</cbc:Note>
+    <cac:MainCommodityClassification>
+      <cbc:ItemClassificationCode listName="cpv">39162110</cbc:ItemClassificationCode>
+    </cac:MainCommodityClassification>
+    <cac:RealizedLocation>
+      <cbc:Description languageID="HUN">SSZC Vas és Villamosipari Technikum Tanműhely</cbc:Description>
+      <cac:Address>
+        <cbc:StreetName>Ferenczy János</cbc:StreetName>
+        <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+        <cbc:CityName>Sopron</cbc:CityName>
+        <cbc:PostalZone>9400</cbc:PostalZone>
+        <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+        <cac:AddressLine>
+          <cbc:Line>60.</cbc:Line>
+        </cac:AddressLine>
+        <cac:Country>
+          <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:Address>
+    </cac:RealizedLocation>
+    <cac:RealizedLocation>
+      <cbc:Description languageID="HUN">SSZC Vas és Villamosipari Technikum</cbc:Description>
+      <cac:Address>
+        <cbc:StreetName>Ferenczy János</cbc:StreetName>
+        <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+        <cbc:CityName>Sopron</cbc:CityName>
+        <cbc:PostalZone>9400</cbc:PostalZone>
+        <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+        <cac:AddressLine>
+          <cbc:Line>7.</cbc:Line>
+        </cac:AddressLine>
+        <cac:Country>
+          <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:Address>
+    </cac:RealizedLocation>
+  </cac:ProcurementProject>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0001</cbc:ID>
+    <cac:TenderingTerms>
+      <ext:UBLExtensions>
+        <ext:UBLExtension>
+          <ext:ExtensionContent>
+            <efext:EformsExtension>
+              <efac:Funding>
+                <efbc:FinancingIdentifier>RRF-2.2.2-23-2023-00014</efbc:FinancingIdentifier>
+                <cbc:FundingProgramCode listName="eu-programme">RRF</cbc:FundingProgramCode>
+              </efac:Funding>
+              <efac:SelectionCriteria>
+                <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-supply</cbc:TendererRequirementTypeCode>
+                <cbc:Description languageID="HUN">M/1. Alkalmatlan az ajánlattevő, ha az ajánlati felhívás feladásának napját megelőző három évben nem teljesített az előírásoknak és a szerződésnek megfelelően: - 1. Rész tekintetében olyan referenciamunkát, illetve referenciamunkákat, melyek tárgya legalább 6 db, gépjármű-mechatronikai gép és/vagy eszköz szállítása és/vagy eladása volt. Az alkalmassági feltétel több referenciamunkával is teljesíthető. Egy referencia több részben is felhasználható. Több részre történő ajánlattétel esetén a referencia követelmények mennyiségei és/vagy értékei nem adódnak össze, amennyiben az adott referenciamunka az adott rész tárgyának megfeleltethető. Igazolási mód: M/1. A 321/2015. (X. 30.) Korm. rendelet 1. § (1) bek és 5. § (1) bek alapján az Ajánlattevőnek csatolnia kell az egységes európai közbeszerzési dokumentumot, melynek elegendő a IV. részének „α” szakaszát kitölteni - a Korm. rend 2. § (5) bek alapján az AK elfogadja az érintett gazdasági szereplő egyszerű nyilatkozatát is az M/1. számú műszaki-szakmai alkalmassági követelmény előzetes igazolására. Felhívjuk a figyelmet a Kbt. 62. § (1) bek. i) pontjára, és a Kbt. 73. § (1) bek. c) pontjára. A Korm. rendelet 1. §-ának (2) bek alapján az AK által a Kbt. 69. § (4)-(7) bek alapján az alkalmassági követelményekre vonatkozó igazolások benyújtására felhívott ajánlattevőnek a Korm. rendelet IV. Fejezetének megfelelően kell igazolnia, hogy megfelel az előírt alkalmassági követelményeknek, az alábbiak szerint: M/1. Az ajánlattevőnek ismertetnie kell az ajánlati felhívás feladásának napját megelőző három évben - az előírásoknak és a szerződésnek megfelelően - teljesített szállításait, figyelemmel a Korm. rend 21. § (1) bek a) pontjában és (1a) bek-ben, a 21/A. §-ában, valamint a 22. § (1)-(2) bek-ben foglaltakra. A szerződést kötő másik fél által adott igazolásnak, illetve az ajánlattevő nyilatkozatának tartalmaznia kell legalább: - a szerződést kötő másik fél megnevezését (név és cím), - a szerződést kötő másik fél kapcsolattartójának nevét és elérhetőségét (telefonszám és/vagy email cím) - a szerződés tárgyának rövid leírását olyan részletességgel, melyből az alkalmassági feltételnek való megfelelés egyértelműen megállapítható, - a szállított áruk mennyiségét, - a teljesítés (részteljesítés) idejét (kezdő és befejezésének időpontja év, hónap, nap megadásával), - nyilatkozatot arról, hogy a teljesítés az előírásoknak és a szerződésnek megfelelően történt-e. Az ajánlatkérő az M/1 alkalmassági feltétel körében a vizsgált időszak alatt befejezett (teljesített), de legfeljebb hat éven belül megkezdett referenciamunkákat (szállításokat) veszi figyelembe. Az ajánlatkérő a referenciamunka tekintetében a kezdő napon a teljesítés tényleges megkezdésének napját érti. A műszakiszakmai alkalmasság igazolása vonatkozásában alkalmazandóak továbbá a Kbt. 65. §-ának (6)-(7),(9) és (11)-(12) bekezdéseiben, a Kbt. 69. §-ának (11a) bekezdésében, valamint a Kbt. 140. §-ának (9) bekezdésében foglaltak. Ha az előírt alkalmassági követelményeknek az ajánlattevő más szervezet kapacitására támaszkodva felel meg, e szervezetnek - az általa igazolt alkalmassági követelmények tekintetében - az ajánlattevő tekintetében előírt igazolási módokkal azonos módon kell igazolnia az adott alkalmassági feltételnek történő megfelelést [Kbt. 67. § (3) bekezdés].</cbc:Description>
+              </efac:SelectionCriteria>
+            </efext:EformsExtension>
+          </ext:ExtensionContent>
+        </ext:UBLExtension>
+      </ext:UBLExtensions>
+      <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+      <cbc:FundingProgramCode listName="eu-funded">eu-funds</cbc:FundingProgramCode>
+      <cbc:RequiredCurriculaCode listName="requirement-stage">not-requ</cbc:RequiredCurriculaCode>
+      <cbc:RecurringProcurementIndicator>false</cbc:RecurringProcurementIndicator>
+      <cac:RequiredFinancialGuarantee>
+        <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+        <cbc:Description languageID="HUN">Ajánlatkérő nem ír elő ajánlati biztosíték nyújtási kötelezettséget.</cbc:Description>
+      </cac:RequiredFinancialGuarantee>
+      <cac:CallForTendersDocumentReference>
+        <ext:UBLExtensions>
+          <ext:UBLExtension>
+            <ext:ExtensionContent>
+              <efext:EformsExtension>
+                <efac:OfficialLanguages>
+                  <cac:Language>
+                    <cbc:ID>HUN</cbc:ID>
+                  </cac:Language>
+                </efac:OfficialLanguages>
+              </efext:EformsExtension>
+            </ext:ExtensionContent>
+          </ext:UBLExtension>
+        </ext:UBLExtensions>
+        <cbc:ID>DOC-01</cbc:ID>
+        <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+        <cac:Attachment>
+          <cac:ExternalReference>
+            <cbc:URI>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:URI>
+          </cac:ExternalReference>
+        </cac:Attachment>
+      </cac:CallForTendersDocumentReference>
+      <cac:PaymentTerms>
+        <cbc:Note languageID="HUN">Ajánlatkérő előleg igénylését nem teszi lehetővé részszámlázási lehetőséget nem biztosít. A jelen eljárás fedezetét biztosító projekt száma és elnevezése: RRF-2.2.2-23-2023-00014 Soproni Szakképzési Centrum komplex fejlesztése. A finanszírozás módja: utófinanszírozás. A támogatás intenzitása: 100 %. Az ajánlattétel, szerződés, kifizetések pénzneme: forint (Ft.). Ajánlatkérő az ellenszolgáltatást a Ptk. 6:130. §-ának (1)-(2) bek alapján a teljesítés Ajánlatkérő általi igazolását követően, a jogszabályoknak megfelelően kiállított számla kézhezvételétől számított 30 napon belül átutalással egyenlíti ki. Ajánlatkérő felhívja a figyelmet a Kbt. 135. § (1) és (6) bekezdésében foglaltakra.</cbc:Note>
+      </cac:PaymentTerms>
+      <cac:TendererQualificationRequest>
+        <cbc:CompanyLegalFormCode listName="required">true</cbc:CompanyLegalFormCode>
+        <cbc:CompanyLegalForm languageID="HUN">A Kbt. 35. § (8) bekezdése alapján ajánlatkérő a szerződés teljesítése érdekében nem teszi lehetővé gazdálkodó szervezet létrehozását (projekttársaság). Folytatás a BT-77 mezőhöz: A Kbt. 27/A. §-ára figyelemmel az ajánlatkérő köteles fogadni és feldolgozni az olyan elektronikus számlákat, amelyek megfelelnek az EN 16931-1:2017 számú európai szabványnak és az Európai Bizottság által e szabványhoz az Európai Unió Hivatalos Lapjában közzétett szintaxislistának. Fizetési késedelem esetén a Ptk. 6:155. § (1) bekezdése irányadó. További információ a szerződéstervezetben. Jogszabályi hivatkozás: 2015. évi CXLIII. tv. (Kbt.), 2013. évi V. tv. (Ptk.), 2007. évi CXXII. tv. (Áfa tv.), 2011. évi CXCV. tv. (Áht.) Kötbérfizetési szabályok: Késedelmes teljesítés esetére - amennyiben azért az Eladó felelős - a felek késedelmi kötbérfizetési kötelezettségben állapodnak meg a szerződéskötés során. A késedelmi kötbér mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 0,4 %-a/késedelmes nap. A késedelmi kötbér a teljesítés határidejének túllépése esetén fizetendő, kivéve, ha a Vevő fogadóképtelenségére visszavezethető ok miatt nem képes Eladó a teljesítésre. A késedelmi kötbér maximuma 25 késedelmes nap, maximális mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 10 %-a. Ha Eladó 25 napot meghaladó késedelembe esik, Vevő jogosulttá válik a Szerződéstől való elállásra, felmondásra. Minden megkezdett késedelmes nap 1 napnak számít. Eladó hibás teljesítési kötbér fizetésére köteles, amennyiben hibásan, hiányosan teljesít. A hibás teljesítési kötbér mértéke a hibával érintett termék nettó vételárának 10%-a. A hibás teljesítési kötbér érvényesítése Megrendelő szavatossági igényérvényesítését kizárja. Felek a szerződéskötés során megállapodnak abban, hogy amennyiben az Eladó felelősségi körébe tartozó okból a Szerződés teljesítése meghiúsul - ide értve azt is, ha az Eladó 25 napot meghaladó késedelembe esik, s emiatt a Vevő eláll - az Eladó meghiúsulási kötbér fizetésére köteles. A meghiúsulási kötbér mértéke a meghiúsulással érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 20 %-a. A meghiúsulási kötbér mellett a késedelmi/hibás teljesítési kötbér együttes érvényesítésére nincs lehetőség. A Vevő a kötbérkövetelését írásbeli felszólítás útján érvényesítheti, melynek az Eladó köteles 8 naptári napon belül maradéktalanul eleget tenni. Amennyiben az Eladó a felhívás kézhezvételét követő 3 napon belül érdemi - indoklással és bizonyítékokkal alátámasztott - kimentést nem tesz, akkor a kötbérkövetelés az Eladó részéről elismertnek tekinthető és ezzel beszámíthatóvá válik, a Kbt. 135.§ (6) bekezdés feltételeinek teljesülése esetén. Vevő követelheti a kötbért meghaladó igazolt kárát is. Jótállás: Eladó az eszközökre 12 havi teljes körű jótállást vállal. A többletjótállás vállalása értékelési szempont. A jótállás feltételeit a jótállási jegy és szerződéstervezet tartalmazza.</cbc:CompanyLegalForm>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="einvoicing">required</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="esignature-submission">true</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="nda">false</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:AwardingTerms>
+        <cac:AwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>5</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">quality</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Kötelező 12 hónapos jótálláson felül vállalt többlet-jótállás ideje (min. 0 hónap max. 24 hónap)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>95</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">price</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Teljes vételár (nettó HUF)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+        </cac:AwardingCriterion>
+      </cac:AwardingTerms>
+      <cac:AdditionalInformationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:AdditionalInformationParty>
+      <cac:TenderRecipientParty>
+        <cbc:EndpointID>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:EndpointID>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderRecipientParty>
+      <cac:TenderEvaluationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderEvaluationParty>
+      <cac:TenderValidityPeriod>
+        <cbc:DurationMeasure unitCode="DAY">60</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:AppealTerms>
+        <cac:PresentationPeriod>
+          <cbc:Description languageID="HUN">A Kbt. 148. §- a szerint.</cbc:Description>
+        </cac:PresentationPeriod>
+        <cac:AppealInformationParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0004</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealInformationParty>
+        <cac:AppealReceiverParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0003</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealReceiverParty>
+      </cac:AppealTerms>
+      <cac:Language>
+        <cbc:ID>HUN</cbc:ID>
+      </cac:Language>
+      <cac:PostAwardProcess>
+        <cbc:ElectronicOrderUsageIndicator>false</cbc:ElectronicOrderUsageIndicator>
+        <cbc:ElectronicPaymentUsageIndicator>true</cbc:ElectronicPaymentUsageIndicator>
+      </cac:PostAwardProcess>
+    </cac:TenderingTerms>
+    <cac:TenderingProcess>
+      <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+      <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-07-14+02:00</cbc:EndDate>
+        <cbc:EndTime>10:00:00+02:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:OpenTenderEvent>
+        <cbc:OccurrenceDate>2025-07-14+02:00</cbc:OccurrenceDate>
+        <cbc:OccurrenceTime>11:00:00+02:00</cbc:OccurrenceTime>
+        <cbc:Description languageID="HUN">A Kbt. 68. §-a és a 424/2017. (XII.19.) Korm.rend. 15. §-a szerint. Az ajánlati kötöttség BT-98 mező szerinti időtartamának indoka, hogy a közbeszerzési eljárást külön jogszabályban előírt folyamatba épített ellenőrzés mellett folytatják le.</cbc:Description>
+        <cac:OccurenceLocation>
+          <cbc:Description languageID="HUN">www.ekr.gov.hu</cbc:Description>
+        </cac:OccurenceLocation>
+      </cac:OpenTenderEvent>
+      <cac:AuctionTerms>
+        <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+      </cac:AuctionTerms>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+    </cac:TenderingProcess>
+    <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">EKR000394082025/1</cbc:ID>
+      <cbc:Name languageID="HUN">Autószerelő szakma eszközei</cbc:Name>
+      <cbc:Description languageID="HUN">Garázsipari szerszámosszekrény, szerszámokkal, 5 db, elvárt műszaki paraméterek: Szekrény méretei: szélesség: 650 – 850 mm között magasság: 950-1050 mm között mélység (ajtóval együtt): max. 350 mm Szekrény egyéb paraméterei: 2 ajtós, min. 1 fiókos, biztonsági zárral ellátott Szerelési lehetőség: falra és opcionálisan szerszámkocsira is Elvárt tartalom: min. 130 részes garázsipari szerszámkészlet, Szekrény tartalmára iránymutató specifikáció: hosszú kiütők: Ø 2-3-4-5-6 mm pontozó: Ø 4 mm laposvágó 125 mm min. 12 db csillag-villáskulcs: min. 6-24 mm-ig min. 8 db villáskulcs 6x7 - 8x9 - 10x11 - 12x13 - 14x15 - 16x17 - 18x19 - 20x22 mm hajlított csillagkulcsok 12x13 - 14x15 - 17x19 mm imbuszkulcs készlet: 2÷10 - 12 mm 1/2” - os gépi dugókulcsok: 17 - 19 - 21 - 22 mm 1/2” -os hatlapú dugókulcsok: 10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-26-27-28-30-32 mm 1/2” -os toldó 1/2”-os csukló 1/2”-os csúszkás T-hajtószár 1/2” -os irányváltós racsni Hosszú dugókulcs-csavarhúzók: 8 - 10 - 13 mm csuklós T – kulcsok: 6 - 7 - 8 - 10 - 11 - 12 - 13 - 14 - 17 - 19 mm Gyertya-dugókulcsok: 16 - 17,8 - 20,8 mm egyenes belső Seeger-fogó hajlított belső Seeger-fogó egyenes külső Seeger-fogó hajlított külső Seeger-fogó vízpumpafogó egyenes pofájú önzáró fogó állítható hosszúcsőrű önzáró fog oldalcsípőfogó műszerész olló kombinált fogó egyenes félkerekcsőrű fogó fáziskereső: 6÷24V csavarhúzó hasítottfejű csavarokhoz lapos törpe csavarhúzó Phillips® (szabvány) csavarhúzó, csavarhúzó Phillips® (szabvány) csavarokhoz, extra rövid pengével PH2x30 mm Imbusz csavarhúzó Torx® (szabvány) csavarokhoz: T8 - T10 - T15 - T20 - T25 min 6 db-os csavarhúzókészlet (garázstechnikai méretekben) lakatos kalapács min. 300 g ütéselnyelő műanyag kalapács min. Ø 30 mm fékrugófogó saruzófogó fékes mérőszalag max. 5 m metrikus hézagmérő készlet flexibilis mágneses csavarkiszedő min. 6 részes gyémánt tűreszelő-készlet olajozó kanna flexibilis csővel" Gépjárműdiagnosztikai készülék, 2db, elvárt műszaki paraméterek: Járműdiagnosztikai eszköz, garázsipari felhasználásra, márkafüggetlen szerviz részére, széles autómodell lefedettséggel és tesztfunkciókkal. Integrált irányított diagnosztikai funkcióval, elektronikus adatbázis kapcsolattal. Operációs rendszer: min. Android 7.0 magyar menü Belső memória: min. 4 GB Tárhely: min. 256 GB Képernyő: min. 12” Akkumulátor: min 8000 mAh, WiFi lehetőség: 2,5GHz - 5GHz csatlakozó adapterekkel I/O: minimum. USB TYPE-C x 1; USB Type-A x1; HDMI; DC Legalább 2 éves előfizetéssel és adatbázisfrissítési eléréssel Szállítással és beüzemeléssel Elvárt tartozék: érzékelő tesztelő TPMS kerékszenzor programozó Digitális fényszóróállító berendezés, 1 db, elvárt műszaki paraméterek: Garázsipari diagnosztikai berendezés, az összes mai fényszórórendszer ellenőrzésére és pontos beállítására, (halogén, xenon, LED-fényszórók és a távolságifényszóróval ellátott rendszerek is) Elvárt paraméterek: Digitális luxméter, nézőke min. 4” Érintőképernyős kijelző minden járműktegóriához használható A határvonal megjelenítése a PC monitoron vagy a TFT képernyőn Adatátvitel PC -re WLAN -on keresztül Adatbázis funkció Nyomtatás és archiválási lehetőség</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="HUN">A BT-763 mezőhöz magyarázat: Ajánlat benyújtása nem kötelező valamennyi részajánlati körben, az csak lehetőség.</cbc:Note>
+      <cbc:SMESuitableIndicator>true</cbc:SMESuitableIndicator>
+      <cac:MainCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">39162110</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">42640000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">38300000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">42600000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+        <cac:Address>
+          <cbc:StreetName>Ferenczy János</cbc:StreetName>
+          <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+          <cbc:CityName>Sopron</cbc:CityName>
+          <cbc:PostalZone>9400</cbc:PostalZone>
+          <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+          <cac:AddressLine>
+            <cbc:Line>60.</cbc:Line>
+          </cac:AddressLine>
+          <cac:Country>
+            <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:Address>
+      </cac:RealizedLocation>
+      <cac:PlannedPeriod>
+        <cbc:DurationMeasure unitCode="MONTH">4</cbc:DurationMeasure>
+      </cac:PlannedPeriod>
+    </cac:ProcurementProject>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0002</cbc:ID>
+    <cac:TenderingTerms>
+      <ext:UBLExtensions>
+        <ext:UBLExtension>
+          <ext:ExtensionContent>
+            <efext:EformsExtension>
+              <efac:Funding>
+                <efbc:FinancingIdentifier>RRF-2.2.2-23-2023-00014</efbc:FinancingIdentifier>
+                <cbc:FundingProgramCode listName="eu-programme">RRF</cbc:FundingProgramCode>
+              </efac:Funding>
+              <efac:SelectionCriteria>
+                <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-supply</cbc:TendererRequirementTypeCode>
+                <cbc:Description languageID="HUN">M/1. Alkalmatlan az ajánlattevő, ha az ajánlati felhívás feladásának napját megelőző három évben nem teljesített az előírásoknak és a szerződésnek megfelelően: - 2. Rész tekintetében olyan referenciamunkát, illetve referenciamunkákat, melyek tárgya legalább nettó 250 000 Ft értékű emelőszerkezet szállítása és/vagy eladása volt. Az alkalmassági feltétel több referenciamunkával is teljesíthető. Egy referencia több részben is felhasználható. Több részre történő ajánlattétel esetén a referencia követelmények mennyiségei és/vagy értékei nem adódnak össze, amennyiben az adott referenciamunka az adott rész tárgyának megfeleltethető. Igazolási mód: M/1. A 321/2015. (X. 30.) Korm. rendelet 1. § (1) bek és 5. § (1) bek alapján az Ajánlattevőnek csatolnia kell az egységes európai közbeszerzési dokumentumot, melynek elegendő a IV. részének „α” szakaszát kitölteni - a Korm. rend 2. § (5) bek alapján az AK elfogadja az érintett gazdasági szereplő egyszerű nyilatkozatát is az M/1. számú műszaki-szakmai alkalmassági követelmény előzetes igazolására. Felhívjuk a figyelmet a Kbt. 62. § (1) bek. i) pontjára, és a Kbt. 73. § (1) bek. c) pontjára. A Korm. rendelet 1. §-ának (2) bek alapján az AK által a Kbt. 69. § (4)-(7) bek alapján az alkalmassági követelményekre vonatkozó igazolások benyújtására felhívott ajánlattevőnek a Korm. rendelet IV. Fejezetének megfelelően kell igazolnia, hogy megfelel az előírt alkalmassági követelményeknek, az alábbiak szerint: M/1. Az ajánlattevőnek ismertetnie kell az ajánlati felhívás feladásának napját megelőző három évben - az előírásoknak és a szerződésnek megfelelően - teljesített szállításait, figyelemmel a Korm. rend 21. § (1) bek a) pontjában és (1a) bek-ben, a 21/A. §-ában, valamint a 22. § (1)-(2) bek-ben foglaltakra. A szerződést kötő másik fél által adott igazolásnak, illetve az ajánlattevő nyilatkozatának tartalmaznia kell legalább: - a szerződést kötő másik fél megnevezését (név és cím), - a szerződést kötő másik fél kapcsolattartójának nevét és elérhetőségét (telefonszám és/vagy email cím) - a szerződés tárgyának rövid leírását olyan részletességgel, melyből az alkalmassági feltételnek való megfelelés egyértelműen megállapítható, - a szállított áruk ellenszolgáltatásának összegét, - a teljesítés (részteljesítés) idejét (kezdő és befejezésének időpontja év, hónap, nap megadásával), - nyilatkozatot arról, hogy a teljesítés az előírásoknak és a szerződésnek megfelelően történt-e. Az ajánlatkérő az M/1 alkalmassági feltétel körében a vizsgált időszak alatt befejezett (teljesített), de legfeljebb hat éven belül megkezdett referenciamunkákat (szállításokat) veszi figyelembe. Az ajánlatkérő a referenciamunka tekintetében a kezdő napon a teljesítés tényleges megkezdésének napját érti. A műszakiszakmai alkalmasság igazolása vonatkozásában alkalmazandóak továbbá a Kbt. 65. §-ának (6)-(7),(9) és (11)-(12) bekezdéseiben, a Kbt. 69. §-ának (11a) bekezdésében, valamint a Kbt. 140. §-ának (9) bekezdésében foglaltak. Ha az előírt alkalmassági követelményeknek az ajánlattevő más szervezet kapacitására támaszkodva felel meg, e szervezetnek - az általa igazolt alkalmassági követelmények tekintetében - az ajánlattevő tekintetében előírt igazolási módokkal azonos módon kell igazolnia az adott alkalmassági feltételnek történő megfelelést [Kbt. 67. § (3) bekezdés].</cbc:Description>
+              </efac:SelectionCriteria>
+            </efext:EformsExtension>
+          </ext:ExtensionContent>
+        </ext:UBLExtension>
+      </ext:UBLExtensions>
+      <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+      <cbc:FundingProgramCode listName="eu-funded">eu-funds</cbc:FundingProgramCode>
+      <cbc:RequiredCurriculaCode listName="requirement-stage">not-requ</cbc:RequiredCurriculaCode>
+      <cbc:RecurringProcurementIndicator>false</cbc:RecurringProcurementIndicator>
+      <cac:RequiredFinancialGuarantee>
+        <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+        <cbc:Description languageID="HUN">Ajánlatkérő nem ír elő ajánlati biztosíték nyújtási kötelezettséget.</cbc:Description>
+      </cac:RequiredFinancialGuarantee>
+      <cac:CallForTendersDocumentReference>
+        <ext:UBLExtensions>
+          <ext:UBLExtension>
+            <ext:ExtensionContent>
+              <efext:EformsExtension>
+                <efac:OfficialLanguages>
+                  <cac:Language>
+                    <cbc:ID>HUN</cbc:ID>
+                  </cac:Language>
+                </efac:OfficialLanguages>
+              </efext:EformsExtension>
+            </ext:ExtensionContent>
+          </ext:UBLExtension>
+        </ext:UBLExtensions>
+        <cbc:ID>DOC-01</cbc:ID>
+        <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+        <cac:Attachment>
+          <cac:ExternalReference>
+            <cbc:URI>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:URI>
+          </cac:ExternalReference>
+        </cac:Attachment>
+      </cac:CallForTendersDocumentReference>
+      <cac:PaymentTerms>
+        <cbc:Note languageID="HUN">Ajánlatkérő előleg igénylését nem teszi lehetővé, részszámlázási lehetőséget nem biztosít. A jelen eljárás fedezetét biztosító projekt száma és elnevezése: RRF-2.2.2-23-2023-00014 Soproni Szakképzési Centrum komplex fejlesztése. A finanszírozás módja: utófinanszírozás. A támogatás intenzitása: 100 %. Az ajánlattétel, szerződés, kifizetések pénzneme: forint (Ft.). Ajánlatkérő az ellenszolgáltatást a Ptk. 6:130. §-ának (1)-(2) bek alapján a teljesítés Ajánlatkérő általi igazolását követően, a jogszabályoknak megfelelően kiállított számla kézhezvételétől számított 30 napon belül átutalással egyenlíti ki. Ajánlatkérő felhívja a figyelmet a Kbt. 135. § (1) és (6) bekezdésében foglaltakra.</cbc:Note>
+      </cac:PaymentTerms>
+      <cac:TendererQualificationRequest>
+        <cbc:CompanyLegalFormCode listName="required">true</cbc:CompanyLegalFormCode>
+        <cbc:CompanyLegalForm languageID="HUN">A Kbt. 35. § (8) bekezdése alapján ajánlatkérő a szerződés teljesítése érdekében nem teszi lehetővé gazdálkodó szervezet létrehozását (projekttársaság). Folytatás a BT-77 mezőhöz: A Kbt. 27/A. §-ára figyelemmel az ajánlatkérő köteles fogadni és feldolgozni az olyan elektronikus számlákat, amelyek megfelelnek az EN 16931-1:2017 számú európai szabványnak és az Európai Bizottság által e szabványhoz az Európai Unió Hivatalos Lapjában közzétett szintaxislistának. Fizetési késedelem esetén a Ptk. 6:155. § (1) bekezdése irányadó. További információ a szerződéstervezetben. Jogszabályi hivatkozás: 2015. évi CXLIII. tv. (Kbt.), 2013. évi V. tv. (Ptk.), 2007. évi CXXII. tv. (Áfa tv.), 2011. évi CXCV. tv. (Áht.) Kötbérfizetési szabályok: Késedelmes teljesítés esetére - amennyiben azért az Eladó felelős - a felek késedelmi kötbérfizetési kötelezettségben állapodnak meg a szerződéskötés során. A késedelmi kötbér mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 0,4 %-a/késedelmes nap. A késedelmi kötbér a teljesítés határidejének túllépése esetén fizetendő, kivéve, ha a Vevő fogadóképtelenségére visszavezethető ok miatt nem képes Eladó a teljesítésre. A késedelmi kötbér maximuma 25 késedelmes nap, maximális mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 10 %-a. Ha Eladó 25 napot meghaladó késedelembe esik, Vevő jogosulttá válik a Szerződéstől való elállásra, felmondásra. Minden megkezdett késedelmes nap 1 napnak számít. Eladó hibás teljesítési kötbér fizetésére köteles, amennyiben hibásan, hiányosan teljesít. A hibás teljesítési kötbér mértéke a hibával érintett termék nettó vételárának 10%-a. A hibás teljesítési kötbér érvényesítése Megrendelő szavatossági igényérvényesítését kizárja. Felek a szerződéskötés során megállapodnak abban, hogy amennyiben az Eladó felelősségi körébe tartozó okból a Szerződés teljesítése meghiúsul - ide értve azt is, ha az Eladó 25 napot meghaladó késedelembe esik, s emiatt a Vevő eláll - az Eladó meghiúsulási kötbér fizetésére köteles. A meghiúsulási kötbér mértéke a meghiúsulással érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 20 %-a. A meghiúsulási kötbér mellett a késedelmi/hibás teljesítési kötbér együttes érvényesítésére nincs lehetőség. A Vevő a kötbérkövetelését írásbeli felszólítás útján érvényesítheti, melynek az Eladó köteles 8 naptári napon belül maradéktalanul eleget tenni. Amennyiben az Eladó a felhívás kézhezvételét követő 3 napon belül érdemi - indoklással és bizonyítékokkal alátámasztott - kimentést nem tesz, akkor a kötbérkövetelés az Eladó részéről elismertnek tekinthető és ezzel beszámíthatóvá válik, a Kbt. 135.§ (6) bekezdés feltételeinek teljesülése esetén. Vevő követelheti a kötbért meghaladó igazolt kárát is. Jótállás: Eladó az eszközökre 12 havi teljes körű jótállást vállal. A többletjótállás vállalása értékelési szempont. A jótállás feltételeit a jótállási jegy és szerződéstervezet tartalmazza.</cbc:CompanyLegalForm>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="einvoicing">required</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="esignature-submission">true</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="nda">false</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:AwardingTerms>
+        <cac:AwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>5</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">quality</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Kötelező 12 hónapos jótálláson felül vállalt többlet-jótállás ideje (min. 0 hónap max. 24 hónap)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>95</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">price</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Teljes vételár (nettó HUF)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+        </cac:AwardingCriterion>
+      </cac:AwardingTerms>
+      <cac:AdditionalInformationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:AdditionalInformationParty>
+      <cac:TenderRecipientParty>
+        <cbc:EndpointID>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:EndpointID>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderRecipientParty>
+      <cac:TenderEvaluationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderEvaluationParty>
+      <cac:TenderValidityPeriod>
+        <cbc:DurationMeasure unitCode="DAY">60</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:AppealTerms>
+        <cac:PresentationPeriod>
+          <cbc:Description languageID="HUN">A Kbt. 148. §- a szerint.</cbc:Description>
+        </cac:PresentationPeriod>
+        <cac:AppealInformationParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0004</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealInformationParty>
+        <cac:AppealReceiverParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0003</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealReceiverParty>
+      </cac:AppealTerms>
+      <cac:Language>
+        <cbc:ID>HUN</cbc:ID>
+      </cac:Language>
+      <cac:PostAwardProcess>
+        <cbc:ElectronicOrderUsageIndicator>false</cbc:ElectronicOrderUsageIndicator>
+        <cbc:ElectronicPaymentUsageIndicator>true</cbc:ElectronicPaymentUsageIndicator>
+      </cac:PostAwardProcess>
+    </cac:TenderingTerms>
+    <cac:TenderingProcess>
+      <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+      <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-07-14+02:00</cbc:EndDate>
+        <cbc:EndTime>10:00:00+02:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:OpenTenderEvent>
+        <cbc:OccurrenceDate>2025-07-14+02:00</cbc:OccurrenceDate>
+        <cbc:OccurrenceTime>11:00:00+02:00</cbc:OccurrenceTime>
+        <cbc:Description languageID="HUN">A Kbt. 68. §-a és a 424/2017. (XII.19.) Korm.rend. 15. §-a szerint. Az ajánlati kötöttség BT-98 mező szerinti időtartamának indoka, hogy a közbeszerzési eljárást külön jogszabályban előírt folyamatba épített ellenőrzés mellett folytatják le.</cbc:Description>
+        <cac:OccurenceLocation>
+          <cbc:Description languageID="HUN">www.ekr.gov.hu</cbc:Description>
+        </cac:OccurenceLocation>
+      </cac:OpenTenderEvent>
+      <cac:AuctionTerms>
+        <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+      </cac:AuctionTerms>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+    </cac:TenderingProcess>
+    <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">EKR000394082025/2</cbc:ID>
+      <cbc:Name languageID="HUN">Magasraklap emelő</cbc:Name>
+      <cbc:Description languageID="HUN">Magasraklap emelő, 1 db Elvárt paraméterek: hidraulikus működtetés, fokozatmentesen szabályozható emelés és süllyesztés Teherbíró képesség: min 600 kg, max.1000 kg Villaemelkedés: 1000-1600 mm Minimális villaemelkedés 90 mm</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="HUN">A BT-763 mezőhöz magyarázat: Ajánlat benyújtása nem kötelező valamennyi részajánlati körben, az csak lehetőség.</cbc:Note>
+      <cbc:SMESuitableIndicator>true</cbc:SMESuitableIndicator>
+      <cac:MainCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">39162110</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">34952000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">42416300</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+        <cac:Address>
+          <cbc:StreetName>Ferenczy János</cbc:StreetName>
+          <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+          <cbc:CityName>Sopron</cbc:CityName>
+          <cbc:PostalZone>9400</cbc:PostalZone>
+          <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+          <cac:AddressLine>
+            <cbc:Line>60.</cbc:Line>
+          </cac:AddressLine>
+          <cac:Country>
+            <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:Address>
+      </cac:RealizedLocation>
+      <cac:PlannedPeriod>
+        <cbc:DurationMeasure unitCode="MONTH">4</cbc:DurationMeasure>
+      </cac:PlannedPeriod>
+    </cac:ProcurementProject>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0003</cbc:ID>
+    <cac:TenderingTerms>
+      <ext:UBLExtensions>
+        <ext:UBLExtension>
+          <ext:ExtensionContent>
+            <efext:EformsExtension>
+              <efac:Funding>
+                <efbc:FinancingIdentifier>RRF-2.2.2-23-2023-00014</efbc:FinancingIdentifier>
+                <cbc:FundingProgramCode listName="eu-programme">RRF</cbc:FundingProgramCode>
+              </efac:Funding>
+              <efac:SelectionCriteria>
+                <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-supply</cbc:TendererRequirementTypeCode>
+                <cbc:Description languageID="HUN">M/1. Alkalmatlan az ajánlattevő, ha az ajánlati felhívás feladásának napját megelőző három évben nem teljesített az előírásoknak és a szerződésnek megfelelően: - 3. Rész tekintetében olyan referenciamunkát, illetve referenciamunkákat, melyek tárgya legalább 1 db, gépjármű-mechatronikai gép és/vagy eszköz szállítása és/vagy eladása volt. Az alkalmassági feltétel több referenciamunkával is teljesíthető. Egy referencia több részben is felhasználható. Több részre történő ajánlattétel esetén a referencia követelmények mennyiségei és/vagy értékei nem adódnak össze, amennyiben az adott referenciamunka az adott rész tárgyának megfeleltethető. Igazolási mód: M/1. A 321/2015. (X. 30.) Korm. rendelet 1. § (1) bek és 5. § (1) bek alapján az Ajánlattevőnek csatolnia kell az egységes európai közbeszerzési dokumentumot, melynek elegendő a IV. részének „α” szakaszát kitölteni - a Korm. rend 2. § (5) bek alapján az AK elfogadja az érintett gazdasági szereplő egyszerű nyilatkozatát is az M/1. számú műszaki-szakmai alkalmassági követelmény előzetes igazolására. Felhívjuk a figyelmet a Kbt. 62. § (1) bek. i) pontjára, és a Kbt. 73. § (1) bek. c) pontjára. A Korm. rendelet 1. §-ának (2) bek alapján az AK által a Kbt. 69. § (4)-(7) bek alapján az alkalmassági követelményekre vonatkozó igazolások benyújtására felhívott ajánlattevőnek a Korm. rendelet IV. Fejezetének megfelelően kell igazolnia, hogy megfelel az előírt alkalmassági követelményeknek, az alábbiak szerint: M/1. Az ajánlattevőnek ismertetnie kell az ajánlati felhívás feladásának napját megelőző három évben - az előírásoknak és a szerződésnek megfelelően - teljesített szállításait, figyelemmel a Korm. rend 21. § (1) bek a) pontjában és (1a) bek-ben, a 21/A. §-ában, valamint a 22. § (1)-(2) bek-ben foglaltakra. A szerződést kötő másik fél által adott igazolásnak, illetve az ajánlattevő nyilatkozatának tartalmaznia kell legalább: - a szerződést kötő másik fél megnevezését (név és cím), - a szerződést kötő másik fél kapcsolattartójának nevét és elérhetőségét (telefonszám és/vagy email cím) - a szerződés tárgyának rövid leírását olyan részletességgel, melyből az alkalmassági feltételnek való megfelelés egyértelműen megállapítható, - a szállított áruk mennyiségét, - a teljesítés (részteljesítés) idejét (kezdő és befejezésének időpontja év, hónap, nap megadásával), - nyilatkozatot arról, hogy a teljesítés az előírásoknak és a szerződésnek megfelelően történt-e. Az ajánlatkérő az M/1 alkalmassági feltétel körében a vizsgált időszak alatt befejezett (teljesített), de legfeljebb hat éven belül megkezdett referenciamunkákat (szállításokat) veszi figyelembe. Az ajánlatkérő a referenciamunka tekintetében a kezdő napon a teljesítés tényleges megkezdésének napját érti. A műszakiszakmai alkalmasság igazolása vonatkozásában alkalmazandóak továbbá a Kbt. 65. §-ának (6)-(7),(9) és (11)-(12) bekezdéseiben, a Kbt. 69. §-ának (11a) bekezdésében, valamint a Kbt. 140. §-ának (9) bekezdésében foglaltak. Ha az előírt alkalmassági követelményeknek az ajánlattevő más szervezet kapacitására támaszkodva felel meg, e szervezetnek - az általa igazolt alkalmassági követelmények tekintetében - az ajánlattevő tekintetében előírt igazolási módokkal azonos módon kell igazolnia az adott alkalmassági feltételnek történő megfelelést [Kbt. 67. § (3) bekezdés].</cbc:Description>
+              </efac:SelectionCriteria>
+            </efext:EformsExtension>
+          </ext:ExtensionContent>
+        </ext:UBLExtension>
+      </ext:UBLExtensions>
+      <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+      <cbc:FundingProgramCode listName="eu-funded">eu-funds</cbc:FundingProgramCode>
+      <cbc:RequiredCurriculaCode listName="requirement-stage">not-requ</cbc:RequiredCurriculaCode>
+      <cbc:RecurringProcurementIndicator>false</cbc:RecurringProcurementIndicator>
+      <cac:RequiredFinancialGuarantee>
+        <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+        <cbc:Description languageID="HUN">Ajánlatkérő nem ír elő ajánlati biztosíték nyújtási kötelezettséget.</cbc:Description>
+      </cac:RequiredFinancialGuarantee>
+      <cac:CallForTendersDocumentReference>
+        <ext:UBLExtensions>
+          <ext:UBLExtension>
+            <ext:ExtensionContent>
+              <efext:EformsExtension>
+                <efac:OfficialLanguages>
+                  <cac:Language>
+                    <cbc:ID>HUN</cbc:ID>
+                  </cac:Language>
+                </efac:OfficialLanguages>
+              </efext:EformsExtension>
+            </ext:ExtensionContent>
+          </ext:UBLExtension>
+        </ext:UBLExtensions>
+        <cbc:ID>DOC-01</cbc:ID>
+        <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+        <cac:Attachment>
+          <cac:ExternalReference>
+            <cbc:URI>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:URI>
+          </cac:ExternalReference>
+        </cac:Attachment>
+      </cac:CallForTendersDocumentReference>
+      <cac:PaymentTerms>
+        <cbc:Note languageID="HUN">Ajánlatkérő előleg igénylését nem teszi lehetővé, részszámlázási lehetőséget nem biztosít. A jelen eljárás fedezetét biztosító projekt száma és elnevezése: RRF-2.2.2-23-2023-00014 Soproni Szakképzési Centrum komplex fejlesztése. A finanszírozás módja: utófinanszírozás. A támogatás intenzitása: 100 %. Az ajánlattétel, szerződés, kifizetések pénzneme: forint (Ft.). Ajánlatkérő az ellenszolgáltatást a Ptk. 6:130. §-ának (1)-(2) bek alapján a teljesítés Ajánlatkérő általi igazolását követően, a jogszabályoknak megfelelően kiállított számla kézhezvételétől számított 30 napon belül átutalással egyenlíti ki. Ajánlatkérő felhívja a figyelmet a Kbt. 135. § (1) és (6) bekezdésében foglaltakra.</cbc:Note>
+      </cac:PaymentTerms>
+      <cac:TendererQualificationRequest>
+        <cbc:CompanyLegalFormCode listName="required">true</cbc:CompanyLegalFormCode>
+        <cbc:CompanyLegalForm languageID="HUN">A Kbt. 35. § (8) bekezdése alapján ajánlatkérő a szerződés teljesítése érdekében nem teszi lehetővé gazdálkodó szervezet létrehozását (projekttársaság). Folytatás a BT-77 mezőhöz: A Kbt. 27/A. §-ára figyelemmel az ajánlatkérő köteles fogadni és feldolgozni az olyan elektronikus számlákat, amelyek megfelelnek az EN 16931-1:2017 számú európai szabványnak és az Európai Bizottság által e szabványhoz az Európai Unió Hivatalos Lapjában közzétett szintaxislistának. Fizetési késedelem esetén a Ptk. 6:155. § (1) bekezdése irányadó. További információ a szerződéstervezetben. Jogszabályi hivatkozás: 2015. évi CXLIII. tv. (Kbt.), 2013. évi V. tv. (Ptk.), 2007. évi CXXII. tv. (Áfa tv.), 2011. évi CXCV. tv. (Áht.) Kötbérfizetési szabályok: Késedelmes teljesítés esetére - amennyiben azért az Eladó felelős - a felek késedelmi kötbérfizetési kötelezettségben állapodnak meg a szerződéskötés során. A késedelmi kötbér mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 0,4 %-a/késedelmes nap. A késedelmi kötbér a teljesítés határidejének túllépése esetén fizetendő, kivéve, ha a Vevő fogadóképtelenségére visszavezethető ok miatt nem képes Eladó a teljesítésre. A késedelmi kötbér maximuma 25 késedelmes nap, maximális mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 10 %-a. Ha Eladó 25 napot meghaladó késedelembe esik, Vevő jogosulttá válik a Szerződéstől való elállásra, felmondásra. Minden megkezdett késedelmes nap 1 napnak számít. Eladó hibás teljesítési kötbér fizetésére köteles, amennyiben hibásan, hiányosan teljesít. A hibás teljesítési kötbér mértéke a hibával érintett termék nettó vételárának 10%-a. A hibás teljesítési kötbér érvényesítése Megrendelő szavatossági igényérvényesítését kizárja. Felek a szerződéskötés során megállapodnak abban, hogy amennyiben az Eladó felelősségi körébe tartozó okból a Szerződés teljesítése meghiúsul - ide értve azt is, ha az Eladó 25 napot meghaladó késedelembe esik, s emiatt a Vevő eláll - az Eladó meghiúsulási kötbér fizetésére köteles. A meghiúsulási kötbér mértéke a meghiúsulással érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 20 %-a. A meghiúsulási kötbér mellett a késedelmi/hibás teljesítési kötbér együttes érvényesítésére nincs lehetőség. A Vevő a kötbérkövetelését írásbeli felszólítás útján érvényesítheti, melynek az Eladó köteles 8 naptári napon belül maradéktalanul eleget tenni. Amennyiben az Eladó a felhívás kézhezvételét követő 3 napon belül érdemi - indoklással és bizonyítékokkal alátámasztott - kimentést nem tesz, akkor a kötbérkövetelés az Eladó részéről elismertnek tekinthető és ezzel beszámíthatóvá válik, a Kbt. 135.§ (6) bekezdés feltételeinek teljesülése esetén. Vevő követelheti a kötbért meghaladó igazolt kárát is. Jótállás: Eladó az eszközökre 12 havi teljes körű jótállást vállal. A többletjótállás vállalása értékelési szempont. A jótállás feltételeit a jótállási jegy és szerződéstervezet tartalmazza.</cbc:CompanyLegalForm>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="einvoicing">required</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="esignature-submission">true</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="nda">false</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:AwardingTerms>
+        <cac:AwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>5</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">quality</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Kötelező 12 hónapos jótálláson felül vállalt többlet-jótállás ideje (min. 0 hónap max. 24 hónap)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>95</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">price</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Teljes vételár (nettó HUF)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+        </cac:AwardingCriterion>
+      </cac:AwardingTerms>
+      <cac:AdditionalInformationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:AdditionalInformationParty>
+      <cac:TenderRecipientParty>
+        <cbc:EndpointID>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:EndpointID>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderRecipientParty>
+      <cac:TenderEvaluationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderEvaluationParty>
+      <cac:TenderValidityPeriod>
+        <cbc:DurationMeasure unitCode="DAY">60</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:AppealTerms>
+        <cac:PresentationPeriod>
+          <cbc:Description languageID="HUN">A Kbt. 148. §- a szerint.</cbc:Description>
+        </cac:PresentationPeriod>
+        <cac:AppealInformationParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0004</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealInformationParty>
+        <cac:AppealReceiverParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0003</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealReceiverParty>
+      </cac:AppealTerms>
+      <cac:Language>
+        <cbc:ID>HUN</cbc:ID>
+      </cac:Language>
+      <cac:PostAwardProcess>
+        <cbc:ElectronicOrderUsageIndicator>false</cbc:ElectronicOrderUsageIndicator>
+        <cbc:ElectronicPaymentUsageIndicator>true</cbc:ElectronicPaymentUsageIndicator>
+      </cac:PostAwardProcess>
+    </cac:TenderingTerms>
+    <cac:TenderingProcess>
+      <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+      <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-07-14+02:00</cbc:EndDate>
+        <cbc:EndTime>10:00:00+02:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:OpenTenderEvent>
+        <cbc:OccurrenceDate>2025-07-14+02:00</cbc:OccurrenceDate>
+        <cbc:OccurrenceTime>11:00:00+02:00</cbc:OccurrenceTime>
+        <cbc:Description languageID="HUN">A Kbt. 68. §-a és a 424/2017. (XII.19.) Korm.rend. 15. §-a szerint. Az ajánlati kötöttség BT-98 mező szerinti időtartamának indoka, hogy a közbeszerzési eljárást külön jogszabályban előírt folyamatba épített ellenőrzés mellett folytatják le.</cbc:Description>
+        <cac:OccurenceLocation>
+          <cbc:Description languageID="HUN">www.ekr.gov.hu</cbc:Description>
+        </cac:OccurenceLocation>
+      </cac:OpenTenderEvent>
+      <cac:AuctionTerms>
+        <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+      </cac:AuctionTerms>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+    </cac:TenderingProcess>
+    <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">EKR000394082025/3</cbc:ID>
+      <cbc:Name languageID="HUN">Elektromos kerékpár</cbc:Name>
+      <cbc:Description languageID="HUN">Nyomaték-szenzoros elektromos kerékpár, 2 db Műszaki specifikáció: Nyomatékszenzoros hajtás Legalább 700Wh akkumulátorkapacitás Magasvázas, Trekking/Túra kivitel láncváltó esetén minimum 9fokozat vagy agyváltó esetén minimum 8 fokozat Gyárilag szerelt sárhányó, csomagtartó, világítás legalább 27,5”-os kerékméret Vázméret: min. 50 max 55 cm</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="HUN">A BT-763 mezőhöz magyarázat: Ajánlat benyújtása nem kötelező valamennyi részajánlati körben, az csak lehetőség.</cbc:Note>
+      <cbc:SMESuitableIndicator>true</cbc:SMESuitableIndicator>
+      <cac:MainCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">39162110</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">34430000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">34431000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+        <cac:Address>
+          <cbc:StreetName>Ferenczy János</cbc:StreetName>
+          <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+          <cbc:CityName>Sopron</cbc:CityName>
+          <cbc:PostalZone>9400</cbc:PostalZone>
+          <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+          <cac:AddressLine>
+            <cbc:Line>60.</cbc:Line>
+          </cac:AddressLine>
+          <cac:Country>
+            <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:Address>
+      </cac:RealizedLocation>
+      <cac:PlannedPeriod>
+        <cbc:DurationMeasure unitCode="MONTH">4</cbc:DurationMeasure>
+      </cac:PlannedPeriod>
+    </cac:ProcurementProject>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0004</cbc:ID>
+    <cac:TenderingTerms>
+      <ext:UBLExtensions>
+        <ext:UBLExtension>
+          <ext:ExtensionContent>
+            <efext:EformsExtension>
+              <efac:Funding>
+                <efbc:FinancingIdentifier>RRF-2.2.2-23-2023-00014</efbc:FinancingIdentifier>
+                <cbc:FundingProgramCode listName="eu-programme">RRF</cbc:FundingProgramCode>
+              </efac:Funding>
+              <efac:SelectionCriteria>
+                <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-supply</cbc:TendererRequirementTypeCode>
+                <cbc:Description languageID="HUN">M/1. Alkalmatlan az ajánlattevő, ha az ajánlati felhívás feladásának napját megelőző három évben nem teljesített az előírásoknak és a szerződésnek megfelelően: - 4. Rész tekintetében olyan referenciamunkát, illetve referenciamunkákat, melyek tárgya legalább nettó 30 M Ft értékű, mechatronikai gép és/vagy eszköz szállítása és/vagy eladása volt. Az alkalmassági feltétel több referenciamunkával is teljesíthető. Egy referencia több részben is felhasználható. Több részre történő ajánlattétel esetén a referencia követelmények mennyiségei és/vagy értékei nem adódnak össze, amennyiben az adott referenciamunka az adott rész tárgyának megfeleltethető. Igazolási mód: M/1. A 321/2015. (X. 30.) Korm. rendelet 1. § (1) bek és 5. § (1) bek alapján az Ajánlattevőnek csatolnia kell az egységes európai közbeszerzési dokumentumot, melynek elegendő a IV. részének „α” szakaszát kitölteni - a Korm. rend 2. § (5) bek alapján az AK elfogadja az érintett gazdasági szereplő egyszerű nyilatkozatát is az M/1. számú műszaki-szakmai alkalmassági követelmény előzetes igazolására. Felhívjuk a figyelmet a Kbt. 62. § (1) bek. i) pontjára, és a Kbt. 73. § (1) bek. c) pontjára. A Korm. rendelet 1. §-ának (2) bek alapján az AK által a Kbt. 69. § (4)-(7) bek alapján az alkalmassági követelményekre vonatkozó igazolások benyújtására felhívott ajánlattevőnek a Korm. rendelet IV. Fejezetének megfelelően kell igazolnia, hogy megfelel az előírt alkalmassági követelményeknek, az alábbiak szerint: M/1. Az ajánlattevőnek ismertetnie kell az ajánlati felhívás feladásának napját megelőző három évben - az előírásoknak és a szerződésnek megfelelően - teljesített szállításait, figyelemmel a Korm. rend 21. § (1) bek a) pontjában és (1a) bek-ben, a 21/A. §-ában, valamint a 22. § (1)-(2) bek-ben foglaltakra. A szerződést kötő másik fél által adott igazolásnak, illetve az ajánlattevő nyilatkozatának tartalmaznia kell legalább: - a szerződést kötő másik fél megnevezését (név és cím), - a szerződést kötő másik fél kapcsolattartójának nevét és elérhetőségét (telefonszám és/vagy email cím) - a szerződés tárgyának rövid leírását olyan részletességgel, melyből az alkalmassági feltételnek való megfelelés egyértelműen megállapítható, - a szállított áruk ellenszolgáltatásának összegét, - a teljesítés (részteljesítés) idejét (kezdő és befejezésének időpontja év, hónap, nap megadásával), - nyilatkozatot arról, hogy a teljesítés az előírásoknak és a szerződésnek megfelelően történt-e. Az ajánlatkérő az M/1 alkalmassági feltétel körében a vizsgált időszak alatt befejezett (teljesített), de legfeljebb hat éven belül megkezdett referenciamunkákat (szállításokat) veszi figyelembe. Az ajánlatkérő a referenciamunka tekintetében a kezdő napon a teljesítés tényleges megkezdésének napját érti. A műszakiszakmai alkalmasság igazolása vonatkozásában alkalmazandóak továbbá a Kbt. 65. §-ának (6)-(7),(9) és (11)-(12) bekezdéseiben, a Kbt. 69. §-ának (11a) bekezdésében, valamint a Kbt. 140. §-ának (9) bekezdésében foglaltak. Ha az előírt alkalmassági követelményeknek az ajánlattevő más szervezet kapacitására támaszkodva felel meg, e szervezetnek - az általa igazolt alkalmassági követelmények tekintetében - az ajánlattevő tekintetében előírt igazolási módokkal azonos módon kell igazolnia az adott alkalmassági feltételnek történő megfelelést [Kbt. 67. § (3) bekezdés].</cbc:Description>
+              </efac:SelectionCriteria>
+            </efext:EformsExtension>
+          </ext:ExtensionContent>
+        </ext:UBLExtension>
+      </ext:UBLExtensions>
+      <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+      <cbc:FundingProgramCode listName="eu-funded">eu-funds</cbc:FundingProgramCode>
+      <cbc:RequiredCurriculaCode listName="requirement-stage">not-requ</cbc:RequiredCurriculaCode>
+      <cbc:RecurringProcurementIndicator>false</cbc:RecurringProcurementIndicator>
+      <cac:RequiredFinancialGuarantee>
+        <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+        <cbc:Description languageID="HUN">Ajánlatkérő nem ír elő ajánlati biztosíték nyújtási kötelezettséget.</cbc:Description>
+      </cac:RequiredFinancialGuarantee>
+      <cac:CallForTendersDocumentReference>
+        <ext:UBLExtensions>
+          <ext:UBLExtension>
+            <ext:ExtensionContent>
+              <efext:EformsExtension>
+                <efac:OfficialLanguages>
+                  <cac:Language>
+                    <cbc:ID>HUN</cbc:ID>
+                  </cac:Language>
+                </efac:OfficialLanguages>
+              </efext:EformsExtension>
+            </ext:ExtensionContent>
+          </ext:UBLExtension>
+        </ext:UBLExtensions>
+        <cbc:ID>DOC-01</cbc:ID>
+        <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+        <cac:Attachment>
+          <cac:ExternalReference>
+            <cbc:URI>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:URI>
+          </cac:ExternalReference>
+        </cac:Attachment>
+      </cac:CallForTendersDocumentReference>
+      <cac:PaymentTerms>
+        <cbc:Note languageID="HUN">Ajánlatkérő előleg igénylését nem teszi lehetővé, részszámlázási lehetőséget nem biztosít. A jelen eljárás fedezetét biztosító projekt száma és elnevezése: RRF-2.2.2-23-2023-00014 Soproni Szakképzési Centrum komplex fejlesztése. A finanszírozás módja: utófinanszírozás. A támogatás intenzitása: 100 %. Az ajánlattétel, szerződés, kifizetések pénzneme: forint (Ft.). Ajánlatkérő az ellenszolgáltatást a Ptk. 6:130. §-ának (1)-(2) bek alapján a teljesítés Ajánlatkérő általi igazolását követően, a jogszabályoknak megfelelően kiállított számla kézhezvételétől számított 30 napon belül átutalással egyenlíti ki. Ajánlatkérő felhívja a figyelmet a Kbt. 135. § (1) és (6) bekezdésében foglaltakra.</cbc:Note>
+      </cac:PaymentTerms>
+      <cac:TendererQualificationRequest>
+        <cbc:CompanyLegalFormCode listName="required">true</cbc:CompanyLegalFormCode>
+        <cbc:CompanyLegalForm languageID="HUN">A Kbt. 35. § (8) bekezdése alapján ajánlatkérő a szerződés teljesítése érdekében nem teszi lehetővé gazdálkodó szervezet létrehozását (projekttársaság). Folytatás a BT-77 mezőhöz: A Kbt. 27/A. §-ára figyelemmel az ajánlatkérő köteles fogadni és feldolgozni az olyan elektronikus számlákat, amelyek megfelelnek az EN 16931-1:2017 számú európai szabványnak és az Európai Bizottság által e szabványhoz az Európai Unió Hivatalos Lapjában közzétett szintaxislistának. Fizetési késedelem esetén a Ptk. 6:155. § (1) bekezdése irányadó. További információ a szerződéstervezetben. Jogszabályi hivatkozás: 2015. évi CXLIII. tv. (Kbt.), 2013. évi V. tv. (Ptk.), 2007. évi CXXII. tv. (Áfa tv.), 2011. évi CXCV. tv. (Áht.) Kötbérfizetési szabályok: Késedelmes teljesítés esetére - amennyiben azért az Eladó felelős - a felek késedelmi kötbérfizetési kötelezettségben állapodnak meg a szerződéskötés során. A késedelmi kötbér mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 0,4 %-a/késedelmes nap. A késedelmi kötbér a teljesítés határidejének túllépése esetén fizetendő, kivéve, ha a Vevő fogadóképtelenségére visszavezethető ok miatt nem képes Eladó a teljesítésre. A késedelmi kötbér maximuma 25 késedelmes nap, maximális mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 10 %-a. Ha Eladó 25 napot meghaladó késedelembe esik, Vevő jogosulttá válik a Szerződéstől való elállásra, felmondásra. Minden megkezdett késedelmes nap 1 napnak számít. Eladó hibás teljesítési kötbér fizetésére köteles, amennyiben hibásan, hiányosan teljesít. A hibás teljesítési kötbér mértéke a hibával érintett termék nettó vételárának 10%-a. A hibás teljesítési kötbér érvényesítése Megrendelő szavatossági igényérvényesítését kizárja. Felek a szerződéskötés során megállapodnak abban, hogy amennyiben az Eladó felelősségi körébe tartozó okból a Szerződés teljesítése meghiúsul - ide értve azt is, ha az Eladó 25 napot meghaladó késedelembe esik, s emiatt a Vevő eláll - az Eladó meghiúsulási kötbér fizetésére köteles. A meghiúsulási kötbér mértéke a meghiúsulással érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 20 %-a. A meghiúsulási kötbér mellett a késedelmi/hibás teljesítési kötbér együttes érvényesítésére nincs lehetőség. A Vevő a kötbérkövetelését írásbeli felszólítás útján érvényesítheti, melynek az Eladó köteles 8 naptári napon belül maradéktalanul eleget tenni. Amennyiben az Eladó a felhívás kézhezvételét követő 3 napon belül érdemi - indoklással és bizonyítékokkal alátámasztott - kimentést nem tesz, akkor a kötbérkövetelés az Eladó részéről elismertnek tekinthető és ezzel beszámíthatóvá válik, a Kbt. 135.§ (6) bekezdés feltételeinek teljesülése esetén. Vevő követelheti a kötbért meghaladó igazolt kárát is. Jótállás: Eladó az eszközökre 12 havi teljes körű jótállást vállal. A többletjótállás vállalása értékelési szempont. A jótállás feltételeit a jótállási jegy és szerződéstervezet tartalmazza.</cbc:CompanyLegalForm>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="einvoicing">required</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="esignature-submission">true</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="nda">false</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:AwardingTerms>
+        <cac:AwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>5</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">quality</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Kötelező 12 hónapos jótálláson felül vállalt többlet-jótállás ideje (min. 0 hónap max. 24 hónap)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>95</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">price</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Teljes vételár (nettó HUF)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+        </cac:AwardingCriterion>
+      </cac:AwardingTerms>
+      <cac:AdditionalInformationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:AdditionalInformationParty>
+      <cac:TenderRecipientParty>
+        <cbc:EndpointID>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:EndpointID>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderRecipientParty>
+      <cac:TenderEvaluationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderEvaluationParty>
+      <cac:TenderValidityPeriod>
+        <cbc:DurationMeasure unitCode="DAY">60</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:AppealTerms>
+        <cac:PresentationPeriod>
+          <cbc:Description languageID="HUN">A Kbt. 148. §- a szerint.</cbc:Description>
+        </cac:PresentationPeriod>
+        <cac:AppealInformationParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0004</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealInformationParty>
+        <cac:AppealReceiverParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0003</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealReceiverParty>
+      </cac:AppealTerms>
+      <cac:Language>
+        <cbc:ID>HUN</cbc:ID>
+      </cac:Language>
+      <cac:PostAwardProcess>
+        <cbc:ElectronicOrderUsageIndicator>false</cbc:ElectronicOrderUsageIndicator>
+        <cbc:ElectronicPaymentUsageIndicator>true</cbc:ElectronicPaymentUsageIndicator>
+      </cac:PostAwardProcess>
+    </cac:TenderingTerms>
+    <cac:TenderingProcess>
+      <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+      <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-07-14+02:00</cbc:EndDate>
+        <cbc:EndTime>10:00:00+02:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:OpenTenderEvent>
+        <cbc:OccurrenceDate>2025-07-14+02:00</cbc:OccurrenceDate>
+        <cbc:OccurrenceTime>11:00:00+02:00</cbc:OccurrenceTime>
+        <cbc:Description languageID="HUN">A Kbt. 68. §-a és a 424/2017. (XII.19.) Korm.rend. 15. §-a szerint. Az ajánlati kötöttség BT-98 mező szerinti időtartamának indoka, hogy a közbeszerzési eljárást külön jogszabályban előírt folyamatba épített ellenőrzés mellett folytatják le.</cbc:Description>
+        <cac:OccurenceLocation>
+          <cbc:Description languageID="HUN">www.ekr.gov.hu</cbc:Description>
+        </cac:OccurenceLocation>
+      </cac:OpenTenderEvent>
+      <cac:AuctionTerms>
+        <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+      </cac:AuctionTerms>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+    </cac:TenderingProcess>
+    <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">EKR000394082025/4</cbc:ID>
+      <cbc:Name languageID="HUN">Mechatronika oktató készlet</cbc:Name>
+      <cbc:Description languageID="HUN">Mechatronikai oktatókészlet, 1 db Elemei: Adagoló állomás Mérő állomás Munkadarab szortírozó állomás Munkadarab szerelő állomás Dobozoló állomás Gyártósori hibagenerátor Állomást kezelő panel Állomást tartó kocsi Szerelhető munkadarabok Manuális állomást tesztelő eszköz Szerszámos készlet e-learning tanulási platform Safety készlet Pneumatikus gépbiztonság készlet Vákuumtechnika oktatókészlet Mechatronikai adatfeldolgozó rendszer Szenzorika készlet Okos szenzorika készlet PLC haladó oktatócsomag Ipari vezérlő szoftver Ipari vezérlő - PLC és kiegészítői Emulációs ki / bemeneti eszköz Emulációs ki / bemeneti eszköz kiegészítői Pneumatika szimulációs program Hidraulika szimulációs program Elektronika szimulációs program</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="HUN">A BT-763 mezőhöz magyarázat: Ajánlat benyújtása nem kötelező valamennyi részajánlati körben, az csak lehetőség.</cbc:Note>
+      <cbc:SMESuitableIndicator>true</cbc:SMESuitableIndicator>
+      <cac:MainCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">39162110</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">38300000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">38410000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">38550000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">48100000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+        <cac:Address>
+          <cbc:StreetName>Ferenczy János</cbc:StreetName>
+          <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+          <cbc:CityName>Sopron</cbc:CityName>
+          <cbc:PostalZone>9400</cbc:PostalZone>
+          <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+          <cac:AddressLine>
+            <cbc:Line>60</cbc:Line>
+          </cac:AddressLine>
+          <cac:Country>
+            <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:Address>
+      </cac:RealizedLocation>
+      <cac:PlannedPeriod>
+        <cbc:DurationMeasure unitCode="MONTH">8</cbc:DurationMeasure>
+      </cac:PlannedPeriod>
+    </cac:ProcurementProject>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0005</cbc:ID>
+    <cac:TenderingTerms>
+      <ext:UBLExtensions>
+        <ext:UBLExtension>
+          <ext:ExtensionContent>
+            <efext:EformsExtension>
+              <efac:Funding>
+                <efbc:FinancingIdentifier>RRF-2.2.2-23-2023-00014</efbc:FinancingIdentifier>
+                <cbc:FundingProgramCode listName="eu-programme">RRF</cbc:FundingProgramCode>
+              </efac:Funding>
+              <efac:SelectionCriteria>
+                <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-supply</cbc:TendererRequirementTypeCode>
+                <cbc:Description languageID="HUN">M/1. Alkalmatlan az ajánlattevő, ha az ajánlati felhívás feladásának napját megelőző három évben nem teljesített az előírásoknak és a szerződésnek megfelelően: - 5. Rész tekintetében olyan referenciamunkát, illetve referenciamunkákat, melyek tárgya legalább nettó 15 M Ft értékű, mechatronikai gép és/vagy eszköz szállítása és/vagy eladása volt. Az alkalmassági feltétel több referenciamunkával is teljesíthető. Egy referencia több részben is felhasználható. Több részre történő ajánlattétel esetén a referencia követelmények mennyiségei és/vagy értékei nem adódnak össze, amennyiben az adott referenciamunka az adott rész tárgyának megfeleltethető. Igazolási mód: M/1. A 321/2015. (X. 30.) Korm. rendelet 1. § (1) bek és 5. § (1) bek alapján az Ajánlattevőnek csatolnia kell az egységes európai közbeszerzési dokumentumot, melynek elegendő a IV. részének „α” szakaszát kitölteni - a Korm. rend 2. § (5) bek alapján az AK elfogadja az érintett gazdasági szereplő egyszerű nyilatkozatát is az M/1. számú műszaki-szakmai alkalmassági követelmény előzetes igazolására. Felhívjuk a figyelmet a Kbt. 62. § (1) bek. i) pontjára, és a Kbt. 73. § (1) bek. c) pontjára. A Korm. rendelet 1. §-ának (2) bek alapján az AK által a Kbt. 69. § (4)-(7) bek alapján az alkalmassági követelményekre vonatkozó igazolások benyújtására felhívott ajánlattevőnek a Korm. rendelet IV. Fejezetének megfelelően kell igazolnia, hogy megfelel az előírt alkalmassági követelményeknek, az alábbiak szerint: M/1. Az ajánlattevőnek ismertetnie kell az ajánlati felhívás feladásának napját megelőző három évben - az előírásoknak és a szerződésnek megfelelően - teljesített szállításait, figyelemmel a Korm. rend 21. § (1) bek a) pontjában és (1a) bek-ben, a 21/A. §-ában, valamint a 22. § (1)-(2) bek-ben foglaltakra. A szerződést kötő másik fél által adott igazolásnak, illetve az ajánlattevő nyilatkozatának tartalmaznia kell legalább: - a szerződést kötő másik fél megnevezését (név és cím), - a szerződést kötő másik fél kapcsolattartójának nevét és elérhetőségét (telefonszám és/vagy email cím) - a szerződés tárgyának rövid leírását olyan részletességgel, melyből az alkalmassági feltételnek való megfelelés egyértelműen megállapítható, - a szállított áruk ellenszolgáltatásának összegét, - a teljesítés (részteljesítés) idejét (kezdő és befejezésének időpontja év, hónap, nap megadásával), - nyilatkozatot arról, hogy a teljesítés az előírásoknak és a szerződésnek megfelelően történt-e. Az ajánlatkérő az M/1 alkalmassági feltétel körében a vizsgált időszak alatt befejezett (teljesített), de legfeljebb hat éven belül megkezdett referenciamunkákat (szállításokat) veszi figyelembe. Az ajánlatkérő a referenciamunka tekintetében a kezdő napon a teljesítés tényleges megkezdésének napját érti. A műszakiszakmai alkalmasság igazolása vonatkozásában alkalmazandóak továbbá a Kbt. 65. §-ának (6)-(7),(9) és (11)-(12) bekezdéseiben, a Kbt. 69. §-ának (11a) bekezdésében, valamint a Kbt. 140. §-ának (9) bekezdésében foglaltak. Ha az előírt alkalmassági követelményeknek az ajánlattevő más szervezet kapacitására támaszkodva felel meg, e szervezetnek - az általa igazolt alkalmassági követelmények tekintetében - az ajánlattevő tekintetében előírt igazolási módokkal azonos módon kell igazolnia az adott alkalmassági feltételnek történő megfelelést [Kbt. 67. § (3) bekezdés].</cbc:Description>
+              </efac:SelectionCriteria>
+            </efext:EformsExtension>
+          </ext:ExtensionContent>
+        </ext:UBLExtension>
+      </ext:UBLExtensions>
+      <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+      <cbc:FundingProgramCode listName="eu-funded">eu-funds</cbc:FundingProgramCode>
+      <cbc:RequiredCurriculaCode listName="requirement-stage">not-requ</cbc:RequiredCurriculaCode>
+      <cbc:RecurringProcurementIndicator>false</cbc:RecurringProcurementIndicator>
+      <cac:RequiredFinancialGuarantee>
+        <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+        <cbc:Description languageID="HUN">Ajánlatkérő nem ír elő ajánlati biztosíték nyújtási kötelezettséget.</cbc:Description>
+      </cac:RequiredFinancialGuarantee>
+      <cac:CallForTendersDocumentReference>
+        <ext:UBLExtensions>
+          <ext:UBLExtension>
+            <ext:ExtensionContent>
+              <efext:EformsExtension>
+                <efac:OfficialLanguages>
+                  <cac:Language>
+                    <cbc:ID>HUN</cbc:ID>
+                  </cac:Language>
+                </efac:OfficialLanguages>
+              </efext:EformsExtension>
+            </ext:ExtensionContent>
+          </ext:UBLExtension>
+        </ext:UBLExtensions>
+        <cbc:ID>DOC-01</cbc:ID>
+        <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+        <cac:Attachment>
+          <cac:ExternalReference>
+            <cbc:URI>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:URI>
+          </cac:ExternalReference>
+        </cac:Attachment>
+      </cac:CallForTendersDocumentReference>
+      <cac:PaymentTerms>
+        <cbc:Note languageID="HUN">Ajánlatkérő előleg igénylését nem teszi lehetővé, részszámlázási lehetőséget nem biztosít. A jelen eljárás fedezetét biztosító projekt száma és elnevezése: RRF-2.2.2-23-2023-00014 Soproni Szakképzési Centrum komplex fejlesztése. A finanszírozás módja: utófinanszírozás. A támogatás intenzitása: 100 %. Az ajánlattétel, szerződés, kifizetések pénzneme: forint (Ft.). Ajánlatkérő az ellenszolgáltatást a Ptk. 6:130. §-ának (1)-(2) bek alapján a teljesítés Ajánlatkérő általi igazolását követően, a jogszabályoknak megfelelően kiállított számla kézhezvételétől számított 30 napon belül átutalással egyenlíti ki. Ajánlatkérő felhívja a figyelmet a Kbt. 135. § (1) és (6) bekezdésében foglaltakra.</cbc:Note>
+      </cac:PaymentTerms>
+      <cac:TendererQualificationRequest>
+        <cbc:CompanyLegalFormCode listName="required">true</cbc:CompanyLegalFormCode>
+        <cbc:CompanyLegalForm languageID="HUN">A Kbt. 35. § (8) bekezdése alapján ajánlatkérő a szerződés teljesítése érdekében nem teszi lehetővé gazdálkodó szervezet létrehozását (projekttársaság). Folytatás a BT-77 mezőhöz: A Kbt. 27/A. §-ára figyelemmel az ajánlatkérő köteles fogadni és feldolgozni az olyan elektronikus számlákat, amelyek megfelelnek az EN 16931-1:2017 számú európai szabványnak és az Európai Bizottság által e szabványhoz az Európai Unió Hivatalos Lapjában közzétett szintaxislistának. Fizetési késedelem esetén a Ptk. 6:155. § (1) bekezdése irányadó. További információ a szerződéstervezetben. Jogszabályi hivatkozás: 2015. évi CXLIII. tv. (Kbt.), 2013. évi V. tv. (Ptk.), 2007. évi CXXII. tv. (Áfa tv.), 2011. évi CXCV. tv. (Áht.) Kötbérfizetési szabályok: Késedelmes teljesítés esetére - amennyiben azért az Eladó felelős - a felek késedelmi kötbérfizetési kötelezettségben állapodnak meg a szerződéskötés során. A késedelmi kötbér mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 0,4 %-a/késedelmes nap. A késedelmi kötbér a teljesítés határidejének túllépése esetén fizetendő, kivéve, ha a Vevő fogadóképtelenségére visszavezethető ok miatt nem képes Eladó a teljesítésre. A késedelmi kötbér maximuma 25 késedelmes nap, maximális mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 10 %-a. Ha Eladó 25 napot meghaladó késedelembe esik, Vevő jogosulttá válik a Szerződéstől való elállásra, felmondásra. Minden megkezdett késedelmes nap 1 napnak számít. Eladó hibás teljesítési kötbér fizetésére köteles, amennyiben hibásan, hiányosan teljesít. A hibás teljesítési kötbér mértéke a hibával érintett termék nettó vételárának 10%-a. A hibás teljesítési kötbér érvényesítése Megrendelő szavatossági igényérvényesítését kizárja. Felek a szerződéskötés során megállapodnak abban, hogy amennyiben az Eladó felelősségi körébe tartozó okból a Szerződés teljesítése meghiúsul - ide értve azt is, ha az Eladó 25 napot meghaladó késedelembe esik, s emiatt a Vevő eláll - az Eladó meghiúsulási kötbér fizetésére köteles. A meghiúsulási kötbér mértéke a meghiúsulással érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 20 %-a. A meghiúsulási kötbér mellett a késedelmi/hibás teljesítési kötbér együttes érvényesítésére nincs lehetőség. A Vevő a kötbérkövetelését írásbeli felszólítás útján érvényesítheti, melynek az Eladó köteles 8 naptári napon belül maradéktalanul eleget tenni. Amennyiben az Eladó a felhívás kézhezvételét követő 3 napon belül érdemi - indoklással és bizonyítékokkal alátámasztott - kimentést nem tesz, akkor a kötbérkövetelés az Eladó részéről elismertnek tekinthető és ezzel beszámíthatóvá válik, a Kbt. 135.§ (6) bekezdés feltételeinek teljesülése esetén. Vevő követelheti a kötbért meghaladó igazolt kárát is. Jótállás: Eladó az eszközökre 12 havi teljes körű jótállást vállal. A többletjótállás vállalása értékelési szempont. A jótállás feltételeit a jótállási jegy és szerződéstervezet tartalmazza.</cbc:CompanyLegalForm>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="einvoicing">required</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="esignature-submission">true</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="nda">false</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:AwardingTerms>
+        <cac:AwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>5</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">quality</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Kötelező 12 hónapos jótálláson felül vállalt többlet-jótállás ideje (min. 0 hónap max. 24 hónap)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>95</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">price</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Teljes vételár (nettó HUF)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+        </cac:AwardingCriterion>
+      </cac:AwardingTerms>
+      <cac:AdditionalInformationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:AdditionalInformationParty>
+      <cac:TenderRecipientParty>
+        <cbc:EndpointID>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:EndpointID>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderRecipientParty>
+      <cac:TenderEvaluationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderEvaluationParty>
+      <cac:TenderValidityPeriod>
+        <cbc:DurationMeasure unitCode="DAY">60</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:AppealTerms>
+        <cac:PresentationPeriod>
+          <cbc:Description languageID="HUN">A Kbt. 148. §- a szerint.</cbc:Description>
+        </cac:PresentationPeriod>
+        <cac:AppealInformationParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0004</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealInformationParty>
+        <cac:AppealReceiverParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0003</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealReceiverParty>
+      </cac:AppealTerms>
+      <cac:Language>
+        <cbc:ID>HUN</cbc:ID>
+      </cac:Language>
+      <cac:PostAwardProcess>
+        <cbc:ElectronicOrderUsageIndicator>false</cbc:ElectronicOrderUsageIndicator>
+        <cbc:ElectronicPaymentUsageIndicator>true</cbc:ElectronicPaymentUsageIndicator>
+      </cac:PostAwardProcess>
+    </cac:TenderingTerms>
+    <cac:TenderingProcess>
+      <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+      <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-07-14+02:00</cbc:EndDate>
+        <cbc:EndTime>10:00:00+02:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:OpenTenderEvent>
+        <cbc:OccurrenceDate>2025-07-14+02:00</cbc:OccurrenceDate>
+        <cbc:OccurrenceTime>11:00:00+02:00</cbc:OccurrenceTime>
+        <cbc:Description languageID="HUN">A Kbt. 68. §-a és a 424/2017. (XII.19.) Korm.rend. 15. §-a szerint. Az ajánlati kötöttség BT-98 mező szerinti időtartamának indoka, hogy a közbeszerzési eljárást külön jogszabályban előírt folyamatba épített ellenőrzés mellett folytatják le.</cbc:Description>
+        <cac:OccurenceLocation>
+          <cbc:Description languageID="HUN">www.ekr.gov.hu</cbc:Description>
+        </cac:OccurenceLocation>
+      </cac:OpenTenderEvent>
+      <cac:AuctionTerms>
+        <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+      </cac:AuctionTerms>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+    </cac:TenderingProcess>
+    <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">EKR000394082025/5</cbc:ID>
+      <cbc:Name languageID="HUN">Robotika</cbc:Name>
+      <cbc:Description languageID="HUN">Mechatronika-robotika laborfejlesztés, 1 db Főbb műszaki paraméterek: Szimulációs eszközök, a gyártási folyamatokra. Sarokpontjai: vizualizáció (AutoSIM), felügyelet, ellenőrzés és adatgyűjtés (SCADA). Legalább 5db szimulációs eszközt tartalmazó csomag, mely egy rendszerhez tartozó részekből áll az alábbiak szerint Minden modul minimálisan elvárt részei: Vezérlő gombok: indító leállító és kézi/automatikus cikluskapcsoló Levegőelőkészítő egység: legalább 5 µm-es szűrőb, nyomásszabályozó, 10 bar-os nyomásmérő, kézi 3/2-es elzárószeleppel és leeresztőszelep. Elektropneumatikus szeleptechnika: Az ipari automatizálás területén alkalmazott szelepek és vezérlés használata. Aktuátortechnika: Az ipari automatizálás területén alkalmazott aktuátorok alkalmazása. Elvárt dokumentáció: A kezelőberendezéshez nyomtatott dokumentáció tartozik, amely a következőket tartalmazza: - Műszaki rendszerleírás. - Pneumatikai rajzok. - Elektromos rajzok. - Mechanikai összeszerelési rajzok. - Gyakorlati tevékenységek. - Az összes ipari alkatrész specifikációja. A manipulátort teljesen összeszerelve kell szállítani. Minden pneumatikus kábelt és csövet megfelelően, könnyen azonosítható módon mindkét végén fel kell címkézni.</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="HUN">A BT-763 mezőhöz magyarázat: Ajánlat benyújtása nem kötelező valamennyi részajánlati körben, az csak lehetőség.</cbc:Note>
+      <cbc:SMESuitableIndicator>true</cbc:SMESuitableIndicator>
+      <cac:MainCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">39162110</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">34152000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">38300000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">48100000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+        <cac:Address>
+          <cbc:StreetName>Ferenczy János</cbc:StreetName>
+          <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+          <cbc:CityName>Sopron</cbc:CityName>
+          <cbc:PostalZone>9400</cbc:PostalZone>
+          <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+          <cac:AddressLine>
+            <cbc:Line>60.</cbc:Line>
+          </cac:AddressLine>
+          <cac:Country>
+            <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:Address>
+      </cac:RealizedLocation>
+      <cac:PlannedPeriod>
+        <cbc:DurationMeasure unitCode="MONTH">8</cbc:DurationMeasure>
+      </cac:PlannedPeriod>
+    </cac:ProcurementProject>
+  </cac:ProcurementProjectLot>
+  <cac:ProcurementProjectLot>
+    <cbc:ID schemeName="Lot">LOT-0006</cbc:ID>
+    <cac:TenderingTerms>
+      <ext:UBLExtensions>
+        <ext:UBLExtension>
+          <ext:ExtensionContent>
+            <efext:EformsExtension>
+              <efac:Funding>
+                <efbc:FinancingIdentifier>RRF-2.2.2-23-2023-00014</efbc:FinancingIdentifier>
+                <cbc:FundingProgramCode listName="eu-programme">RRF</cbc:FundingProgramCode>
+              </efac:Funding>
+              <efac:SelectionCriteria>
+                <cbc:TendererRequirementTypeCode listName="selection-criterion">slc-abil-ref-supply</cbc:TendererRequirementTypeCode>
+                <cbc:Description languageID="HUN">M/1. Alkalmatlan az ajánlattevő, ha az ajánlati felhívás feladásának napját megelőző három évben nem teljesített az előírásoknak és a szerződésnek megfelelően: - 6. Rész tekintetében olyan referenciamunkát, illetve referenciamunkákat, melyek tárgya legalább 1 db mérőműszer és/vagy mérőeszköz és/vagy mérőkészülék szállítása és/vagy eladása volt. Az alkalmassági feltétel több referenciamunkával is teljesíthető. Egy referencia több részben is felhasználható. Több részre történő ajánlattétel esetén a referencia követelmények mennyiségei és/vagy értékei nem adódnak össze, amennyiben az adott referenciamunka az adott rész tárgyának megfeleltethető. Igazolási mód: M/1. A 321/2015. (X. 30.) Korm. rendelet 1. § (1) bek és 5. § (1) bek alapján az Ajánlattevőnek csatolnia kell az egységes európai közbeszerzési dokumentumot, melynek elegendő a IV. részének „α” szakaszát kitölteni - a Korm. rend 2. § (5) bek alapján az AK elfogadja az érintett gazdasági szereplő egyszerű nyilatkozatát is az M/1. számú műszaki-szakmai alkalmassági követelmény előzetes igazolására. Felhívjuk a figyelmet a Kbt. 62. § (1) bek. i) pontjára, és a Kbt. 73. § (1) bek. c) pontjára. A Korm. rendelet 1. §-ának (2) bek alapján az AK által a Kbt. 69. § (4)-(7) bek alapján az alkalmassági követelményekre vonatkozó igazolások benyújtására felhívott ajánlattevőnek a Korm. rendelet IV. Fejezetének megfelelően kell igazolnia, hogy megfelel az előírt alkalmassági követelményeknek, az alábbiak szerint: M/1. Az ajánlattevőnek ismertetnie kell az ajánlati felhívás feladásának napját megelőző három évben - az előírásoknak és a szerződésnek megfelelően - teljesített szállításait, figyelemmel a Korm. rend 21. § (1) bek a) pontjában és (1a) bek-ben, a 21/A. §-ában, valamint a 22. § (1)-(2) bek-ben foglaltakra. A szerződést kötő másik fél által adott igazolásnak, illetve az ajánlattevő nyilatkozatának tartalmaznia kell legalább: - a szerződést kötő másik fél megnevezését (név és cím), - a szerződést kötő másik fél kapcsolattartójának nevét és elérhetőségét (telefonszám és/vagy email cím) - a szerződés tárgyának rövid leírását olyan részletességgel, melyből az alkalmassági feltételnek való megfelelés egyértelműen megállapítható, - a szállított áruk mennyiségét, - a teljesítés (részteljesítés) idejét (kezdő és befejezésének időpontja év, hónap, nap megadásával), - nyilatkozatot arról, hogy a teljesítés az előírásoknak és a szerződésnek megfelelően történt-e. Az ajánlatkérő az M/1 alkalmassági feltétel körében a vizsgált időszak alatt befejezett (teljesített), de legfeljebb hat éven belül megkezdett referenciamunkákat (szállításokat) veszi figyelembe. Az ajánlatkérő a referenciamunka tekintetében a kezdő napon a teljesítés tényleges megkezdésének napját érti. A műszakiszakmai alkalmasság igazolása vonatkozásában alkalmazandóak továbbá a Kbt. 65. §-ának (6)-(7),(9) és (11)-(12) bekezdéseiben, a Kbt. 69. §-ának (11a) bekezdésében, valamint a Kbt. 140. §-ának (9) bekezdésében foglaltak. Ha az előírt alkalmassági követelményeknek az ajánlattevő más szervezet kapacitására támaszkodva felel meg, e szervezetnek - az általa igazolt alkalmassági követelmények tekintetében - az ajánlattevő tekintetében előírt igazolási módokkal azonos módon kell igazolnia az adott alkalmassági feltételnek történő megfelelést [Kbt. 67. § (3) bekezdés].</cbc:Description>
+              </efac:SelectionCriteria>
+            </efext:EformsExtension>
+          </ext:ExtensionContent>
+        </ext:UBLExtension>
+      </ext:UBLExtensions>
+      <cbc:VariantConstraintCode listName="permission">not-allowed</cbc:VariantConstraintCode>
+      <cbc:FundingProgramCode listName="eu-funded">eu-funds</cbc:FundingProgramCode>
+      <cbc:RequiredCurriculaCode listName="requirement-stage">not-requ</cbc:RequiredCurriculaCode>
+      <cbc:RecurringProcurementIndicator>false</cbc:RecurringProcurementIndicator>
+      <cac:RequiredFinancialGuarantee>
+        <cbc:GuaranteeTypeCode listName="tender-guarantee-required">true</cbc:GuaranteeTypeCode>
+        <cbc:Description languageID="HUN">Ajánlatkérő nem ír elő ajánlati biztosíték nyújtási kötelezettséget.</cbc:Description>
+      </cac:RequiredFinancialGuarantee>
+      <cac:CallForTendersDocumentReference>
+        <ext:UBLExtensions>
+          <ext:UBLExtension>
+            <ext:ExtensionContent>
+              <efext:EformsExtension>
+                <efac:OfficialLanguages>
+                  <cac:Language>
+                    <cbc:ID>HUN</cbc:ID>
+                  </cac:Language>
+                </efac:OfficialLanguages>
+              </efext:EformsExtension>
+            </ext:ExtensionContent>
+          </ext:UBLExtension>
+        </ext:UBLExtensions>
+        <cbc:ID>DOC-01</cbc:ID>
+        <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+        <cac:Attachment>
+          <cac:ExternalReference>
+            <cbc:URI>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:URI>
+          </cac:ExternalReference>
+        </cac:Attachment>
+      </cac:CallForTendersDocumentReference>
+      <cac:PaymentTerms>
+        <cbc:Note languageID="HUN">Ajánlatkérő előleg igénylését nem teszi lehetővé, részszámlázási lehetőséget nem biztosít. A jelen eljárás fedezetét biztosító projekt száma és elnevezése: RRF-2.2.2-23-2023-00014 Soproni Szakképzési Centrum komplex fejlesztése. A finanszírozás módja: utófinanszírozás. A támogatás intenzitása: 100 %. Az ajánlattétel, szerződés, kifizetések pénzneme: forint (Ft.). Ajánlatkérő az ellenszolgáltatást a Ptk. 6:130. §-ának (1)-(2) bek alapján a teljesítés Ajánlatkérő általi igazolását követően, a jogszabályoknak megfelelően kiállított számla kézhezvételétől számított 30 napon belül átutalással egyenlíti ki. Ajánlatkérő felhívja a figyelmet a Kbt. 135. § (1) és (6) bekezdésében foglaltakra.</cbc:Note>
+      </cac:PaymentTerms>
+      <cac:TendererQualificationRequest>
+        <cbc:CompanyLegalFormCode listName="required">true</cbc:CompanyLegalFormCode>
+        <cbc:CompanyLegalForm languageID="HUN">A Kbt. 35. § (8) bekezdése alapján ajánlatkérő a szerződés teljesítése érdekében nem teszi lehetővé gazdálkodó szervezet létrehozását (projekttársaság). Folytatás a BT-77 mezőhöz: A Kbt. 27/A. §-ára figyelemmel az ajánlatkérő köteles fogadni és feldolgozni az olyan elektronikus számlákat, amelyek megfelelnek az EN 16931-1:2017 számú európai szabványnak és az Európai Bizottság által e szabványhoz az Európai Unió Hivatalos Lapjában közzétett szintaxislistának. Fizetési késedelem esetén a Ptk. 6:155. § (1) bekezdése irányadó. További információ a szerződéstervezetben. Jogszabályi hivatkozás: 2015. évi CXLIII. tv. (Kbt.), 2013. évi V. tv. (Ptk.), 2007. évi CXXII. tv. (Áfa tv.), 2011. évi CXCV. tv. (Áht.) Kötbérfizetési szabályok: Késedelmes teljesítés esetére - amennyiben azért az Eladó felelős - a felek késedelmi kötbérfizetési kötelezettségben állapodnak meg a szerződéskötés során. A késedelmi kötbér mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 0,4 %-a/késedelmes nap. A késedelmi kötbér a teljesítés határidejének túllépése esetén fizetendő, kivéve, ha a Vevő fogadóképtelenségére visszavezethető ok miatt nem képes Eladó a teljesítésre. A késedelmi kötbér maximuma 25 késedelmes nap, maximális mértéke a késedelemmel érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 10 %-a. Ha Eladó 25 napot meghaladó késedelembe esik, Vevő jogosulttá válik a Szerződéstől való elállásra, felmondásra. Minden megkezdett késedelmes nap 1 napnak számít. Eladó hibás teljesítési kötbér fizetésére köteles, amennyiben hibásan, hiányosan teljesít. A hibás teljesítési kötbér mértéke a hibával érintett termék nettó vételárának 10%-a. A hibás teljesítési kötbér érvényesítése Megrendelő szavatossági igényérvényesítését kizárja. Felek a szerződéskötés során megállapodnak abban, hogy amennyiben az Eladó felelősségi körébe tartozó okból a Szerződés teljesítése meghiúsul - ide értve azt is, ha az Eladó 25 napot meghaladó késedelembe esik, s emiatt a Vevő eláll - az Eladó meghiúsulási kötbér fizetésére köteles. A meghiúsulási kötbér mértéke a meghiúsulással érintett eszköz(ök) Szerződés szerinti, áfa nélkül számított értékének 20 %-a. A meghiúsulási kötbér mellett a késedelmi/hibás teljesítési kötbér együttes érvényesítésére nincs lehetőség. A Vevő a kötbérkövetelését írásbeli felszólítás útján érvényesítheti, melynek az Eladó köteles 8 naptári napon belül maradéktalanul eleget tenni. Amennyiben az Eladó a felhívás kézhezvételét követő 3 napon belül érdemi - indoklással és bizonyítékokkal alátámasztott - kimentést nem tesz, akkor a kötbérkövetelés az Eladó részéről elismertnek tekinthető és ezzel beszámíthatóvá válik, a Kbt. 135.§ (6) bekezdés feltételeinek teljesülése esetén. Vevő követelheti a kötbért meghaladó igazolt kárát is. Jótállás: Eladó az eszközökre 12 havi teljes körű jótállást vállal. A többletjótállás vállalása értékelési szempont. A jótállás feltételeit a jótállási jegy és szerződéstervezet tartalmazza.</cbc:CompanyLegalForm>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="reserved-procurement">none</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:TendererQualificationRequest>
+        <cac:SpecificTendererRequirement>
+          <cbc:TendererRequirementTypeCode listName="selection-criteria-source">epo-notice</cbc:TendererRequirementTypeCode>
+        </cac:SpecificTendererRequirement>
+      </cac:TendererQualificationRequest>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="reserved-execution">no</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="einvoicing">required</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="esignature-submission">true</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="ecatalog-submission">not-allowed</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:ContractExecutionRequirement>
+        <cbc:ExecutionRequirementCode listName="nda">false</cbc:ExecutionRequirementCode>
+      </cac:ContractExecutionRequirement>
+      <cac:AwardingTerms>
+        <cac:AwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>5</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">quality</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Kötelező 12 hónapos jótálláson felül vállalt többlet-jótállás ideje (min. 0 hónap max. 24 hónap)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+          <cac:SubordinateAwardingCriterion>
+            <ext:UBLExtensions>
+              <ext:UBLExtension>
+                <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                    <efac:AwardCriterionParameter>
+                      <efbc:ParameterCode listName="number-weight">poi-exa</efbc:ParameterCode>
+                      <efbc:ParameterNumeric>95</efbc:ParameterNumeric>
+                    </efac:AwardCriterionParameter>
+                  </efext:EformsExtension>
+                </ext:ExtensionContent>
+              </ext:UBLExtension>
+            </ext:UBLExtensions>
+            <cbc:AwardingCriterionTypeCode listName="award-criterion-type">price</cbc:AwardingCriterionTypeCode>
+            <cbc:Description languageID="HUN">Teljes vételár (nettó HUF)</cbc:Description>
+          </cac:SubordinateAwardingCriterion>
+        </cac:AwardingCriterion>
+      </cac:AwardingTerms>
+      <cac:AdditionalInformationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0002</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:AdditionalInformationParty>
+      <cac:TenderRecipientParty>
+        <cbc:EndpointID>https://ekr.gov.hu/eljarastar/eljaras/EKR000394082025</cbc:EndpointID>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderRecipientParty>
+      <cac:TenderEvaluationParty>
+        <cac:PartyIdentification>
+          <cbc:ID schemeName="organization">ORG-0001</cbc:ID>
+        </cac:PartyIdentification>
+      </cac:TenderEvaluationParty>
+      <cac:TenderValidityPeriod>
+        <cbc:DurationMeasure unitCode="DAY">60</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+      <cac:AppealTerms>
+        <cac:PresentationPeriod>
+          <cbc:Description languageID="HUN">A Kbt. 148. §- a szerint.</cbc:Description>
+        </cac:PresentationPeriod>
+        <cac:AppealInformationParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0004</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealInformationParty>
+        <cac:AppealReceiverParty>
+          <cac:PartyIdentification>
+            <cbc:ID schemeName="organization">ORG-0003</cbc:ID>
+          </cac:PartyIdentification>
+        </cac:AppealReceiverParty>
+      </cac:AppealTerms>
+      <cac:Language>
+        <cbc:ID>HUN</cbc:ID>
+      </cac:Language>
+      <cac:PostAwardProcess>
+        <cbc:ElectronicOrderUsageIndicator>false</cbc:ElectronicOrderUsageIndicator>
+        <cbc:ElectronicPaymentUsageIndicator>true</cbc:ElectronicPaymentUsageIndicator>
+      </cac:PostAwardProcess>
+    </cac:TenderingTerms>
+    <cac:TenderingProcess>
+      <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+      <cbc:GovernmentAgreementConstraintIndicator>true</cbc:GovernmentAgreementConstraintIndicator>
+      <cac:TenderSubmissionDeadlinePeriod>
+        <cbc:EndDate>2025-07-14+02:00</cbc:EndDate>
+        <cbc:EndTime>10:00:00+02:00</cbc:EndTime>
+      </cac:TenderSubmissionDeadlinePeriod>
+      <cac:OpenTenderEvent>
+        <cbc:OccurrenceDate>2025-07-14+02:00</cbc:OccurrenceDate>
+        <cbc:OccurrenceTime>11:00:00+02:00</cbc:OccurrenceTime>
+        <cbc:Description languageID="HUN">A Kbt. 68. §-a és a 424/2017. (XII.19.) Korm.rend. 15. §-a szerint. Az ajánlati kötöttség BT-98 mező szerinti időtartamának indoka, hogy a közbeszerzési eljárást külön jogszabályban előírt folyamatba épített ellenőrzés mellett folytatják le.</cbc:Description>
+        <cac:OccurenceLocation>
+          <cbc:Description languageID="HUN">www.ekr.gov.hu</cbc:Description>
+        </cac:OccurenceLocation>
+      </cac:OpenTenderEvent>
+      <cac:AuctionTerms>
+        <cbc:AuctionConstraintIndicator>false</cbc:AuctionConstraintIndicator>
+      </cac:AuctionTerms>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="framework-agreement">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+      <cac:ContractingSystem>
+        <cbc:ContractingSystemTypeCode listName="dps-usage">none</cbc:ContractingSystemTypeCode>
+      </cac:ContractingSystem>
+    </cac:TenderingProcess>
+    <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">EKR000394082025/6</cbc:ID>
+      <cbc:Name languageID="HUN">Villanyszerelő szakma eszközei</cbc:Name>
+      <cbc:Description languageID="HUN">Univerzális érintésvédelmi műszer, 2 db Hordozható multifunkciós érintésvédelmi műszer az EN 61557 szabvány szerinti elektromos mérésekhez Auto teszt funkció, amely 40%-al csökkenti a tesztekhez szükséges időt Szigetelés elő-teszt, a költséges hibák elkerüléséhez Elektromos szerelések biztonsági vizsgálatához Háztartási, kereskedelmi és ipari alkalmazásokhoz Vezetékek helyes bekötésének a vizsgálatához Professzionális mérési jegyzőkönyvek készítése Mérési funkciók: - EV tesz 6mA (RCD A/EV és RCD-DD) EVSE mérésknél, IEC 60964 és IEC62752 szabvány szerint - Szigetelésvizsgálat L-N és N-PE között - Automatikus teszt szekvencia, melyben sorban végig mér minden funkciót (Vonali teszt, Hurokimpedancia mérés RCD leoldása nélkül, RCD kioldási áram mérés, RCD kioldási idő mérés és Szigetelésvizsgálat (L-PE, L-N, N-PE)) - Hurok és vonali ellenállásmérés mOhm felbontással - Folytonosságmérés L-N és N-PE bemenetek között - DC érzékeny RCD relék mérése (B és B+) - Földelési ellenállásmérés - Szigetelési ellenállás mérés - RCD teszt (idő és áram) - RCD A és RCD AC típusú RCD-k mérése - Kis ellenállás mérés - Hurokimpedancia mérés RCD lekapcsolása nélkül - Rövidzárlati áram mérés (PSC teszt) - Földelési ellenállásmérés - Vonali teszt - Fázissorrend teszt - Feszültség és frekvencia kijelzés Szigetelési ellenállás mérés, RCD teszt, kis ellenállás mérés, földelési ellenállás mérés, hurokimpedancia mérés, fázissorrend teszt Érintésvédelmi tesztmérések az EN 61557, BS7671, IEC 60364 szabályozásoknak megfelelően Szigetelési ellenállásmérés 1000V DC-ig Gyors hurokmérés nagy tesztárammal Kioldás nélküli RCD (életvédelmi relé) teszt Automatikus RCD tesztelési szekvencia DC érzékeny RCD relék vizsgálata (RCD B típusok) Földelési ellenállásmérés funkció Mérési adatgyűjtés, számítógépre letöltési lehetőséggel CAT-III 500V, CAT-IV 300V IP40 védelem EN61010-1 és EMC EN61326-1 LCD vagy TFT kijelző Tartozékok: mérőműszer, 1 db távvezérlős szigetelésvizsgáló mérőfej, 3 db 4mm-4mm mérőkábel, 3 db nagy méretű krokodilcsipesz, 3 db multiméter tapintó mérőfej, 1 db hálózati aljzat mérőkábel, 1 db nullázó adapter (Zero Adapter), 6 db AA elem, C1600 kemény hordtáska, nyakba akasztós hordszíj a műszerhez, használati utasítás Méretek: magasság:90-110 mm, szélesség: 230-260, vastagság: 110- 135 mm</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">supplies</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="HUN">A BT-763 mezőhöz magyarázat: Ajánlat benyújtása nem kötelező valamennyi részajánlati körben, az csak lehetőség.</cbc:Note>
+      <cbc:SMESuitableIndicator>true</cbc:SMESuitableIndicator>
+      <cac:MainCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">39162110</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">38300000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+        <cbc:ItemClassificationCode listName="cpv">38410000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+        <cac:Address>
+          <cbc:StreetName>Ferenczy János</cbc:StreetName>
+          <cbc:AdditionalStreetName>utca</cbc:AdditionalStreetName>
+          <cbc:CityName>Sopron</cbc:CityName>
+          <cbc:PostalZone>9400</cbc:PostalZone>
+          <cbc:CountrySubentityCode listName="nuts">HU221</cbc:CountrySubentityCode>
+          <cac:AddressLine>
+            <cbc:Line>7.</cbc:Line>
+          </cac:AddressLine>
+          <cac:Country>
+            <cbc:IdentificationCode listName="country">HUN</cbc:IdentificationCode>
+          </cac:Country>
+        </cac:Address>
+      </cac:RealizedLocation>
+      <cac:PlannedPeriod>
+        <cbc:DurationMeasure unitCode="MONTH">4</cbc:DurationMeasure>
+      </cac:PlannedPeriod>
+    </cac:ProcurementProject>
+  </cac:ProcurementProjectLot>
+</ContractNotice>

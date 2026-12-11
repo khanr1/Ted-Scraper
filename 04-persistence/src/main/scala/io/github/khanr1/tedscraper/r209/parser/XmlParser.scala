@@ -24,10 +24,24 @@ object XmlParser:
 
   // ── Low-level helpers ───────────────────────────────────────────────────────
 
+  /** Normalized text of one element. Paragraphs (`<P>` children — the schema
+    * allows any number of them) are joined with a single space, so multi-
+    * paragraph fields are neither cut to their first paragraph nor glued
+    * together without a separator.
+    */
+  private def nodeText(node: Node): String =
+    val raw =
+      if (node \ "P").isEmpty then node.text
+      else
+        node.child.map(c => if c.label == "P" then s" ${c.text} " else c.text).mkString
+    raw.trim.replaceAll("\\s+", " ")
+
+  /** Text of the first element on the path. A path ending in "P" means "the
+    * paragraphs of the parent": all of them are returned, not just the first.
+    */
   private def txt(n: NodeSeq, names: String*): String =
-    names.foldLeft(n)(_ \ _).headOption
-      .map(_.text.trim.replaceAll("\\s+", " "))
-      .getOrElse("")
+    val path = if names.lastOption.contains("P") then names.init else names
+    path.foldLeft(n)(_ \ _).headOption.map(nodeText).getOrElse("")
 
   private def opt(n: NodeSeq, names: String*): Option[String] =
     val v = txt(n, names*)
@@ -57,15 +71,18 @@ object XmlParser:
         val cur = Option(el \@ "CURRENCY").filter(_.nonEmpty).map(Currency.from)
         (amt, cur)
 
-  /** Parse VAL_RANGE_TOTAL: @LOW + @HIGH + @CURRENCY. */
+  /** Parse VAL_RANGE_TOTAL (XSD type val_range): child elements LOW and HIGH
+    * plus @CURRENCY. Searched at any depth because from R2.0.9.S02 on it sits
+    * inside a VALUES wrapper.
+    */
   private def valRange(
       n: NodeSeq
   ): (Option[MonetaryAmount], Option[MonetaryAmount], Option[Currency]) =
-    (n \ "VAL_RANGE_TOTAL").headOption match
+    (n \\ "VAL_RANGE_TOTAL").headOption match
       case None => (None, None, None)
       case Some(el) =>
-        val lo  = MonetaryAmount.fromString(el \@ "LOW").toOption
-        val hi  = MonetaryAmount.fromString(el \@ "HIGH").toOption
+        val lo  = MonetaryAmount.fromString((el \ "LOW").text.trim).toOption
+        val hi  = MonetaryAmount.fromString((el \ "HIGH").text.trim).toOption
         val cur = Option(el \@ "CURRENCY").filter(_.nonEmpty).map(Currency.from)
         (lo, hi, cur)
 
@@ -153,7 +170,10 @@ object XmlParser:
       Some(AwardCriteria(
         lowestPrice      = (n \\ "AC_PRICE").nonEmpty && quality.isEmpty && cost.isEmpty,
         qualityCriteria  = quality,
-        costCriteria     = cost
+        costCriteria     = cost,
+        price            = (n \\ "AC_PRICE").headOption
+                             .filter(_ => quality.nonEmpty || cost.nonEmpty)
+                             .map(p => opt(NodeSeq.fromSeq(Seq(p)), "AC_WEIGHTING").map(RichText(_)))
       ))
 
   // ── ObjectDescr ─────────────────────────────────────────────────────────────
@@ -197,7 +217,10 @@ object XmlParser:
       euProject        = if (n \ "EU_PROGR_RELATED").nonEmpty
                          then opt(n, "EU_PROGR_RELATED").orElse(opt(n, "EU_PROGR_RELATED", "P")).map(RichText(_))
                          else None,
-      infoAdd          = opt(n, "INFO_ADD").orElse(opt(n, "INFO_ADD", "P")).map(RichText(_))
+      infoAdd          = opt(n, "INFO_ADD").orElse(opt(n, "INFO_ADD", "P")).map(RichText(_)),
+      euFunded         = if (n \ "EU_PROGR_RELATED").nonEmpty then Some(true)
+                         else if (n \ "NO_EU_PROGR_RELATED").nonEmpty then Some(false)
+                         else None
     )
 
   // ── ObjectContract ──────────────────────────────────────────────────────────
@@ -243,12 +266,15 @@ object XmlParser:
       else if (proc \\ "PT_NEGOTIATED_WITH_PRIOR_CALL").nonEmpty then Some(ProcedureType2014.NegotiatedWithPriorCall)
       else if (proc \\ "PT_AWARD_CONTRACT_WITHOUT_CALL").nonEmpty then Some(ProcedureType2014.AwardWithoutCall)
       else if (proc \\ "PT_AWARD_CONTRACT_WITHOUT_PUBLICATION").nonEmpty then Some(ProcedureType2014.AwardWithoutPublication)
+      else if (proc \\ "PT_NEGOTIATED_WITHOUT_PUBLICATION").nonEmpty then Some(ProcedureType2014.NegotiatedWithoutPublication)
+      else if (proc \\ "PT_INVOLVING_NEGOTIATION").nonEmpty then Some(ProcedureType2014.InvolvingNegotiation)
+      else if (proc \\ "PT_AWARD_CONTRACT_WITH_PRIOR_PUBLICATION").nonEmpty then Some(ProcedureType2014.AwardWithPriorPublication)
       else None
 
     // Justification may be inside PT_AWARD_CONTRACT_WITHOUT_CALL > D_JUSTIFICATION
     val justification = (proc \\ "D_JUSTIFICATION").headOption
       .flatMap(j => {
-        val t = j.text.trim.replaceAll("\\s+", " ")
+        val t = nodeText(j)
         if t.nonEmpty then Some(RichText(t)) else None
       })
 

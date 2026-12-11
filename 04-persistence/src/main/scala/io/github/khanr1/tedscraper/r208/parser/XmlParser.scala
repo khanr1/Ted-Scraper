@@ -15,13 +15,24 @@ object XmlParser:
 
   // ── Low-level XML helpers ───────────────────────────────────────────────────
 
-  /** Text of first element reached by walking the local-name path. Empty string
-    * if absent.
+  /** Normalized text of one element. Paragraphs (`<P>` children — the schema
+    * allows any number of them) are joined with a single space, so multi-
+    * paragraph fields are neither cut to their first paragraph nor glued
+    * together without a separator.
+    */
+  private def nodeText(node: Node): String =
+    val raw =
+      if (node \ "P").isEmpty then node.text
+      else
+        node.child.map(c => if c.label == "P" then s" ${c.text} " else c.text).mkString
+    raw.trim.replaceAll("\\s+", " ")
+
+  /** Text of the first element on the path. A path ending in "P" means "the
+    * paragraphs of the parent": all of them are returned, not just the first.
     */
   private def txt(n: NodeSeq, names: String*): String =
-    names.foldLeft(n)(_ \ _).headOption
-      .map(_.text.trim.replaceAll("\\s+", " "))
-      .getOrElse("")
+    val path = if names.lastOption.contains("P") then names.init else names
+    path.foldLeft(n)(_ \ _).headOption.map(nodeText).getOrElse("")
 
   /** Same but returns None when result is empty. */
   private def opt(n: NodeSeq, names: String*): Option[String] =
@@ -211,16 +222,11 @@ object XmlParser:
       .map(NodeSeq.fromSeq)
       .getOrElse(NodeSeq.Empty)
     if crwv.isEmpty then
-      // INC_40 pattern: CURRENCY on wrapper element, FMTVAL on VALUE_COST child
+      // INITIAL_ESTIMATED_TOTAL_VALUE_CONTRACT (INC_40) is the *estimate*, not a final value:
+      // it is read by parseEstimatedValue and must never be reported as the final value.
       val initEl = (n \\ "INITIAL_ESTIMATED_TOTAL_VALUE_CONTRACT").headOption
       initEl match
-        case Some(parent) =>
-          val cur = Currency.from(parent \@ "CURRENCY")
-          (NodeSeq.fromSeq(Seq(parent)) \\ "VALUE_COST").headOption.flatMap { el =>
-            MonetaryAmount.fromString(el \@ "FMTVAL").toOption.map { amt =>
-              ExactValue(ValueCost(amt, cur))
-            }
-          }
+        case Some(_) => None
         case None =>
           // Direct VALUE_COST with its own CURRENCY attribute
           (n \\ "VALUE_COST").headOption.flatMap { el =>
@@ -257,15 +263,51 @@ object XmlParser:
 
   /** Parse INITIAL_ESTIMATED_TOTAL_VALUE_CONTRACT (INC_40 group). */
   private def parseEstimatedValue(n: NodeSeq): Option[FormContractValue] =
-    val el = (n \\ "INITIAL_ESTIMATED_TOTAL_VALUE_CONTRACT").headOption
-    el.flatMap { e =>
-      val fmtval = e \@ "FMTVAL"
-      val cur = Currency.from(e \@ "CURRENCY")
-      MonetaryAmount
-        .fromString(fmtval)
-        .toOption
-        .map(amt => ExactValue(ValueCost(amt, cur)))
-    }
+    (n \\ "INITIAL_ESTIMATED_TOTAL_VALUE_CONTRACT").headOption.flatMap(parseCostsWrapper)
+
+  /** Parse a cost wrapper whose @CURRENCY sits on the wrapper itself and whose
+    * amount is a VALUE_COST child (@FMTVAL) or a RANGE_VALUE_COST child
+    * (LOW_VALUE/HIGH_VALUE @FMTVAL) — the shape shared by
+    * INITIAL_ESTIMATED_TOTAL_VALUE_CONTRACT and COSTS_RANGE_AND_CURRENCY.
+    */
+  private def parseCostsWrapper(wrapper: Node): Option[FormContractValue] =
+    val w = NodeSeq.fromSeq(Seq(wrapper))
+    val cur = Currency.from(wrapper \@ "CURRENCY")
+    (w \ "VALUE_COST").headOption
+      .flatMap(el => MonetaryAmount.fromString(el \@ "FMTVAL").toOption)
+      .map(amt => ExactValue(ValueCost(amt, cur)): FormContractValue)
+      .orElse {
+        for
+          rv <- (w \ "RANGE_VALUE_COST").headOption
+          low <- MonetaryAmount.fromString(atr(rv \ "LOW_VALUE", "FMTVAL")).toOption
+          high <- MonetaryAmount.fromString(atr(rv \ "HIGH_VALUE", "FMTVAL")).toOption
+        yield RangeValue(RangeValueCost(low, high, cur))
+      }
+
+  /** Parse one F02_ANNEX_B (Annex B: information about one lot of a contract notice). */
+  private def parseF02Lot(a: Node): F02Lot =
+    val n = NodeSeq.fromSeq(Seq(a))
+    F02Lot(
+      lotNumber = opt(n, "LOT_NUMBER").map(RichText(_)),
+      lotTitle = opt(n, "LOT_TITLE").map(RichText(_)),
+      description = opt(n, "LOT_DESCRIPTION", "P").map(RichText(_)),
+      cpv = {
+        val code = atr(n \ "CPV" \ "CPV_MAIN" \ "CPV_CODE", "CODE")
+        if code.nonEmpty then
+          Some(
+            CpvCodes(
+              CpvCode.unsafe(code),
+              (n \ "CPV" \ "CPV_ADDITIONAL" \ "CPV_CODE")
+                .map(e => CpvCode.unsafe(e \@ "CODE"))
+                .toList
+            )
+          )
+        else None
+      },
+      estimatedValue =
+        (n \ "NATURE_QUANTITY_SCOPE" \ "COSTS_RANGE_AND_CURRENCY").headOption
+          .flatMap(parseCostsWrapper)
+    )
 
   /** Parse AWARD_OF_CONTRACT / AWARD_OF_CONTRACT_DEFENCE — one lot entry. */
   private def parseAwardNode(a: Node): AwardOfContract =
@@ -281,8 +323,13 @@ object XmlParser:
       offersReceivedMeaning =
         opt(n, "OFFERS_RECEIVED_NUMBER_MEANING").flatMap(_.toIntOption),
       winner = if eona.nonEmpty then Some(parseContactData(eona)) else None,
-      contractValue = parseContractValue(n \\ "CONTRACT_VALUE_INFORMATION")
-        .map(v => ContractValueInformation(None, Some(v), None, None)),
+      contractValue = {
+        val cvi = n \\ "CONTRACT_VALUE_INFORMATION"
+        val estimated = parseEstimatedValue(cvi)
+        val finalValue = parseContractValue(cvi)
+        if estimated.isEmpty && finalValue.isEmpty then None
+        else Some(ContractValueInformation(estimated, finalValue, None, None))
+      },
       subcontracted = {
         val sub = (n \\ "MORE_INFORMATION_TO_SUB_CONTRACTED").headOption
         sub.map(s => (s \ "CONTRACT_LIKELY_SUB_CONTRACTED").nonEmpty)
@@ -390,23 +437,33 @@ object XmlParser:
   /** Detect procedure type from any TYPE_OF_PROCEDURE_DEF or TYPE_OF_PROCEDURE
     * block.
     */
-  private val ProcedureTags = Seq(
-    "PT_OPEN" -> OpenProcedure,
-    "PT_RESTRICTED" -> RestrictedProcedure,
-    "PT_ACCELERATED_RESTRICTED" -> AcceleratedRestricted,
-    "PT_COMPETITIVE_DIALOGUE" -> CompetitiveDialogue,
-    "PT_NEGOTIATED_WITH_COMPETITION" -> NegotiatedWithCompetition,
-    "PT_ACCELERATED_NEGOTIATED" -> AcceleratedNegotiated,
-    "F03_PT_NEGOTIATED_WITHOUT_COMPETITION" -> NegotiatedWithoutCompetition(None),
-    "F03_AWARD_WITHOUT_PRIOR_PUBLICATION"   -> AwardWithoutPriorPublication(None),
-    "F06_PT_NEGOTIATED_WITHOUT_COMPETITION" -> NegotiatedWithoutCompetition(None),
-    "F15_PT_NEGOTIATED_WITHOUT_COMPETITION" -> NegotiatedWithoutCompetition(None),
-    "F18_PT_NEGOTIATED_WITHOUT_COMPETITION" -> NegotiatedWithoutCompetition(None)
+  private val ProcedureTags: Seq[(String, Option[RichText] => ProcedureType)] = Seq(
+    "PT_OPEN" -> (_ => OpenProcedure),
+    "PT_RESTRICTED" -> (_ => RestrictedProcedure),
+    "PT_ACCELERATED_RESTRICTED" -> (_ => AcceleratedRestricted),
+    "PT_COMPETITIVE_DIALOGUE" -> (_ => CompetitiveDialogue),
+    "PT_NEGOTIATED_WITH_COMPETITION" -> (_ => NegotiatedWithCompetition),
+    "PT_NEGOTIATED_WITH_PUBLICATION_CONTRACT_NOTICE" -> (_ => NegotiatedWithCompetition),
+    "PT_ACCELERATED_NEGOTIATED" -> (_ => AcceleratedNegotiated),
+    "F03_PT_NEGOTIATED_WITHOUT_COMPETITION" -> (NegotiatedWithoutCompetition(_)),
+    "F03_AWARD_WITHOUT_PRIOR_PUBLICATION" -> (AwardWithoutPriorPublication(_)),
+    "F06_PT_NEGOTIATED_WITHOUT_COMPETITION" -> (NegotiatedWithoutCompetition(_)),
+    "F06_AWARD_WITHOUT_PRIOR_PUBLICATION" -> (AwardWithoutPriorPublication(_)),
+    "F15_PT_NEGOTIATED_WITHOUT_COMPETITION" -> (NegotiatedWithoutCompetition(_)),
+    "F15_AWARD_WITHOUT_PRIOR_PUBLICATION" -> (AwardWithoutPriorPublication(_)),
+    "F18_PT_NEGOTIATED_WITHOUT_PUBLICATION_CONTRACT_NOTICE" -> (NegotiatedWithoutCompetition(_))
   )
 
+  /** The procedure type, with — for procedures without prior competition — the
+    * free-text justification from Annex D (REASON_CONTRACT_LAWFUL). Every annex
+    * variant of the schema (ANNEX_D, ANNEX_D1/D2/D3 under ANNEX_D_F15,
+    * JUSTI_CHOICE_COMPETITION_CONTRACT_AWARD_UTILITIES) ends with that element,
+    * so it is looked up at any depth below the procedure element.
+    */
   private def detectProcedureType(n: NodeSeq): Option[ProcedureType] =
     ProcedureTags.collectFirst {
-      case (tag, pt) if (n \\ tag).nonEmpty => pt
+      case (tag, make) if (n \\ tag).nonEmpty =>
+        make(opt((n \\ tag) \\ "REASON_CONTRACT_LAWFUL").map(RichText(_)))
     }
 
   /** Parse @LG, @CATEGORY, @VERSION, @CTYPE from a form root element. */
@@ -950,12 +1007,12 @@ object XmlParser:
             .map(RichText(_)),
           description = RichText(txt(obj, "SHORT_CONTRACT_DESCRIPTION", "P")),
           cpv = {
-            val code = atr(obj \\ "CPV_MAIN" \ "CPV_CODE", "CODE")
+            val code = atr(obj \ "CPV" \ "CPV_MAIN" \ "CPV_CODE", "CODE")
             if code.nonEmpty then
               Some(
                 CpvCodes(
                   CpvCode.unsafe(code),
-                  (obj \\ "CPV_ADDITIONAL" \ "CPV_CODE")
+                  (obj \ "CPV" \ "CPV_ADDITIONAL" \ "CPV_CODE")
                     .map(e => CpvCode.unsafe(e \@ "CODE"))
                     .toList
                 )
@@ -969,9 +1026,13 @@ object XmlParser:
           totalQuantityScope =
             opt(obj \\ "QUANTITY_SCOPE", "NATURE_QUANTITY_SCOPE", "P")
               .map(RichText(_)),
-          lots =
-            Nil, // lots are within fd \ "OBJECT_CONTRACT_INFORMATION" \ "LOT_DIVISION"
-          estimatedValue = parseEstimatedValue(obj),
+          // Annex B: F02_DIVISION_INTO_LOTS / F02_DIV_INTO_LOT_YES / F02_ANNEX_B (one per lot)
+          lots = (obj \ "F02_DIVISION_INTO_LOTS" \\ "F02_ANNEX_B").map(parseF02Lot).toList,
+          // Section II.2.1: the estimate of a contract notice is the INC_15 group under
+          // QUANTITY_SCOPE / NATURE_QUANTITY_SCOPE, a sibling of DESCRIPTION_CONTRACT_INFORMATION.
+          estimatedValue = (fd \ "OBJECT_CONTRACT_INFORMATION" \ "QUANTITY_SCOPE" \
+            "NATURE_QUANTITY_SCOPE" \ "COSTS_RANGE_AND_CURRENCY").headOption
+            .flatMap(parseCostsWrapper),
           options = opt(obj \\ "OPTIONS", "P").map(RichText(_)),
           recurrentContract = {
             if (comp \\ "RECURRENT_PROCUREMENT").nonEmpty then Some(true)

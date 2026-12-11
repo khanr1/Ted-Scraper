@@ -121,8 +121,22 @@ lazy val main =
     .in(file("05-main"))
     .dependsOn(delivery % Cctt)
     .dependsOn(persistence % Cctt)
+    // sbt-native-packager: `sbt main/Universal/packageBin` (old syntax: main/universal:packageBin)
+    // builds 05-main/target/universal/ted-scraper-<version>.zip with bin/ted-scraper(.bat) + lib/.
+    // The launcher runs in the folder it is started from, which is where the program creates
+    // datadir/, ted-sync-query.txt and TedNotice.csv.
+    // LauncherJarPlugin: the scripts start one small jar whose manifest lists the classpath.
+    // Without it the .bat puts every jar of lib/ on the command line, which Windows rejects
+    // ("The input line is too long").
+    .enablePlugins(JavaAppPackaging, LauncherJarPlugin)
     .settings(testDependencies)
     .settings(
+      name := "ted-scraper",
+      Compile / mainClass := Some("io.github.khanr1.tedscraper.Main"),
+      executableScriptName := "ted-scraper",
+      maintainer := "khanr1",
+      // No API docs in the package.
+      Compile / packageDoc / mappings := Seq.empty,
       libraryDependencies ++= Seq(
         Library.htt4sEmberClient.value,
         Library.logbackClassic

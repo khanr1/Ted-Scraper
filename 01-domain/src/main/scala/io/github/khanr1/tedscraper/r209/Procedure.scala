@@ -15,6 +15,9 @@ enum ProcedureType2014:
   case NegotiatedWithPriorCall
   case AwardWithoutCall
   case AwardWithoutPublication
+  case NegotiatedWithoutPublication // PT_NEGOTIATED_WITHOUT_PUBLICATION (F15)
+  case InvolvingNegotiation         // PT_INVOLVING_NEGOTIATION (F21, F22)
+  case AwardWithPriorPublication    // PT_AWARD_CONTRACT_WITH_PRIOR_PUBLICATION (F23, F25)
   case Unknown(raw: String)
 
 // Mirrors PROCEDURE element (procedure_fXX types in XSD) — Section IV.

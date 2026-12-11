@@ -25,5 +25,7 @@ case class ObjectDescr(
   options: Option[Boolean],              // OPTIONS/NO_OPTIONS
   optionsDescr: Option[RichText],        // OPTIONS_DESCR
   euProject: Option[RichText],           // EU_PROGR_RELATED text
-  infoAdd: Option[RichText]              // INFO_ADD
+  infoAdd: Option[RichText],             // INFO_ADD
+  // eu_union_funds choice: EU_PROGR_RELATED => Some(true), NO_EU_PROGR_RELATED => Some(false)
+  euFunded: Option[Boolean] = None
 )

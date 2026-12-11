@@ -80,7 +80,9 @@ final case class LotScope(
   additionalInfo: Option[PlainText],
   nutsCode: List[NutsCode],
   estimatedValue: Option[Amount],
-  estimatedCurrency: Option[PlainText]
+  estimatedCurrency: Option[PlainText],
+  // BT-263: cac:AdditionalCommodityClassification/cbc:ItemClassificationCode (repeatable)
+  additionalCpvCodes: List[CpvCode] = Nil
 )
 
 // ── ND-LotTenderingProcess → LotProcess ───────────────────────────────────────
@@ -91,7 +93,22 @@ final case class LotProcess(
 
 // ── ND-LotTenderingTerms → LotTerms ───────────────────────────────────────────
 
-final case class LotTerms()
+// BT-539(criterionType: price/quality/cost), BT-734(name), BT-540(description),
+// BT-541(weight number) + BT-5421(weight type: per-exa, poi-exa, ord-imp, …)
+final case class LotAwardCriterion(
+  criterionType: Option[PlainText],
+  name: LocalizedText,
+  description: LocalizedText,
+  weight: Option[PlainText],
+  weightType: Option[PlainText]
+)
+
+// awardCriteria: cac:AwardingTerms/cac:AwardingCriterion/cac:SubordinateAwardingCriterion
+// euFunded: BT-60 cbc:FundingProgramCode[@listName='eu-funded'] (eu-funds / no-eu-funds)
+final case class LotTerms(
+  awardCriteria: List[LotAwardCriterion] = Nil,
+  euFunded: Option[Boolean] = None
+)
 
 // ── ND-Lot ────────────────────────────────────────────────────────────────────
 // BT-137-Lot: cbc:ID[@schemeName='Lot']
@@ -196,7 +213,10 @@ final case class Notice(
   noticeResult: Option[NoticeResult],
   procedureScope: Option[LotScope],     // ND-ProcedureProcurementScope: root-level cac:ProcurementProject
   procedureCode: Option[PlainText],     // BT-105: cac:TenderingProcess/cbc:ProcedureCode
-  procedureJustification: Option[PlainText] // BT-135: ProcessReason text (direct-award-justification), or code if text absent
+  procedureJustification: Option[PlainText], // BT-135: ProcessReason text (direct-award-justification), or code if text absent
+  // Publication number ("616977-2024") of the earlier notice this one refers to:
+  // BT-125(i) cac:NoticeDocumentReference/cbc:ID, else BT-758 efac:Changes/efbc:ChangedNoticeIdentifier
+  previousNotice: Option[PlainText] = None
 )
 
 // ── Sealed notice discriminator ───────────────────────────────────────────────

@@ -9,5 +9,8 @@ case class AwardCriterion(name: RichText, weight: Option[RichText])
 case class AwardCriteria(
   lowestPrice: Boolean,                  // AC_PRICE presence
   qualityCriteria: List[AwardCriterion], // AC_QUALITY elements
-  costCriteria: List[AwardCriterion]     // AC_COST elements
+  costCriteria: List[AwardCriterion],    // AC_COST elements
+  // AC_PRICE used together with AC_QUALITY (price is one criterion among several):
+  // Some(weighting) when present, the weighting itself being optional in the XSD.
+  price: Option[Option[RichText]] = None
 )

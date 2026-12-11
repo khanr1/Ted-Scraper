@@ -221,12 +221,24 @@ object EFormsXmlParser:
     val desc  = localized(pSeq, CBC, "Description")
     val addl  = opt(pSeq, CBC, "Note").map(PlainText.unsafe)
 
+    // BT-23: cac:ProcurementProject/cbc:ProcurementTypeCode — a *direct* child (fields.json:
+    // BT-23-Procedure, BT-23-Lot). The codes under cac:ProcurementAdditionalType are BT-531
+    // (additional nature), not the main nature. Older notices use listName
+    // "eforms-contract-nature"; some carry none.
     val contractNatureRaw =
-      child(pSeq, CAC, "ProcurementAdditionalType")
-        .filter(n => atr(n \ "ProcurementTypeCode", "listName") == "contract-nature")
-        .headOption
-        .flatMap(n => opt(NodeSeq.fromSeq(Seq(n)), CBC, "ProcurementTypeCode"))
+      child(pSeq, CBC, "ProcurementTypeCode")
+        .filter { n =>
+          val ln = n \@ "listName"
+          ln.isEmpty || ln == "contract-nature" || ln == "eforms-contract-nature"
+        }
+        .headOption.map(n => norm(n.text)).filter(_.nonEmpty)
     val contractNature = contractNatureRaw.map(ContractNature.fromString)
+
+    // BT-263: additional CPV codes
+    val additionalCpv = child(pSeq, CAC, "AdditionalCommodityClassification")
+      .flatMap(n => child(NodeSeq.fromSeq(Seq(n)), CBC, "ItemClassificationCode"))
+      .flatMap(n => CpvCode.from(n.text.trim).toOption)
+      .toList
 
     val cpvRaw =
       opt(child(child(pSeq, CAC, "MainCommodityClassification"), CBC, "ItemClassificationCode"), CBC, "")
@@ -258,7 +270,7 @@ object EFormsXmlParser:
                        .flatMap(Amount.from(_).toOption)
     val estCurrency = estAmtNode.map(_ \@ "currencyID").filter(_.nonEmpty).map(PlainText.unsafe)
 
-    LotScope(title, desc, contractNature, cpvCode, addl, nuts, estValue, estCurrency)
+    LotScope(title, desc, contractNature, cpvCode, addl, nuts, estValue, estCurrency, additionalCpv)
 
   // ── ND-LotTenderingProcess → LotProcess ───────────────────────────────────────
 
@@ -270,6 +282,33 @@ object EFormsXmlParser:
                        .headOption.map(_.text.trim).filter(_.nonEmpty)
                        .flatMap(d => DateString.from(d).toOption)
       Some(LotProcess(deadline))
+
+  // ── ND-LotTenderingTerms → LotTerms ───────────────────────────────────────────
+
+  private def parseLotTerms(lot: Node): LotTerms =
+    val terms = child(NodeSeq.fromSeq(Seq(lot)), CAC, "TenderingTerms")
+    // BT-60: cbc:FundingProgramCode[@listName='eu-funded'] = eu-funds | no-eu-funds
+    val euFunded = child(terms, CBC, "FundingProgramCode")
+      .filter(n => (n \@ "listName") == "eu-funded")
+      .headOption.map(n => norm(n.text))
+      .collect { case "eu-funds" => true; case "no-eu-funds" => false }
+    val criteria =
+      child(child(child(terms, CAC, "AwardingTerms"), CAC, "AwardingCriterion"), CAC, "SubordinateAwardingCriterion")
+        .map { sc =>
+          val scSeq = NodeSeq.fromSeq(Seq(sc))
+          // BT-541 / BT-5421: efac:AwardCriterionParameter[efbc:ParameterCode/@listName='number-weight']
+          val weightParam = deep(scSeq, EFAC, "AwardCriterionParameter").find { p =>
+            child(NodeSeq.fromSeq(Seq(p)), EFBC, "ParameterCode").exists(c => (c \@ "listName") == "number-weight")
+          }.map(p => NodeSeq.fromSeq(Seq(p)))
+          LotAwardCriterion(
+            criterionType = opt(scSeq, CBC, "AwardingCriterionTypeCode").map(PlainText.unsafe),
+            name          = localized(scSeq, CBC, "Name"),
+            description   = localized(scSeq, CBC, "Description"),
+            weight        = weightParam.flatMap(p => opt(p, EFBC, "ParameterNumeric")).map(PlainText.unsafe),
+            weightType    = weightParam.flatMap(p => opt(p, EFBC, "ParameterCode")).map(PlainText.unsafe)
+          )
+        }.toList
+    LotTerms(criteria, euFunded)
 
   // ── ND-Lot ────────────────────────────────────────────────────────────────────
 
@@ -286,7 +325,7 @@ object EFormsXmlParser:
           lotId   = lotId,
           scope   = parseLotScope(project),
           process = parseLotProcess(lot),
-          terms   = Some(LotTerms())
+          terms   = Some(parseLotTerms(lot))
         )
       }
 
@@ -401,11 +440,19 @@ object EFormsXmlParser:
         val lotRef= child(lrSeq, EFAC, "TenderLot")
                       .flatMap(tl => child(NodeSeq.fromSeq(Seq(tl)), CBC, "ID"))
                       .headOption.map(_.text.trim).filter(_.nonEmpty).map(LotId.unsafe)
-        // BT-759: total received submissions (StatisticsNumeric where no specific type code filter)
-        val offers= child(lrSeq, EFAC, "ReceivedSubmissionsStatistics")
-                      .flatMap(rss => child(NodeSeq.fromSeq(Seq(rss)), EFBC, "StatisticsNumeric"))
-                      .headOption.map(_.text.trim)
-                      .flatMap(s => scala.util.Try(s.toInt).toOption)
+        // BT-759 (count) qualified by BT-760 (type, codelist received-submission-type): a lot
+        // result carries one statistic per type (tenders, part-req, t-sme, t-esubm, …). The
+        // number of offers is the one typed "tenders"; an untyped statistic is accepted as such.
+        // Many notices give only "t-esubm" (tenders submitted electronically): it is used as a
+        // last resort — a lower bound, equal to the total wherever submission is electronic-only.
+        // The other types (part-req, t-sme, t-oth-eea, …) count something else and are never used.
+        val stats = child(lrSeq, EFAC, "ReceivedSubmissionsStatistics").map { rss =>
+          val r = NodeSeq.fromSeq(Seq(rss))
+          txt(r, EFBC, "StatisticsCode") -> scala.util.Try(txt(r, EFBC, "StatisticsNumeric").toInt).toOption
+        }
+        val offers= stats.collectFirst { case ("tenders", Some(n)) => n }
+                      .orElse(stats.collectFirst { case ("", Some(n)) => n })
+                      .orElse(stats.collectFirst { case ("t-esubm", Some(n)) => n })
         LotResult(resultId, code, lower, higher, tRef, cRef, lotRef, offers)
       }
 
@@ -504,6 +551,23 @@ object EFormsXmlParser:
       }.map(PlainText.unsafe)
     }
 
+    // Earlier notice this one refers to, as a TED publication number (digits-year).
+    // BT-125(i): cac:TenderingProcess/cac:NoticeDocumentReference/cbc:ID at procedure, then lot
+    // level — only when it is a publication number (many notices reference a notice UUID
+    // instead, which is of no use as an OJ reference); else BT-758
+    // efac:Changes/efbc:ChangedNoticeIdentifier (also used under efac:ContractModification).
+    val pubNumber = """0*(\d+-\d{4})""".r
+    def pubNumbers(nodes: NodeSeq): Seq[String] =
+      nodes.map(n => norm(n.text)).collect { case pubNumber(p) => p }
+    val rootSeq = NodeSeq.fromSeq(Seq(root))
+    def docRefs(process: NodeSeq): NodeSeq =
+      child(child(process, CAC, "NoticeDocumentReference"), CBC, "ID")
+    val previousNotice =
+      pubNumbers(docRefs(child(rootSeq, CAC, "TenderingProcess")))
+        .++(pubNumbers(docRefs(child(child(rootSeq, CAC, "ProcurementProjectLot"), CAC, "TenderingProcess"))))
+        .++(pubNumbers(deep(ext, EFBC, "ChangedNoticeIdentifier")))
+        .headOption.map(PlainText.unsafe)
+
     for
       metadata  <- parseNoticeMetadata(root)
       buyers    <- collectAll(buyersE)
@@ -514,7 +578,7 @@ object EFormsXmlParser:
       nResult   <- parseNoticeResult(ext)
     yield
       Notice(metadata, buyers, orgs, lots, groups, parts, nResult,
-             procedureScope, procedureCode, procedureJustification)
+             procedureScope, procedureCode, procedureJustification, previousNotice)
 
   // ── Public entry point ────────────────────────────────────────────────────────
 

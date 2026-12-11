@@ -15,7 +15,9 @@ import scala.concurrent.duration.*
 import io.github.khanr1.tedscraper.services.{TedNoticeService, TedSyncService}
 import io.github.khanr1.tedscraper.ted.{FileNoticeArchive, TedApiClient}
 
-/** Assembles the application graph and starts the HTTP server. */
+/** The whole application run: prepare the workspace in the launch folder, sync
+  * notices from TED into it, then parse everything there into one CSV.
+  */
 object Program {
 
   // How often, at most, withCounter re-prints its in-progress line — frequent enough to feel live,
@@ -84,15 +86,65 @@ object Program {
           }
       }
 
-  private def queryFilePath[F[_]: Async]: F[Path] =
-    Async[F]
-      .delay(sys.env.getOrElse("TED_SYNC_QUERY_FILE", "ted-sync-query.txt"))
-      .map(Path(_))
+  val dataDirName = "datadir"
+  val queryFileName = "ted-sync-query.txt"
+  val outputFileName = "TedNotice.csv"
+
+  // Bundled in the jar (05-main/src/main/resources): the query a fresh installation starts with.
+  private val defaultQueryResource = "default-ted-sync-query.txt"
+
+  /** Where a run reads and writes. Everything lives in the folder the program
+    * was launched from, so a packaged copy needs no configuration.
+    */
+  final case class Workspace(dataDir: Path, queryFile: Path, output: Path)
+
+  private def defaultQuery[F[_]: Async]: F[String] =
+    Async[F].blocking {
+      scala.util
+        .Using(scala.io.Source.fromResource(defaultQueryResource)(using scala.io.Codec.UTF8))(
+          _.mkString.trim
+        )
+        .get
+    }
+
+  /** Makes sure `base` holds a data directory and a query file, creating
+    * whichever is missing — the query file with the bundled default query.
+    * Anything already there is left untouched, so an edited query or an
+    * existing archive is never overwritten. `queryOverride` (the
+    * TED_SYNC_QUERY_FILE environment variable in production) points the run
+    * at another query file, in which case none is created in `base`.
+    */
+  def ensureWorkspace[F[_]: Async: Files: Console](
+      base: Path,
+      queryOverride: Option[Path] = None
+  ): F[Workspace] =
+    val dataDir = base / dataDirName
+    val queryFile = queryOverride.getOrElse(base / queryFileName)
+    def report(what: String, path: Path, created: Boolean): F[Unit] =
+      Console[F].println(
+        s"$what: ${path.absolute} (${if created then "created" else "found"})"
+      )
+    for
+      hadDir <- Files[F].exists(dataDir)
+      _ <- Files[F].createDirectories(dataDir).unlessA(hadDir)
+      _ <- report("Data directory", dataDir, !hadDir)
+      hadQuery <- Files[F].exists(queryFile)
+      create = !hadQuery && queryOverride.isEmpty
+      _ <- defaultQuery[F]
+        .flatMap { q =>
+          Stream.emit(q + "\n").through(Files[F].writeUtf8(queryFile)).compile.drain
+        }
+        .whenA(create)
+      _ <- report("Query file", queryFile, create)
+    yield Workspace(dataDir, queryFile, base / outputFileName)
+
+  private def queryOverrideFromEnv[F[_]: Async]: F[Option[Path]] =
+    Async[F].delay(sys.env.get("TED_SYNC_QUERY_FILE").filter(_.nonEmpty).map(Path(_)))
 
   private def readQuery[F[_]: Async: Files](path: Path): F[String] =
     def fail(reason: String): F[String] = Async[F].raiseError(
       new Exception(
-        s"$reason ('$path'). Create it with your TED expert-search query " +
+        s"$reason ('$path'). Put your TED expert-search query in it " +
           s"(e.g. the query text from https://ted.europa.eu 's advanced search), or set " +
           s"TED_SYNC_QUERY_FILE to point elsewhere."
       )
@@ -111,20 +163,16 @@ object Program {
     * local-directory parse + CSV write. Nothing here is allowed to abort the
     * run: a missing query file, a network failure, or any other error during
     * this step is logged as a warning and swallowed, so `Program.make` still
-    * falls through to parsing whatever's on disk — including a bare local
-    * directory with no TED sync configured at all, exactly like before this
-    * feature existed.
+    * falls through to parsing whatever's on disk. `dataDir` already exists:
+    * `ensureWorkspace` created it.
     */
   private def syncFromTed[F[_]: Async: Files: Network: Logger: Console](
-      dataDir: Path
+      ws: Workspace
   ): F[Unit] =
+    val dataDir = ws.dataDir
     val attempt =
       for
-        queryPath <- queryFilePath[F]
-        query <- readQuery[F](queryPath)
-        // Files[F].writeUtf8 doesn't create missing parent directories on its own; without this,
-        // a not-yet-created dataDir would fail every single archive write.
-        _ <- Files[F].createDirectories(dataDir)
+        query <- readQuery[F](ws.queryFile)
         _ <- EmberClientBuilder.default[F].build.use { httpClient =>
           val client = TedApiClient[F](httpClient)
           val archive = FileNoticeArchive[F](dataDir)
@@ -144,35 +192,36 @@ object Program {
         )
     }
 
-  /** Bootstraps all modules and runs the server until the effect is canceled.
+  /** Parses every notice in the workspace's data directory into the output CSV
+    * (header only when the directory holds no notice yet).
+    */
+  def exportCsv[F[_]: Async: Files: Logger: Console](ws: Workspace): F[Unit] =
+    val tedRepo = TedXmlRepository.make[F](ws.dataDir.toString)
+    withCounter("Building CSV") {
+      TedNoticeService
+        .make[F](tedRepo.r208, tedRepo.r209, tedRepo.eforms)
+        .toCSV
+    }
+      .map(_ + "\n")
+      .through(Files[F].writeUtf8(ws.output))
+      .compile
+      .drain
+
+  /** One full run in the folder the program was launched from: create the data
+    * directory and the query file if they are missing, sync from TED, export.
     */
   def make[F[_]: Console: Async: Files: Network: Logger]: F[Unit] =
     timed("Total") {
       for
         _ <- Console[F].println("Starting TED Scraper...")
-        _ <- Console[F].println("Enter the path where the notice are stored:")
-        path <- Console[F].readLine
-        dataDir = Path(path)
+        base <- Files[F].currentWorkingDirectory
+        queryOverride <- queryOverrideFromEnv[F]
+        ws <- ensureWorkspace[F](base, queryOverride)
         _ <- Console[F].println("TED sync...")
-        _ <- timed("TED sync")(syncFromTed[F](dataDir))
+        _ <- timed("TED sync")(syncFromTed[F](ws))
         _ <- Console[F].println("Loading & CSV write...")
-        tedRepo = TedXmlRepository.make[F](path)
-        _ <- timed("Loading & CSV write") {
-          withCounter("Building CSV") {
-            TedNoticeService
-              .make[F](
-                tedRepo.r208,
-                tedRepo.r209,
-                tedRepo.eforms
-              )
-              .toCSV
-          }
-            .map(_ + "\n")
-            .through(Files[F].writeUtf8(Path("TedNotice.csv")))
-            .compile
-            .drain
-        }
-        _ <- Console[F].println("CSV written to TedNotice.csv")
+        _ <- timed("Loading & CSV write")(exportCsv[F](ws))
+        _ <- Console[F].println(s"CSV written to ${ws.output.absolute}")
       yield ()
     }
 }

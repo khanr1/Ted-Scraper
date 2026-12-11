@@ -197,3 +197,149 @@ object CsvNormalizationSuite extends SimpleIOSuite:
       expect(rows.nonEmpty) and datesOk(rows)
     }
   }
+
+  // ── Field coverage: data present in the source XML must reach the CSV ─────────
+  // One assertion per gap found by auditing the CSV against the source notices (and, for the
+  // legacy formats, the XSDs under 01-domain/src/main/resources; for eForms, the official SDK
+  // fields.json vendored under 01-domain/src/main/resources/eforms).
+
+  test("r209: a multi-paragraph SHORT_DESCR is exported whole, paragraphs space-separated") {
+    r209Rows("R2.0.9.S05.E01", "680640-2023.xml").map { rows =>
+      val d = rows.head("short_description")
+      expect(d.startsWith("Het ScappucciLab van de TU Delft")) and
+      expect(d.contains("te verbeteren. Veel componenten")) and
+      expect(d.endsWith("componenten van een fridge."))
+    }
+  }
+
+  test("r209 award rows carry their lot's description, CPV, criteria, EU flag and estimate") {
+    r209Rows("R2.0.9.S03.E01", "229068-2020.xml").map { rows =>
+      val lot1 = rows.find(_("lot_number") == "1")
+      expect(rows.size == 2) and
+      expect(lot1.map(_("lot_description")).contains("Acquisition réfrigérateur à dilution (CF-DR).")) and
+      expect(lot1.map(_("lot_cpv")).contains("38000000")) and
+      expect(lot1.map(_("award_criteria_summary")).contains(
+        "MEAT: Valeur technique 50%; Délais livraison/installation 10%; Price 40%")) and
+      expect(lot1.map(_("relates_to_eu_project")).contains("false")) and
+      expect(lot1.map(_("estimated_value")).contains("500000.00")) and
+      expect(rows.forall(_("contract_type") == "Supplies"))
+    }
+  }
+
+  test("r209: a value given as a range (VAL_RANGE_TOTAL LOW/HIGH) exports its lower bound") {
+    r209Rows("R2.0.9.S03.E01", "131340-2019.xml").map { rows =>
+      expect(rows.head("total_final_value") == "241500.00") and
+      expect(rows.head("total_final_currency") == "EUR")
+    }
+  }
+
+  test("r209: every member of an awarded group is exported, not just the first") {
+    r209Rows("R2.0.9.S03.E01", "412877-2019.xml").map { rows =>
+      val lot6 = rows.find(_("lot_number") == "6")
+      expect(rows.size == 23) and
+      expect(lot6.map(_("winner_name")).contains("Philips Healthcare; TBC X 3"))
+    }
+  }
+
+  test("r209 VEAT: procedure type is recognised and a single award without value keeps the notice total") {
+    r209Rows("R2.0.9.S05.E01", "245689-2022.xml").map { rows =>
+      expect(rows.size == 1) and
+      expect(rows.head("procedure_type") == "Negotiated without Publication") and
+      expect(rows.head("total_final_value") == "1.00") and
+      expect(rows.head("total_final_currency") == "EUR")
+    }
+  }
+
+  test("r208 contract notice: one row per Annex B lot, full description, estimate from Section II.2.1") {
+    r208RowsAt("R2.0.8.S03.E01", "116406-2018.xml").map { rows =>
+      val lot1 = rows.find(_("lot_number") == "1")
+      expect(rows.size == 8) and
+      expect(rows.head("short_description").endsWith("compatible for BCS XP or the equivalent.")) and
+      expect(rows.head("short_description").length > 800) and
+      expect(lot1.map(_("lot_cpv")).contains("33696200")) and
+      expect(lot1.exists(_("lot_description").startsWith("Reagents and calibrators for the basic hemostasis tests"))) and
+      expect(rows.forall(_("estimated_value") == "26000000.00")) and
+      expect(rows.forall(_("estimated_currency") == "MKD"))
+    }
+  }
+
+  test("r208 contract notice: cpv_additional holds the notice's codes only, not the lots'") {
+    r208RowsAt("R2.0.8.S03.E01", "348002-2017.xml").map { rows =>
+      expect(rows.size == 7) and expect(rows.forall(_("cpv_additional") == "33696300"))
+    }
+  }
+
+  test("r208 award notice: Annex D justification is exported with all its paragraphs") {
+    r208Rows("255616-2016.xml").map { rows =>
+      val j = rows.head("procedure_justification")
+      expect(rows.head("procedure_type") == "Negotiated without Competition") and
+      expect(j.startsWith("A research group of Leiden University")) and
+      expect(j.endsWith("which is Leiden Cryogenics B.V."))
+    }
+  }
+
+  test("r208: an award's initial estimate goes to estimated_value, never to total_final_value") {
+    r208Rows("157242-2017.xml").map { rows =>
+      expect(rows.head("total_final_value") == "") and
+      expect(rows.head("estimated_value") == "430000") and
+      expect(rows.head("estimated_currency") == "EUR")
+    }
+  }
+
+  test("r208: the contracting authority is kept when it purchases on behalf of another") {
+    r208Rows("85146-2017.xml").map { rows =>
+      expect(rows.head("ca_name") ==
+        "UK Shared Business Services Ltd; Science and Technology Facilities Council") and
+      expect(rows.head("ca_town") == "Swindon")
+    }
+  }
+
+  test("eForms: contract nature (BT-23) and buyer legal type label (BT-11)") {
+    eformsRows("eforms-sdk-1.7", "207710-2024.xml").map { rows =>
+      expect(rows.head("contract_type") == "Supplies") and
+      expect(rows.head("authority_type") ==
+        "Body governed by public law, controlled by a regional authority")
+    }
+  }
+
+  test("eForms award rows: criteria, EU funds, additional CPV, previous notice, per-lot estimate") {
+    eformsRows("eforms-sdk-1.12", "104729-2025.xml").map { rows =>
+      val lot2 = rows.find(_("lot_number") == "LOT-0002")
+      expect(rows.size == 2) and
+      expect(lot2.map(_("estimated_value")).contains("450000")) and
+      expect(lot2.map(_("award_criteria_summary")).contains(
+        "MEAT: Quality 50%; Cost 25%; Quality 15%; Quality 10%")) and
+      expect(rows.forall(_("relates_to_eu_project") == "false")) and
+      expect(rows.forall(_("cpv_additional") == "38540000")) and
+      expect(rows.forall(_("ref_notice_number") == "616977-2024"))
+    }
+  }
+
+  test("eForms: award_date falls back on the contract conclusion date (BT-145)") {
+    eformsRows("eforms-sdk-1.7", "1772-2024.xml").map { rows =>
+      expect(rows.head("award_date") == "2023-12-18")
+    }
+  }
+
+  test("eForms: the notice total is not repeated on every lot result") {
+    eformsRows("eforms-sdk-1.7", "516080-2024.xml").map { rows =>
+      expect(rows.size == 3) and
+      expect(rows.map(_("total_final_value")).filter(_.nonEmpty) == List("3216205"))
+    }
+  }
+
+  test("eForms: offers_received is the statistic typed 'tenders', not the first one listed") {
+    eformsRows("eforms-sdk-1.11", "140903-2025.xml").map { rows =>
+      expect(rows.head("offers_received") == "1")
+    }
+  }
+
+  test("eForms contract notice: one row per lot with the lot's own data") {
+    eformsRows("eforms-sdk-1.13", "370104-2025.xml").map { rows =>
+      expect(rows.size == 6) and
+      expect(rows.map(_("lot_number")) == (1 to 6).map(i => s"LOT-000$i").toList) and
+      expect(rows.head("award_contract_title") == "Autószerelő szakma eszközei") and
+      expect(rows.forall(_("lot_description").nonEmpty)) and
+      expect(rows.forall(_("winner_name").isEmpty))
+    }
+  }

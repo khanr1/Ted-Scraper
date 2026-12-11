@@ -6,6 +6,7 @@ import fs2.Stream
 
 import r209.*
 import io.github.khanr1.tedscraper.common.types.*
+import io.github.khanr1.tedscraper.common.RichText
 
 trait r209Services[F[_]]:
   def toCSV(notices: Stream[F, r209.Notice]): Stream[F, String]
@@ -108,6 +109,9 @@ object r209Services:
     case Some(ProcedureType2014.NegotiatedWithPriorCall) => "Negotiated with Prior Call"
     case Some(ProcedureType2014.AwardWithoutCall)       => "Award without Prior Call"
     case Some(ProcedureType2014.AwardWithoutPublication) => "Award without Publication"
+    case Some(ProcedureType2014.NegotiatedWithoutPublication) => "Negotiated without Publication"
+    case Some(ProcedureType2014.InvolvingNegotiation)        => "Procedure involving Negotiation"
+    case Some(ProcedureType2014.AwardWithPriorPublication)   => "Award with Prior Publication"
     case Some(ProcedureType2014.Unknown(raw))            => raw
 
   // Normalize a date string to YYYY-MM-DD: DATE_CONCLUSION_CONTRACT is documented as
@@ -117,16 +121,29 @@ object r209Services:
     if s.matches("""\d{8}""") then s"${s.take(4)}-${s.slice(4, 6)}-${s.slice(6, 8)}"
     else s
 
+  // TYPE_CONTRACT @CTYPE is an upper-case code (SUPPLIES/SERVICES/WORKS); emit the same
+  // label as the other formats ("Supplies"). Unknown codes pass through unchanged.
+  private def contractTypeStr(raw: Option[String]): String =
+    raw.fold("")(v => ContractType.from(v).fold(v)(_.toString))
+
+  // AC_WEIGHTING is free text: "30", "30 %", "30%", "30 points"… Add a percent sign only to a
+  // bare number, so an already-suffixed weighting doesn't come out as "75 %%".
+  private def weightStr(w: Option[RichText]): String =
+    w.map(_.value.trim).filter(_.nonEmpty).fold("") { v =>
+      if v.matches("""[0-9]+([.,][0-9]+)?""") then s" $v%" else s" $v"
+    }
+
   private def awardCriteriaStr(criteria: Option[AwardCriteria]): String =
     criteria match
-      case None                                   => ""
-      case Some(c) if c.lowestPrice               => "Lowest price"
-      case Some(c) if c.qualityCriteria.nonEmpty  =>
-        "MEAT: " + c.qualityCriteria.map(q =>
-          s"${q.name.value}${q.weight.fold("")(w => s" ${w.value}%")}").mkString("; ")
-      case Some(c) if c.costCriteria.nonEmpty     =>
-        c.costCriteria.map(_.name.value).mkString("; ")
-      case _                                      => ""
+      case None                     => ""
+      case Some(c) if c.lowestPrice => "Lowest price"
+      case Some(c) =>
+        // Quality, cost and price criteria are all part of the award decision: list every one.
+        val named = (c.qualityCriteria ++ c.costCriteria)
+          .map(q => s"${q.name.value}${weightStr(q.weight)}")
+        val price = c.price.map(w => s"Price${weightStr(w)}").toList
+        val all   = named ++ price
+        if all.isEmpty then "" else "MEAT: " + all.mkString("; ")
 
   // ── Base row: envelope + contracting body ───────────────────────────────────
 
@@ -150,9 +167,50 @@ object r209Services:
 
   // ── Award helpers ───────────────────────────────────────────────────────────
 
-  private def withAward(row: Row, item: AwardContractItem): Row =
+  /** The lot (OBJECT_DESCR) an award belongs to. The only link the schema offers
+    * is LOT_NO, optional on both sides — and most notices are single-lot with no
+    * LOT_NO at all, in which case the one lot is the award's lot.
+    */
+  private def lotFor(lots: List[ObjectDescr], item: AwardContractItem): Option[ObjectDescr] =
+    lots match
+      case single :: Nil => Some(single)
+      case _ =>
+        item.lotNo.map(_.value.trim).filter(_.nonEmpty).flatMap { no =>
+          lots.find(_.lotNo.exists(_.value.trim == no))
+        }
+
+  private def euFundedStr(lot: ObjectDescr): String = lot.euFunded.fold("")(_.toString)
+
+  // Lot-level columns of an award row, taken from the lot the award belongs to.
+  private def withLot(row: Row, lot: Option[ObjectDescr]): Row =
+    lot.fold(row) { l =>
+      row.copy(
+        lotDescription       = l.shortDescr.fold("")(_.value),
+        lotCpv               = cpvAddStr(l.cpvAdditional),
+        nutsCode             = if l.nuts.nonEmpty then nutsStr(l.nuts) else row.nutsCode,
+        awardCriteriaSummary = awardCriteriaStr(l.awardCriteria),
+        relatesToEuProject   = euFundedStr(l)
+      )
+    }
+
+  // Several values in one cell (a consortium's members) are joined with "; ".
+  private def joined(values: List[String]): String =
+    if values.forall(_.isEmpty) then "" else values.mkString("; ")
+
+  /** `keepNoticeTotal`: the row's notice-level total (OBJECT_CONTRACT/VAL_TOTAL)
+    * survives only when the notice has a single award that carries no value of
+    * its own — never across several awards, where it would repeat one total on
+    * every row.
+    */
+  private def withAward(
+      row: Row,
+      item: AwardContractItem,
+      lots: List[ObjectDescr] = Nil,
+      keepNoticeTotal: Boolean = false
+  ): Row =
+    val lotRow = withLot(row, lotFor(lots, item))
     item.awarded match
-      case None => row.copy(
+      case None => lotRow.copy(
         awardContractNumber = item.contractNo.fold("")(_.value),
         awardContractTitle  = item.title.fold("")(_.value),
         lotNumber           = item.lotNo.fold("")(_.value),
@@ -160,23 +218,35 @@ object r209Services:
         totalFinalCurrency  = ""
       )
       case Some(a) =>
-        val winner = a.contractors.headOption.map(_.address)
-        row.copy(
+        // AWARDED_TO_GROUP allows 2..100 contractors for one award: export all of them.
+        val winners  = a.contractors.map(_.address)
+        val ownValue = a.valTotal.orElse(a.valRangeLow)
+        val useNotice = ownValue.isEmpty && keepNoticeTotal
+        lotRow.copy(
           lotNumber           = item.lotNo.fold("")(_.value),
           awardContractNumber = item.contractNo.fold("")(_.value),
           awardContractTitle  = item.title.fold("")(_.value),
           awardDate           = a.dateConclusion.map(isoDatePart).getOrElse(""),
-          totalFinalValue     = valStr(a.valTotal.orElse(a.valRangeLow)),
-          totalFinalCurrency  = curStr(a.valTotalCurrency.orElse(a.valRangeCurrency)),
+          totalFinalValue     = if useNotice then row.totalFinalValue else valStr(ownValue),
+          totalFinalCurrency  =
+            if useNotice then row.totalFinalCurrency
+            else curStr(a.valTotalCurrency.orElse(a.valRangeCurrency)),
+          estimatedValue      = a.valEstimated.fold(row.estimatedValue)(v => valStr(Some(v))),
+          estimatedCurrency   =
+            a.valEstimated.fold(row.estimatedCurrency)(_ => curStr(a.valEstimatedCurrency)),
           offersReceived      = a.tendersReceived.fold("")(_.toString),
-          winnerName          = winner.flatMap(_.officialName).fold("")(_.value),
-          winnerTown          = winner.flatMap(_.town).fold("")(_.value),
-          winnerCountry       = winner.flatMap(_.country).fold("")(_.toString)
+          winnerName          = joined(winners.map(_.officialName.fold("")(_.value))),
+          winnerTown          = joined(winners.map(_.town.fold("")(_.value))),
+          winnerCountry       = joined(winners.map(_.country.fold("")(_.toString)))
         )
 
-  private def expandAwards(base: Row, awards: List[AwardContractItem]): List[String] =
+  private def expandAwards(
+      base: Row,
+      awards: List[AwardContractItem],
+      lots: List[ObjectDescr] = Nil
+  ): List[String] =
     if awards.isEmpty then List(base.toCsvLine)
-    else awards.map(a => withAward(base, a).toCsvLine)
+    else awards.map(a => withAward(base, a, lots, keepNoticeTotal = awards.sizeIs == 1).toCsvLine)
 
   // ── Top-level dispatch ──────────────────────────────────────────────────────
 
@@ -212,7 +282,7 @@ object r209Services:
   private def f01Rows(n: r209.Notice, f: F01PriorInfo2014): List[String] =
     val oc = f.objectContracts.headOption
     val base = baseRow(n, "F01", f.contractingBody).copy(
-      contractType   = oc.flatMap(_.contractType).getOrElse(""),
+      contractType   = contractTypeStr(oc.flatMap(_.contractType)),
       contractTitle  = oc.fold("")(_.title.value),
       shortDescription = oc.flatMap(_.shortDescr).fold("")(_.value),
       cpvCode        = oc.fold("")(o => cpvMainStr(o.cpvMain)),
@@ -238,7 +308,7 @@ object r209Services:
     val lots = oc.lots
     val ac   = lots.headOption.flatMap(_.awardCriteria)
     val base = baseRow(n, "F02", f.contractingBody).copy(
-      contractType     = oc.contractType.getOrElse(""),
+      contractType     = contractTypeStr(oc.contractType),
       contractTitle    = oc.title.value,
       shortDescription = oc.shortDescr.fold("")(_.value),
       cpvCode          = cpvMainStr(oc.cpvMain),
@@ -259,6 +329,7 @@ object r209Services:
         lotCpv        = cpvAddStr(lot.cpvAdditional),
         nutsCode      = nutsStr(lot.nuts),
         awardCriteriaSummary = awardCriteriaStr(lot.awardCriteria),
+        relatesToEuProject = euFundedStr(lot),
         estimatedValue = valStr(lot.valObject.orElse(oc.valEstimatedTotal)),
         estimatedCurrency = curStr(lot.valObjectCurrency.orElse(oc.valEstimatedCurrency))
       ).toCsvLine
@@ -269,11 +340,11 @@ object r209Services:
   private def f03Rows(n: r209.Notice, f: F03ContractAward2014): List[String] =
     val oc = f.objectContract
     val base = baseRow(n, "F03", f.contractingBody).copy(
-      contractType      = oc.contractType.getOrElse(""),
+      contractType      = contractTypeStr(oc.contractType),
       contractTitle     = oc.title.value,
       shortDescription  = oc.shortDescr.fold("")(_.value),
       cpvCode           = cpvMainStr(oc.cpvMain),
-      cpvAdditional     = cpvAddStr(oc.lots.flatMap(_.cpvAdditional)),
+      cpvAdditional     = cpvAddStr(oc.lots.flatMap(_.cpvAdditional).distinct),
       nutsCode          = nutsStr(oc.lots.headOption.fold(Nil)(_.nuts)),
       procedureType     = procedureTypeStr(f.procedure.procedureType),
       procJustification = f.procedure.justification.fold("")(_.value),
@@ -283,7 +354,7 @@ object r209Services:
       estimatedValue    = valStr(oc.valEstimatedTotal),
       estimatedCurrency = curStr(oc.valEstimatedCurrency)
     )
-    expandAwards(base, f.awards)
+    expandAwards(base, f.awards, oc.lots)
 
   // ── F04 ─────────────────────────────────────────────────────────────────────
 
@@ -291,7 +362,7 @@ object r209Services:
     val base = baseRow(n, "F04", f.contractingBody)
     val rows = f.objectContracts.flatMap { oc =>
       val b = base.copy(
-        contractType = oc.contractType.getOrElse(""),
+        contractType = contractTypeStr(oc.contractType),
         contractTitle = oc.title.value,
         shortDescription = oc.shortDescr.fold("")(_.value),
         cpvCode = cpvMainStr(oc.cpvMain),
@@ -361,7 +432,7 @@ object r209Services:
   private def f15Rows(n: r209.Notice, f: F15Veat2014): List[String] =
     val oc = f.objectContract
     val base = baseRow(n, "F15", f.contractingBody).copy(
-      contractType      = oc.contractType.getOrElse(""),
+      contractType      = contractTypeStr(oc.contractType),
       contractTitle     = oc.title.value,
       shortDescription  = oc.shortDescr.fold("")(_.value),
       cpvCode           = cpvMainStr(oc.cpvMain),
@@ -374,7 +445,7 @@ object r209Services:
       estimatedValue    = valStr(oc.valEstimatedTotal),
       estimatedCurrency = curStr(oc.valEstimatedCurrency)
     )
-    expandAwards(base, f.awards)
+    expandAwards(base, f.awards, oc.lots)
 
   // ── F20 ─────────────────────────────────────────────────────────────────────
 
@@ -395,7 +466,7 @@ object r209Services:
       shortDescription = oc.flatMap(_.shortDescr).fold("")(_.value),
       cpvCode          = oc.fold("")(o => cpvMainStr(o.cpvMain))
     )
-    expandAwards(base, f.awards)
+    expandAwards(base, f.awards, oc.fold(Nil)(_.lots))
 
   // ── F24 ─────────────────────────────────────────────────────────────────────
 
@@ -414,7 +485,7 @@ object r209Services:
       shortDescription = f.objectContract.shortDescr.fold("")(_.value),
       cpvCode          = cpvMainStr(f.objectContract.cpvMain)
     )
-    expandAwards(base, f.awards)
+    expandAwards(base, f.awards, f.objectContract.lots)
 
   // ── MOVE ─────────────────────────────────────────────────────────────────────
 

@@ -1,0 +1,1 @@
+((FT~qinu OR FT~bluefors OR FT~kiutra OR FT~oxford OR FT~maybell OR FT~Leiden) AND (FT~"Dilution refrigerator" OR FT~"Dilution" OR FT~cryostat OR FT~"kryostat")) OR (FT~"Dilution refrigerator") AND notice-type IN (veat can-standard) SORT BY publication-number DESC

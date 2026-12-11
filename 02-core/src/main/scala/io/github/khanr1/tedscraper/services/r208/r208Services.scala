@@ -156,15 +156,16 @@ object r208Services:
   ): Row =
     val cd = n.codedDataSection.codifData
     val nd = n.codedDataSection.noticeData
-    val (effectiveName, effectiveTown, effectiveCountry) = pob match
-      case Some(PurchasingYes(c :: _)) =>
-        (
-          c.officialName.fold(ca.officialName.value)(_.value),
-          c.town.fold(ca.town.value)(_.value),
-          c.country.fold(ca.country.toString)(_.toString)
-        )
-      case _ =>
-        (ca.officialName.value, ca.town.value, ca.country.toString)
+    // The contracting authority of Section I stays the buyer of record (name, town, country).
+    // Authorities it purchases on behalf of (up to 999 per the schema) are appended to the
+    // name, "; "-separated, so neither the main buyer nor the others are lost.
+    val onBehalf = pob match
+      case Some(PurchasingYes(others)) =>
+        others.flatMap(_.officialName.map(_.value)).filter(_.nonEmpty)
+      case _ => Nil
+    val effectiveName =
+      (ca.officialName.value :: onBehalf).distinct.mkString("; ")
+    val (effectiveTown, effectiveCountry) = (ca.town.value, ca.country.toString)
     Row(
       schemaVersion     = n.schemaVersion.value,
       noticeOjId        = nd.noDocOjs.fold("")(_.value),
@@ -181,8 +182,16 @@ object r208Services:
 
   // ── Award helpers ───────────────────────────────────────────────────────────
 
-  private def withAward(row: Row, a: AwardOfContract): Row =
-    val (finalVal, finalCur) = a.contractValue.fold(("", ""))(cv => valueAndCurrency(cv.finalValue))
+  /** `keepNoticeTotal`: the row's notice-level TOTAL_FINAL_VALUE survives only
+    * when the notice has a single award that carries no value of its own —
+    * never across several awards, where it would repeat one total on every row.
+    */
+  private def withAward(row: Row, a: AwardOfContract, keepNoticeTotal: Boolean = false): Row =
+    val (ownVal, ownCur) = a.contractValue.fold(("", ""))(cv => valueAndCurrency(cv.finalValue))
+    val (finalVal, finalCur) =
+      if ownVal.isEmpty && keepNoticeTotal then (row.totalFinalValue, row.totalFinalCurrency)
+      else (ownVal, ownCur)
+    val (estVal, estCur) = a.contractValue.fold(("", ""))(cv => valueAndCurrency(cv.estimatedValue))
     val (wName, wTown, wCty) = winnerFields(a.winner)
     row.copy(
       lotNumber           = a.lotNumbers.map(_.value).mkString(";"),
@@ -191,6 +200,8 @@ object r208Services:
       awardContractTitle  = a.contractTitle.fold("")(_.value),
       totalFinalValue     = finalVal,
       totalFinalCurrency  = finalCur,
+      estimatedValue      = if estVal.nonEmpty then estVal else row.estimatedValue,
+      estimatedCurrency   = if estVal.nonEmpty then estCur else row.estimatedCurrency,
       offersReceived      = a.offersReceived.fold("")(_.toString),
       winnerName          = wName,
       winnerTown          = wTown,
@@ -217,7 +228,7 @@ object r208Services:
 
   private def expandAwards(base: Row, awards: List[AwardOfContract]): List[String] =
     if awards.isEmpty then List(base.toCsvLine)
-    else awards.map(a => withAward(base, a).toCsvLine)
+    else awards.map(a => withAward(base, a, keepNoticeTotal = awards.sizeIs == 1).toCsvLine)
 
   // ── Top-level dispatch ──────────────────────────────────────────────────────
 

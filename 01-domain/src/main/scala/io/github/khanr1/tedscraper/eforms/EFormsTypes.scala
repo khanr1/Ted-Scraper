@@ -154,29 +154,44 @@ object Amount:
 
 // ── Scala 3 enums for finite codelists ──
 
-/** BT-11-Procedure-Buyer — codelist: buyer-legal-type */
-enum BuyerLegalType:
-  case BodyPl, BodyPlCga, BodyPlCla, BodyPlEu, Def, Grp, Int, Natl,
-       OrgSub, Ra, RaAcr, RaCga, Reg, Spb, Unknown
+/** BT-11-Procedure-Buyer — codelist: buyer-legal-type.
+  * Codes and English labels are the official ones (eForms SDK,
+  * `codelists/buyer-legal-type.gc`, vendored under
+  * `01-domain/src/main/resources/eforms/sdk-1.13/`).
+  */
+enum BuyerLegalType(val code: String, val label: String):
+  case BodyPl extends BuyerLegalType("body-pl", "Body governed by public law")
+  case BodyPlCga extends BuyerLegalType("body-pl-cga", "Body governed by public law, controlled by a central government authority")
+  case BodyPlLa extends BuyerLegalType("body-pl-la", "Body governed by public law, controlled by a local authority")
+  case BodyPlRa extends BuyerLegalType("body-pl-ra", "Body governed by public law, controlled by a regional authority")
+  case Cga extends BuyerLegalType("cga", "Central government authority")
+  case DefCont extends BuyerLegalType("def-cont", "Defence contractor")
+  case EuInsBodAg extends BuyerLegalType("eu-ins-bod-ag", "EU institution, body or agency")
+  case GrpPAut extends BuyerLegalType("grp-p-aut", "Group of public authorities")
+  case IntOrg extends BuyerLegalType("int-org", "International organisation")
+  case La extends BuyerLegalType("la", "Local authority")
+  case OrgSub extends BuyerLegalType("org-sub", "Organisation awarding a contract subsidised by a contracting authority")
+  case OrgSubCga extends BuyerLegalType("org-sub-cga", "Organisation awarding a contract subsidised by a central government authority")
+  case OrgSubLa extends BuyerLegalType("org-sub-la", "Organisation awarding a contract subsidised by a local authority")
+  case OrgSubRa extends BuyerLegalType("org-sub-ra", "Organisation awarding a contract subsidised by a regional authority")
+  case PubUndert extends BuyerLegalType("pub-undert", "Public undertaking")
+  case PubUndertCga extends BuyerLegalType("pub-undert-cga", "Public undertaking, controlled by a central government authority")
+  case PubUndertLa extends BuyerLegalType("pub-undert-la", "Public undertaking, controlled by a local authority")
+  case PubUndertRa extends BuyerLegalType("pub-undert-ra", "Public undertaking, controlled by a regional authority")
+  case Ra extends BuyerLegalType("ra", "Regional authority")
+  case SpecRightsEntity extends BuyerLegalType("spec-rights-entity", "Entity with special or exclusive rights")
+  /** A code that is not in the code list; `code` keeps the raw value. */
+  case Unknown(raw: String) extends BuyerLegalType(raw, raw)
 
 object BuyerLegalType:
-  private val mapping: Map[String, BuyerLegalType] = Map(
-    "body-pl"     -> BodyPl,
-    "body-pl-cga" -> BodyPlCga,
-    "body-pl-cla" -> BodyPlCla,
-    "body-pl-eu"  -> BodyPlEu,
-    "def"         -> Def,
-    "grp"         -> Grp,
-    "int"         -> Int,
-    "natl"        -> Natl,
-    "org-sub"     -> OrgSub,
-    "ra"          -> Ra,
-    "ra-acr"      -> RaAcr,
-    "ra-cga"      -> RaCga,
-    "reg"         -> Reg,
-    "spb"         -> Spb
+  private val known: List[BuyerLegalType] = List(
+    BodyPl, BodyPlCga, BodyPlLa, BodyPlRa, Cga, DefCont, EuInsBodAg, GrpPAut, IntOrg, La,
+    OrgSub, OrgSubCga, OrgSubLa, OrgSubRa, PubUndert, PubUndertCga, PubUndertLa, PubUndertRa,
+    Ra, SpecRightsEntity
   )
-  def fromString(s: String): BuyerLegalType = mapping.getOrElse(s.toLowerCase, Unknown)
+  private val mapping: Map[String, BuyerLegalType] = known.map(t => t.code -> t).toMap
+  def fromString(s: String): BuyerLegalType =
+    mapping.getOrElse(s.trim.toLowerCase, Unknown(s.trim))
 
 /** BT-23-Lot / BT-23-Procedure — codelist: contract-nature */
 enum ContractNature:

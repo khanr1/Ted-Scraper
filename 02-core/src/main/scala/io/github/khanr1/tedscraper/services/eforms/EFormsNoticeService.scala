@@ -95,7 +95,9 @@ object EFormsNoticeService:
     "LTU" -> "LT", "LUX" -> "LU", "MLT" -> "MT", "NLD" -> "NL",
     "POL" -> "PL", "PRT" -> "PT", "ROU" -> "RO", "SVK" -> "SK",
     "SVN" -> "SI", "ESP" -> "ES", "SWE" -> "SE",
-    "GBR" -> "GB", "NOR" -> "NO", "CHE" -> "CH", "ISL" -> "IS",
+    // United Kingdom: TED's own code is "UK" (what the legacy R2.0.8/R2.0.9 notices carry), not
+    // ISO "GB" — emit the same code for every format so the country columns are consistent.
+    "GBR" -> "UK", "NOR" -> "NO", "CHE" -> "CH", "ISL" -> "IS",
     "LIE" -> "LI", "TUR" -> "TR", "MKD" -> "MK", "SRB" -> "RS",
     "ALB" -> "AL", "BIH" -> "BA", "MNE" -> "ME", "XKX" -> "XK",
     "UKR" -> "UA", "GEO" -> "GE", "ARM" -> "AM", "AZE" -> "AZ",
@@ -153,6 +155,35 @@ object EFormsNoticeService:
     case Some(other)          => other
     case None                 => ""
 
+  private val criterionTypeLabel = Map("price" -> "Price", "cost" -> "Cost", "quality" -> "Quality")
+
+  // Same shape as the legacy formats: "Lowest price" when price is the only criterion, else
+  // "MEAT: <name> <weight>; …". The weight unit follows BT-5421 (per-* = percentage,
+  // poi-* = points, ord-imp = order of importance, dec-* = plain decimal).
+  private def awardCriteriaStr(criteria: List[LotAwardCriterion]): String =
+    val types = criteria.flatMap(_.criterionType.map(_.value))
+    if criteria.isEmpty then ""
+    else if types.nonEmpty && types.forall(_ == "price") && criteria.sizeIs == 1 then "Lowest price"
+    else
+      "MEAT: " + criteria.map { c =>
+        val typeLabel = c.criterionType.map(_.value).map(t => criterionTypeLabel.getOrElse(t, t))
+        val label = preferred(c.name).map(_.value)
+          .orElse(typeLabel)
+          .orElse(preferred(c.description).map(_.value))
+          .getOrElse("")
+        val weight = c.weight.map(_.value).fold("") { w =>
+          c.weightType.map(_.value) match
+            case Some(t) if t.startsWith("per-") => s" $w%"
+            case Some(t) if t.startsWith("poi-") => s" $w points"
+            case Some("ord-imp")                 => s" (order $w)"
+            case _                               => s" $w"
+        }
+        s"$label$weight"
+      }.mkString("; ")
+
+  private def euFundedStr(flags: List[Boolean]): String =
+    if flags.isEmpty then "" else flags.contains(true).toString
+
   private def noticeTypeLabel(nf: NoticeForm): String = nf match
     case _: PinNotice =>
       nf.noticeSubtype.value match
@@ -190,7 +221,7 @@ object EFormsNoticeService:
     val caName     = buyerOrg.flatMap(o => preferred(o.company.name)).map(_.value).getOrElse("")
     val caTown     = buyerOrg.flatMap(_.company.address).flatMap(_.city).map(_.value).getOrElse("")
     val caCountry  = toAlpha2(buyerOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse(""))
-    val authType   = firstBuyer.flatMap(_.legalType).map(_.toString).getOrElse("")
+    val authType   = firstBuyer.flatMap(_.legalType).map(_.label).getOrElse("")
 
     // Procedure-level scope (ND-ProcedureProcurementScope)
     val procScope = n.procedureScope
@@ -215,6 +246,26 @@ object EFormsNoticeService:
     val procEstCurrency = procScope.flatMap(_.estimatedCurrency)
                            .orElse(n.lots.headOption.flatMap(_.scope.estimatedCurrency))
 
+    // Lot-level columns of one row. The estimate is the lot's own (BT-27-Lot), falling back to
+    // the procedure-level one — never another lot's.
+    def withLot(row: Row, lot: Lot): Row =
+      val scope = lot.scope
+      val terms = lot.terms
+      val est   = scope.estimatedValue.map(v => (fmtAmount(v), scope.estimatedCurrency.map(_.value).getOrElse("")))
+                    .orElse(procScope.flatMap(s => s.estimatedValue.map(v =>
+                      (fmtAmount(v), s.estimatedCurrency.map(_.value).getOrElse("")))))
+      row.copy(
+        lotNumber            = lot.lotId.value,
+        awardContractTitle   = preferred(scope.lotTitle).map(_.value).getOrElse(""),
+        lotDescription       = preferred(scope.lotDescription).map(_.value).getOrElse(""),
+        lotCpv               = scope.mainCpvCode.map(_.value).getOrElse(""),
+        nutsCode             = scope.nutsCode.map(_.value).mkString(";"),
+        awardCriteriaSummary = terms.fold("")(t => awardCriteriaStr(t.awardCriteria)),
+        relatesToEuProject   = euFundedStr(terms.flatMap(_.euFunded).toList),
+        estimatedValue       = est.fold("")(_._1),
+        estimatedCurrency    = est.fold("")(_._2)
+      )
+
     // Notice-level base row
     val baseRow = Row(
       schemaVersion  = meta.sdkVersion.value,
@@ -230,14 +281,17 @@ object EFormsNoticeService:
       contractTitle  = procTitle,
       shortDescription = procDesc,
       cpvCode        = procCpv,
-      cpvAdditional  = "",  // BT-26 — not parsed
+      cpvAdditional  = procScope.fold(Nil)(_.additionalCpvCodes).map(_.value).mkString(";"), // BT-263
       procedureType  = procedureTypeLabel(n.procedureCode),
-      awardCriteriaSummary = "", // BT-539 — not parsed
+      // BT-539: per lot; on a row that is not tied to a lot, only when the notice has one lot
+      awardCriteriaSummary = n.lots match
+        case single :: Nil => single.terms.fold("")(t => awardCriteriaStr(t.awardCriteria))
+        case _             => "",
       procJustification    = n.procedureJustification.map(_.value).getOrElse(""),
       estimatedValue       = procEstValue.map(fmtAmount).getOrElse(""),
       estimatedCurrency    = procEstCurrency.map(_.value).getOrElse(""),
-      refNoticeNumber      = "", // not parsed
-      relatesToEuProject   = ""  // BT-6165 — not parsed
+      refNoticeNumber      = n.previousNotice.map(_.value).getOrElse(""),
+      relatesToEuProject   = euFundedStr(n.lots.flatMap(_.terms).flatMap(_.euFunded)) // BT-60, any lot
     )
 
     // Index maps for result section lookups
@@ -246,8 +300,10 @@ object EFormsNoticeService:
 
     noticeResult match
       case None =>
-        // PIN or CN: one envelope row, no award columns
-        List(baseRow.toCsvLine)
+        // PIN or CN: no award columns. One row per lot (like the legacy contract notices), or a
+        // single envelope row when the notice declares no lot.
+        if n.lots.isEmpty then List(baseRow.toCsvLine)
+        else n.lots.map(lot => withLot(baseRow, lot).toCsvLine)
 
       case Some(nr) if nr.lotResults.isEmpty =>
         // CAN with no lot results: one row with notice totals
@@ -269,29 +325,32 @@ object EFormsNoticeService:
           val tp       = tender.flatMap(_.tenderingPartyRef).flatMap(tpMap.get)
           val winOrg   = tp.flatMap(_.tendererOrgRefs.headOption).flatMap(orgMap.get)
 
-          // Lot-level CPV and NUTS
-          val lotCpv   = scope.flatMap(_.mainCpvCode).map(_.value).getOrElse("")
-          val nutsCode = scope.map(_.nutsCode.map(_.value).mkString(";")).getOrElse("")
-
           // Winner info: prefer TenderingParty.name, fall back to winner org
           val wName    = tp.flatMap(t => preferred(t.name))
                            .orElse(winOrg.flatMap(o => preferred(o.company.name))).map(_.value).getOrElse("")
           val wTown    = winOrg.flatMap(_.company.address).flatMap(_.city).map(_.value).getOrElse("")
           val wCountry = toAlpha2(winOrg.flatMap(_.company.address).flatMap(_.country).map(_.value).getOrElse(""))
 
-          baseRow.copy(
-            nutsCode           = nutsCode,
+          // BT-161 (notice total) stands in for a missing tender amount only when the notice has
+          // a single lot result: repeated on several rows it would multiply the total.
+          val singleResult = nr.lotResults.sizeIs == 1
+          val ownAmount    = tender.flatMap(_.payableAmount)
+          val useNotice    = ownAmount.isEmpty && singleResult
+
+          lot.fold(baseRow)(withLot(baseRow, _)).copy(
             lotNumber          = lr.lotRef.map(_.value).getOrElse(""),
             awardContractNumber= contract.flatMap(_.contractReference).map(_.value).getOrElse(""),
             awardContractTitle = scope.flatMap(s => preferred(s.lotTitle))
                                    .orElse(contract.flatMap(c => preferred(c.title))).map(_.value).getOrElse(""),
-            lotDescription     = scope.flatMap(s => preferred(s.lotDescription)).map(_.value).getOrElse(""),
-            lotCpv             = lotCpv,
-            awardDate          = contract.flatMap(_.awardDate).map(_.value).map(isoDatePart).getOrElse(""),
-            totalFinalValue    = tender.flatMap(_.payableAmount).map(fmtAmount)
-                                   .orElse(nr.totalAmount.map(fmtAmount)).getOrElse(""),
-            totalFinalCurrency = tender.flatMap(_.currency).map(_.value)
-                                   .orElse(nr.currency.map(_.value)).getOrElse(""),
+            // BT-145 contract conclusion date (what the legacy formats export), else BT-1451
+            // winner decision date.
+            awardDate          = contract.flatMap(c => c.issueDate.orElse(c.awardDate))
+                                   .map(_.value).map(isoDatePart).getOrElse(""),
+            totalFinalValue    = ownAmount.map(fmtAmount)
+                                   .orElse(if useNotice then nr.totalAmount.map(fmtAmount) else None).getOrElse(""),
+            totalFinalCurrency = if ownAmount.isDefined then tender.flatMap(_.currency).map(_.value).getOrElse("")
+                                 else if useNotice then nr.currency.map(_.value).getOrElse("")
+                                 else "",
             offersReceived     = lr.offersReceived.fold("")(_.toString),
             winnerName         = wName,
             winnerTown         = wTown,
