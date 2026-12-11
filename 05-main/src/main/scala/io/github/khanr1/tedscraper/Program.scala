@@ -12,11 +12,12 @@ import org.typelevel.log4cats.Logger
 
 import scala.concurrent.duration.*
 
-import io.github.khanr1.tedscraper.services.{TedNoticeService, TedSyncService}
+import io.github.khanr1.tedscraper.services.{AwardsTable, TedNoticeService, TedSyncService}
 import io.github.khanr1.tedscraper.ted.{FileNoticeArchive, TedApiClient}
 
 /** The whole application run: prepare the workspace in the launch folder, sync
-  * notices from TED into it, then parse everything there into one CSV.
+  * notices from TED into it, then parse everything there into the raw CSV
+  * (TedNotice.csv) and the analysis file derived from it (TedAwards.csv).
   */
 object Program {
 
@@ -89,28 +90,39 @@ object Program {
   val dataDirName = "datadir"
   val queryFileName = "ted-sync-query.txt"
   val outputFileName = "TedNotice.csv"
+  val awardsFileName = "TedAwards.csv"
+  val aliasFileName = "vendor-aliases.csv"
 
-  // Bundled in the jar (05-main/src/main/resources): the query a fresh installation starts with.
+  // Bundled in the jar (05-main/src/main/resources): the query and the vendor names a fresh
+  // installation starts with, and the exchange rates used for TedAwards.csv.
   private val defaultQueryResource = "default-ted-sync-query.txt"
+  private val defaultAliasResource = "default-vendor-aliases.csv"
+  private val ratesResource = "ecb-yearly-rates.csv"
 
   /** Where a run reads and writes. Everything lives in the folder the program
     * was launched from, so a packaged copy needs no configuration.
     */
-  final case class Workspace(dataDir: Path, queryFile: Path, output: Path)
+  final case class Workspace(
+      dataDir: Path,
+      queryFile: Path,
+      output: Path,
+      aliasFile: Path,
+      awards: Path
+  )
 
-  private def defaultQuery[F[_]: Async]: F[String] =
+  private def resource[F[_]: Async](name: String): F[String] =
     Async[F].blocking {
       scala.util
-        .Using(scala.io.Source.fromResource(defaultQueryResource)(using scala.io.Codec.UTF8))(
-          _.mkString.trim
-        )
+        .Using(scala.io.Source.fromResource(name)(using scala.io.Codec.UTF8))(_.mkString)
         .get
     }
 
-  /** Makes sure `base` holds a data directory and a query file, creating
-    * whichever is missing — the query file with the bundled default query.
-    * Anything already there is left untouched, so an edited query or an
-    * existing archive is never overwritten. `queryOverride` (the
+  private def defaultQuery[F[_]: Async]: F[String] = resource[F](defaultQueryResource).map(_.trim)
+
+  /** Makes sure `base` holds a data directory, a query file and a vendor-alias
+    * file, creating whichever is missing — the two files with their bundled
+    * defaults. Anything already there is left untouched, so an edited query,
+    * edited vendor names or an existing archive are never overwritten. `queryOverride` (the
     * TED_SYNC_QUERY_FILE environment variable in production) points the run
     * at another query file, in which case none is created in `base`.
     */
@@ -136,7 +148,13 @@ object Program {
         }
         .whenA(create)
       _ <- report("Query file", queryFile, create)
-    yield Workspace(dataDir, queryFile, base / outputFileName)
+      aliasFile = base / aliasFileName
+      hadAliases <- Files[F].exists(aliasFile)
+      _ <- resource[F](defaultAliasResource)
+        .flatMap(a => Stream.emit(a).through(Files[F].writeUtf8(aliasFile)).compile.drain)
+        .unlessA(hadAliases)
+      _ <- report("Vendor names", aliasFile, !hadAliases)
+    yield Workspace(dataDir, queryFile, base / outputFileName, aliasFile, base / awardsFileName)
 
   private def queryOverrideFromEnv[F[_]: Async]: F[Option[Path]] =
     Async[F].delay(sys.env.get("TED_SYNC_QUERY_FILE").filter(_.nonEmpty).map(Path(_)))
@@ -192,20 +210,33 @@ object Program {
         )
     }
 
+  private def writeLines[F[_]: Async: Files](path: Path, lines: Seq[String]): F[Unit] =
+    Stream.emits(lines).map(_ + "\n").through(Files[F].writeUtf8(path)).compile.drain
+
   /** Parses every notice in the workspace's data directory into the output CSV
-    * (header only when the directory holds no notice yet).
+    * (header only when the directory holds no notice yet), then derives the
+    * awards file from those rows with the workspace's vendor names and the
+    * bundled exchange rates. The raw CSV is written first and as is.
     */
   def exportCsv[F[_]: Async: Files: Logger: Console](ws: Workspace): F[Unit] =
     val tedRepo = TedXmlRepository.make[F](ws.dataDir.toString)
-    withCounter("Building CSV") {
-      TedNoticeService
-        .make[F](tedRepo.r208, tedRepo.r209, tedRepo.eforms)
-        .toCSV
-    }
-      .map(_ + "\n")
-      .through(Files[F].writeUtf8(ws.output))
-      .compile
-      .drain
+    for
+      lines <- withCounter("Building CSV") {
+        TedNoticeService
+          .make[F](tedRepo.r208, tedRepo.r209, tedRepo.eforms)
+          .toCSV
+      }.compile.toVector
+      _ <- writeLines[F](ws.output, lines)
+      hasAliases <- Files[F].exists(ws.aliasFile)
+      aliasText <- if hasAliases then Files[F].readUtf8(ws.aliasFile).compile.string else "".pure[F]
+      ratesText <- resource[F](ratesResource)
+      awards = AwardsTable.build(
+        lines.drop(1),
+        AwardsTable.VendorAliases.parse(aliasText.linesIterator.toSeq),
+        AwardsTable.Rates.parse(ratesText.linesIterator.toSeq)
+      )
+      _ <- writeLines[F](ws.awards, AwardsTable.header +: awards)
+    yield ()
 
   /** One full run in the folder the program was launched from: create the data
     * directory and the query file if they are missing, sync from TED, export.
@@ -222,6 +253,7 @@ object Program {
         _ <- Console[F].println("Loading & CSV write...")
         _ <- timed("Loading & CSV write")(exportCsv[F](ws))
         _ <- Console[F].println(s"CSV written to ${ws.output.absolute}")
+        _ <- Console[F].println(s"Awards written to ${ws.awards.absolute}")
       yield ()
     }
 }

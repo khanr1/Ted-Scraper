@@ -19,9 +19,14 @@ object TedNoticeService:
 
   /** Aggregate all three format-specific repositories into a single CSV stream.
     *
-    * One shared header is emitted (all three formats use an identical 34-column
+    * One shared header is emitted (all three formats use an identical 36-column
     * schema), followed by data rows from r208, r209, and eforms in sequence.
     * Empty repositories contribute no rows but do not affect the header.
+    *
+    * `procedure_id` is resolved once over the rows of all three formats (see
+    * [[ProcedureLinker]]) — an eForms notice can reference a legacy one — and the
+    * last column, `category`, is then appended (see [[MarketCategory]]). Both need
+    * all rows at once, so the rows are buffered before being emitted.
     */
   def make[F[_]: Async](
     r208Repo:   R208Repo[F],
@@ -34,6 +39,9 @@ object TedNoticeService:
       private val eformsSvc = EFormsNoticeService.make(eformsRepo)
 
       def toCSV: Stream[F, String] =
-        r208Svc.toCSV(r208Repo.getAll) ++
-          r209Svc.toCSV(r209Repo.getAll).drop(1) ++
-          eformsSvc.toCSV(eformsRepo.getAll).drop(1)
+        r208Svc.toCSV(Stream.empty).take(1) ++
+          (r208Svc.rows(r208Repo.getAll) ++
+            r209Svc.rows(r209Repo.getAll) ++
+            eformsSvc.rows(eformsRepo.getAll))
+            .through(ProcedureLinker.pipe)
+            .through(MarketCategory.pipe)

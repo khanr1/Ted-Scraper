@@ -1,0 +1,47 @@
+# Vendor names for TedAwards.csv.
+#
+# A winner whose name contains the text of "winner_contains" is reported under "vendor".
+# Upper/lower case, spaces and punctuation are ignored, and the first line that applies wins.
+# Winners that match no line keep their own name.
+#
+# This file is yours: add or change lines freely. It is created once and never overwritten.
+vendor,winner_contains
+Bluefors,bluefors
+Bluefors,bleufors
+Bluefors,blufors
+ICEoxford,iceoxford
+ICEoxford,ceoxford
+Oxford Instruments,oxford instrument
+Leiden Cryogenics,leiden cryogenics
+Qinu,qinu
+Qinu,quinu
+kiutra,kiutra
+Maybell Quantum,maybell
+Cryoconcept,cryoconcept
+Entropy,entropy gmbh
+Zero Point Cryogenics,zero point cryo
+Quantum Design,quantum design
+attocube,attocube
+attocube,atocube
+Pasqal,pasqal
+My Cryo Firm,my cryo firm
+Cryogenic Ltd,cryogenic limited
+Cryogenic Ltd,cryogenic ltd
+CryoVac,cryovac
+ColdEdge,coldedge
+Advanced Research Systems,advanced research systems
+GVL Cryoengineering,gvl cryo
+Cryomech,cryomech
+Absolut System,absolut system
+CondenZero,condenzero
+Star Cryoelectronics,star cryoelectronics
+ID Quantique,id quantique
+Single Quantum,single quantum
+Photon Spot,photon spot
+QM Technologies,qm technologies
+Qnity,qnity
+Mirion (Canberra),mirion
+Mirion (Canberra),canberra
+OptiXs,optixs
+OptiXs,oprixs
+Spectro-Lab,spectro-lab

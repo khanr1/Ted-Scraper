@@ -12,7 +12,10 @@ trait EFormsNoticeService[F[_]]:
   def getContractAwards: Stream[F, CanNotice]
   def getPriorInformation: Stream[F, PinNotice]
   def getContractNotices: Stream[F, CnNotice]
+  /** Header, then the data rows. */
   def toCSV(notices: Stream[F, NoticeForm]): Stream[F, String]
+  /** Data rows only — for linking across formats (TedNoticeService). */
+  def rows(notices: Stream[F, NoticeForm]): Stream[F, String]
 
 object EFormsNoticeService:
 
@@ -33,10 +36,12 @@ object EFormsNoticeService:
         repo.getAll.collect { case n: CnNotice => n }
 
       def toCSV(notices: Stream[F, NoticeForm]): Stream[F, String] =
-        Stream.emit(EFormsNoticeService.csvHeader) ++
-          notices.flatMap(n => Stream.emits(EFormsNoticeService.noticeToRows(n)))
+        Stream.emit(EFormsNoticeService.csvHeader) ++ rows(notices).through(io.github.khanr1.tedscraper.services.ProcedureLinker.pipe)
+          .through(io.github.khanr1.tedscraper.services.MarketCategory.pipe)
+      def rows(notices: Stream[F, NoticeForm]): Stream[F, String] =
+        notices.flatMap(n => Stream.emits(EFormsNoticeService.noticeToRows(n)))
 
-  // ── CSV infrastructure — identical 34-column schema as r208Services / r209Services ──
+  // ── CSV infrastructure — identical 35-column schema as r208Services / r209Services ──
 
   private[eforms] val csvHeader: String = List(
     "schema_version",
@@ -51,7 +56,10 @@ object EFormsNoticeService:
     "estimated_value", "estimated_currency",
     "offers_received",
     "winner_name", "winner_town", "winner_country",
-    "ref_notice_number", "relates_to_eu_project"
+    "ref_notice_number", "relates_to_eu_project",
+    "procedure_id",
+    // Appended to every row by services.MarketCategory — not a Row field.
+    "category"
   ).mkString(",")
 
   private def escape(s: String): String =
@@ -59,7 +67,7 @@ object EFormsNoticeService:
       "\"" + s.replace("\"", "\"\"") + "\""
     else s
 
-  // 34 fields — productIterator renders in declaration order, must match csvHeader
+  // productIterator renders in declaration order, must match csvHeader
   private case class Row(
     schemaVersion: String = "",
     noticeOjId: String = "", noticeType: String = "",
@@ -79,7 +87,10 @@ object EFormsNoticeService:
     estimatedValue: String = "", estimatedCurrency: String = "",
     offersReceived: String = "",
     winnerName: String = "", winnerTown: String = "", winnerCountry: String = "",
-    refNoticeNumber: String = "", relatesToEuProject: String = ""
+    refNoticeNumber: String = "", relatesToEuProject: String = "",
+    // Last column. Left empty by the legacy formats (they have no procedure identifier) and
+    // resolved from ref_notice_number by ProcedureLinker; eForms sets BT-04 itself.
+    procedureId: String = ""
   ):
     def toCsvLine: String =
       productIterator.map(_.asInstanceOf[String]).map(escape).mkString(",")
@@ -291,6 +302,7 @@ object EFormsNoticeService:
       estimatedValue       = procEstValue.map(fmtAmount).getOrElse(""),
       estimatedCurrency    = procEstCurrency.map(_.value).getOrElse(""),
       refNoticeNumber      = n.previousNotice.map(_.value).getOrElse(""),
+      procedureId          = meta.contractFolderId.map(_.value).getOrElse(""), // BT-04
       relatesToEuProject   = euFundedStr(n.lots.flatMap(_.terms).flatMap(_.euFunded)) // BT-60, any lot
     )
 

@@ -343,3 +343,27 @@ object CsvNormalizationSuite extends SimpleIOSuite:
       expect(rows.forall(_("winner_name").isEmpty))
     }
   }
+
+  // ── procedure_id: notices of one procedure share one value (official links only) ──
+
+  test("r209: a transparency notice and the award notices that reference it share a procedure_id") {
+    val files = List("519493-2022.xml", "428435-2023.xml", "680640-2023.xml")
+    IO.blocking(files.map(f => r209.parser.XmlParser.parse(resource(s"R2.0.9.S05.E01/$f"))))
+      .map(_.collect { case Right(n) => n })
+      .flatMap(ns => r209Svc.toCSV(Stream.emits(ns)).compile.toList.map(rowsAsMaps))
+      .map { rows =>
+        expect(rows.size == 3) and
+        expect(rows.map(_("procedure_id")).distinct == List("519493-2022"))
+      }
+  }
+
+  test("eForms: procedure_id is the procedure identifier (BT-04), shared by notices of one procedure") {
+    val files = List("124269-2025.xml", "305501-2025.xml")
+    IO.blocking(files.map(f => eforms.parser.EFormsXmlParser.parse(resource(s"eforms-sdk-1.11/$f"))))
+      .map(_.collect { case Right(n) => n })
+      .flatMap(ns => eformsSvc.toCSV(Stream.emits(ns)).compile.toList.map(rowsAsMaps))
+      .map { rows =>
+        expect(rows.map(_("notice_oj_id")).distinct.size == 2) and
+        expect(rows.map(_("procedure_id")).distinct == List("c3fa1095-3377-481e-a863-dd086f9cebca"))
+      }
+  }

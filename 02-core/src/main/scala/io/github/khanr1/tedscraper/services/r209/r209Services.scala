@@ -9,14 +9,20 @@ import io.github.khanr1.tedscraper.common.types.*
 import io.github.khanr1.tedscraper.common.RichText
 
 trait r209Services[F[_]]:
+  /** Header, then the data rows with `procedure_id` resolved among these notices. */
   def toCSV(notices: Stream[F, r209.Notice]): Stream[F, String]
+  /** Data rows only, `procedure_id` still empty — for linking across formats (TedNoticeService). */
+  def rows(notices: Stream[F, r209.Notice]): Stream[F, String]
 
 object r209Services:
 
   def make[F[_]: Async](noticeRepo: repositories.r209.NoticeRepository[F]): r209Services[F] =
     new r209Services[F]:
       def toCSV(notices: Stream[F, r209.Notice]): Stream[F, String] =
-        Stream.emit(csvHeader) ++ notices.flatMap(n => Stream.emits(noticeToRows(n)))
+        Stream.emit(csvHeader) ++ rows(notices).through(io.github.khanr1.tedscraper.services.ProcedureLinker.pipe)
+          .through(io.github.khanr1.tedscraper.services.MarketCategory.pipe)
+      def rows(notices: Stream[F, r209.Notice]): Stream[F, String] =
+        notices.flatMap(n => Stream.emits(noticeToRows(n)))
 
   // ── CSV infrastructure ──────────────────────────────────────────────────────
 
@@ -33,7 +39,10 @@ object r209Services:
     "estimated_value", "estimated_currency",
     "offers_received",
     "winner_name", "winner_town", "winner_country",
-    "ref_notice_number", "relates_to_eu_project"
+    "ref_notice_number", "relates_to_eu_project",
+    "procedure_id",
+    // Appended to every row by services.MarketCategory — not a Row field.
+    "category"
   ).mkString(",")
 
   private def escape(s: String): String =
@@ -60,7 +69,10 @@ object r209Services:
     estimatedValue: String = "", estimatedCurrency: String = "",
     offersReceived: String = "",
     winnerName: String = "", winnerTown: String = "", winnerCountry: String = "",
-    refNoticeNumber: String = "", relatesToEuProject: String = ""
+    refNoticeNumber: String = "", relatesToEuProject: String = "",
+    // Last column. Left empty by the legacy formats (they have no procedure identifier) and
+    // resolved from ref_notice_number by ProcedureLinker; eForms sets BT-04 itself.
+    procedureId: String = ""
   ):
     def toCsvLine: String =
       productIterator.map(_.asInstanceOf[String]).map(escape).mkString(",")

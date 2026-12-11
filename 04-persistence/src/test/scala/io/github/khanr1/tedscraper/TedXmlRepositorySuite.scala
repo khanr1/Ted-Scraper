@@ -73,7 +73,7 @@ object TedXmlRepositorySuite extends SimpleIOSuite:
         .as(
           expect(lines.size > 1)                       and
           expect(header.startsWith("schema_version"))  and
-          expect(header.split(",").length == 34)       and
+          expect(header.split(",").length == 36)       and
           expect(headerCount == 1)                     and
           expect(dataRows.forall(_.nonEmpty))
         )

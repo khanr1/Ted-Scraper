@@ -58,10 +58,10 @@ object TedNoticeServiceSuite extends SimpleIOSuite:
     }
   }
 
-  test("header has exactly 34 columns") {
+  test("header has exactly 36 columns") {
     val svc = TedNoticeService.make[IO](emptyR208, emptyR209, emptyEForms)
     svc.toCSV.compile.toList.map { lines =>
-      expect(lines.head.split(",", -1).length == 34)
+      expect(lines.head.split(",", -1).length == 36)
     }
   }
 
@@ -95,7 +95,7 @@ object TedNoticeServiceSuite extends SimpleIOSuite:
     val svc   = TedNoticeService.make[IO](repos.r208, repos.r209, repos.eforms)
     svc.toCSV.compile.toList.map { lines =>
       expect(lines.head.startsWith("schema_version")) and
-      expect(lines.head.split(",", -1).length == 34)
+      expect(lines.head.split(",", -1).length == 36)
     }
   }
 

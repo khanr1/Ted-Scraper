@@ -70,10 +70,10 @@ object EFormsNoticeServiceSuite extends SimpleIOSuite:
     }
   }
 
-  test("CSV header has exactly 34 columns") {
+  test("CSV header has exactly 36 columns") {
     val svc = EFormsNoticeService.make[IO](repo())
     svc.toCSV(Stream.empty).compile.toList.map { lines =>
-      expect(lines.head.split(",", -1).length == 34)
+      expect(lines.head.split(",", -1).length == 36)
     }
   }
 
@@ -137,7 +137,7 @@ object EFormsNoticeServiceSuite extends SimpleIOSuite:
 
   // ── toCSV: column count per data row ──────────────────────────────────────
 
-  test("every data row has 34 fields") {
+  test("every data row has 36 fields") {
     val svc     = EFormsNoticeService.make[IO](repo())
     val notices = Stream.emits[IO, NoticeForm](List(pin, cn, can))
     svc.toCSV(notices).compile.toList.map { lines =>
@@ -145,7 +145,7 @@ object EFormsNoticeServiceSuite extends SimpleIOSuite:
       expect(dataRows.nonEmpty) and
         dataRows.foldLeft(expect(true)) { (acc, row) =>
           // split(",", -1) preserves trailing empty fields
-          acc and expect(row.split(",", -1).length == 34)
+          acc and expect(row.split(",", -1).length == 36)
         }
     }
   }
