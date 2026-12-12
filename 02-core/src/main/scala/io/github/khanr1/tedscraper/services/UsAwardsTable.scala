@@ -5,7 +5,7 @@ import java.util.regex.Pattern
 
 import io.github.khanr1.tedscraper.services.AwardsTable.{Candidate, Rates, VendorAliases}
 import io.github.khanr1.tedscraper.services.eforms.EFormsNoticeService
-import io.github.khanr1.tedscraper.usaspending.UsAward
+import io.github.khanr1.tedscraper.usaspending.{UsAward, UsSubaward}
 
 /** Builds `UsAwards.csv`: the US federal contracts of the research-cryostat market, in the
   * columns of `TedAwards.csv` — so the two files can be stacked — followed by the two US
@@ -21,6 +21,13 @@ import io.github.khanr1.tedscraper.usaspending.UsAward
   *     number; `notice_oj_id` is the contract number; `other_notices` is the parent contract of
   *     an order.
   *   - there is no publication date: `award_date` is the date of signature.
+  *
+  * Subawards are rows of the same table, flagged `subaward`: what a university, a national
+  * laboratory or a contractor paid a supplier out of a federal contract or grant. There the
+  * buyer is that prime recipient (followed by the agency whose money it is), `procedure_id` the
+  * prime award, `notice_oj_id` the number the prime gave the subaward, and `psc`/`naics` stay
+  * empty — the codes in the record describe the prime award, not the purchase. One subaward
+  * number can have several rows: each is one report, with its own date and amount.
   */
 object UsAwardsTable:
 
@@ -31,11 +38,12 @@ object UsAwardsTable:
   val DeliveryOrder    = "delivery_order"
   val ResearchContract = "research_contract"
   val Deobligated      = "deobligated"
+  val Subaward         = "subaward"
 
   private def re(pattern: String): Pattern = Pattern.compile(pattern, Pattern.CASE_INSENSITIVE)
 
   // Buyers whose cryostats are histology instruments unless the text says otherwise.
-  private val medicalBuyer = re(
+  private[services] val medicalBuyer = re(
     """veterans|health|medical|hospital|disease control|food and drug|\bNIH\b|indian affairs"""
   )
 
@@ -51,6 +59,23 @@ object UsAwardsTable:
   // The Defense Logistics Agency is a supply depot: its "cryostats" are spare parts of infrared
   // seekers and consumables for military hospitals, never a laboratory instrument.
   private val depotBuyer = re("""defense logistics""")
+
+  // A subaward to a university, a hospital or a research institute is a share of the research,
+  // not a purchase: the description may name a cryostat, but nobody sold one.
+  private[services] val researchPartner = re(
+    """universit|\buniv\b|college|institute of technology|school|regents|trustees|academy""" +
+      """|research foundation|research institute|institute for|hospital|clinic|medical center"""
+  )
+
+  // The "cryostat" a missile maker subcontracts is the Joule-Thomson cooler of an infrared
+  // seeker, bought by the thousand: the same reasoning as for the depot, one tier down.
+  private val seekerBuyer = re("""raytheon|lockheed martin|javelin""")
+  private val seekerAgency = re("""missile defense""")
+
+  // Some subaward descriptions are whole documents; a table cell holds the beginning.
+  private val titleLength = 1000
+  private def title(description: String): String =
+    if description.length <= titleLength then description else description.take(titleLength) + " […]"
 
   // Records are in upper case, so "MK" has lost the difference between millikelvin and an order
   // number ("PO # 263-MK-700561"): it only counts after a figure ("100 MK").
@@ -89,6 +114,58 @@ object UsAwardsTable:
       MarketCategory.Other
     else category
 
+  def category(s: UsSubaward): String =
+    if researchPartner.matcher(s.recipient).find() then MarketCategory.Other
+    else
+      val agencies = s"${s.agency} ${s.subAgency}"
+      val medicalCode =
+        s.primePsc.startsWith("65") || s.primePsc.startsWith("Q") || medicalBuyer.matcher(agencies).find()
+      val text = strayMk.matcher(s.description).replaceAll(" ")
+      val category = MarketCategory.classify(
+        MarketCategory.Subject(
+          text = text,
+          titles = text.take(300),
+          buyer = s.primeRecipient,
+          winner = s.recipient,
+          medicalCode = medicalCode,
+          reagentCode = medicalCode,
+          researchBuyer = researchBuyer.matcher(agencies).find()
+        )
+      )
+      val seekerPart =
+        (seekerBuyer.matcher(s.primeRecipient).find() || seekerAgency.matcher(s.subAgency).find()) &&
+          !MarketCategory.isResearchMaker(s.recipient)
+      val cryostat = category == MarketCategory.CryostatUnclear || category == MarketCategory.ResearchCryostat
+      if cryostat && seekerPart then MarketCategory.Other else category
+
+  private def candidate(s: UsSubaward, category: String): Candidate =
+    Candidate(
+      procedureId = s.primeAwardId,
+      lotNumber = "",
+      category = category,
+      awardDate = s.date,
+      publicationDate = "",
+      buyer = List(s.primeRecipient, s.subAgency).filter(_.nonEmpty).mkString(" – "),
+      buyerCountry = "US",
+      contractTitle = title(s.description),
+      lotTitle = "",
+      code = "",
+      winner = s.recipient,
+      winnerCountry = EFormsNoticeService.toAlpha2(s.recipientCountry),
+      offers = "",
+      procedureType = "",
+      value = s.amount.fold("")(plain),
+      currency = "USD",
+      text = s.description,
+      serviceCode = false,
+      noticeId = s.subawardId,
+      noticeType = s.subawardType,
+      otherNotices = Vector.empty,
+      lowValueFlag = Deobligated,
+      sourceFlags = List(Subaward),
+      extraCells = List("", "")
+    )
+
   private def candidate(a: UsAward, category: String): Candidate =
     val buyer = List(a.subAgency, a.office).filter(_.nonEmpty).distinct.mkString(" – ")
     Candidate(
@@ -122,12 +199,24 @@ object UsAwardsTable:
       extraCells = List(a.psc, a.naics)
     )
 
-  /** The data rows of `UsAwards.csv` (no header — see [[header]]), oldest signature first. Only
-    * the categories of [[AwardsTable.categories]] are kept.
+  /** The data rows of `UsAwards.csv` (no header — see [[header]]), oldest first. Only the
+    * categories of [[AwardsTable.categories]] are kept. Subaward rows that are equal in every
+    * field are one record.
     */
-  def build(awards: Seq[UsAward], aliases: VendorAliases, rates: Rates): Seq[String] =
-    val kept = awards.toVector
+  def build(
+      awards: Seq[UsAward],
+      aliases: VendorAliases,
+      rates: Rates,
+      subawards: Seq[UsSubaward] = Nil
+  ): Seq[String] =
+    val direct = awards.toVector
       .map(a => a -> category(a))
       .filter((_, c) => AwardsTable.categories(c))
-      .sortBy((a, _) => (a.dateSigned, a.awardId))
-    AwardsTable.render(kept.map(candidate), aliases, rates)
+      .map((a, c) => (a.dateSigned, a.awardId, candidate(a, c)))
+    val under = subawards.toVector.distinct
+      .map(s => s -> category(s))
+      .filter((_, c) => AwardsTable.categories(c))
+      .map((s, c) => (s.date, s"${s.primeAwardId} ${s.subawardId}", candidate(s, c)))
+    // The amount last, so that the reports of one subaward on one day keep a fixed order.
+    val ordered = (direct ++ under).sortBy((date, id, c) => (date, id, c.value))
+    AwardsTable.render(ordered.map(_._3), aliases, rates)

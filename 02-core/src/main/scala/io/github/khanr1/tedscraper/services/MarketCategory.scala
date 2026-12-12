@@ -150,13 +150,16 @@ object MarketCategory:
       researchBuyer: Boolean = false
   )
 
+  /** The winner is a maker of research cryostats or of other low-temperature laboratory equipment. */
+  def isResearchMaker(winner: String): Boolean = cryoVendor.in(winner) || otherVendor.in(winner)
+
   def classify(s: Subject): String =
     import s.*
     if dilution.in(text) && !notDilution.in(text) && (!reagentCode || cold.in(text)) then Dilution
     else if cryostat.in(text) || cryogenicSystem.in(titles) then
       // A maker of research cryostats does not win a histology or imaging contract: its cryostat
       // is a research one, whatever the code and however little the text says.
-      val researchMaker = cryoVendor.in(winner) || otherVendor.in(winner)
+      val researchMaker = isResearchMaker(winner)
       if researchMaker then ResearchCryostat
       else if medicalCode || medical.in(text) || medicalBuyer.in(buyer + " " + text) ||
         medicalWinner.in(winner)

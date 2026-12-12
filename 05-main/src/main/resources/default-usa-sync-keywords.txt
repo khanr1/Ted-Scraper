@@ -1,6 +1,7 @@
-# Keywords for the USAspending.gov search, one per line. A federal contract is fetched when its
-# record contains any of them (a keyword of several words must appear as that phrase). Lines
-# starting with # are ignored; a keyword needs at least three characters.
+# Keywords for the USAspending.gov search, one per line. A federal contract, a subaward under a
+# federal contract or grant, or a federal grant is fetched when its record contains any of them
+# (a keyword of several words must appear as that phrase). Lines starting with # are ignored; a
+# keyword needs at least three characters.
 
 # What is bought
 dilution refrigerator

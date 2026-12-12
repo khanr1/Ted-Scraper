@@ -224,12 +224,12 @@ object AwardsTable:
   )
   private val noAward = re("""^(no award|keine auftragsvergabe|non attribué)""")
 
-  private def escape(s: String): String =
+  private[services] def escape(s: String): String =
     if s.exists(c => c == ',' || c == '"' || c == '\n' || c == '\r') then
       "\"" + s.replace("\"", "\"\"") + "\""
     else s
 
-  private def plain(n: BigDecimal): String = n.bigDecimal.toPlainString
+  private[services] def plain(n: BigDecimal): String = n.bigDecimal.toPlainString
 
   // ── Awards, whatever their source ───────────────────────────────────────────
 

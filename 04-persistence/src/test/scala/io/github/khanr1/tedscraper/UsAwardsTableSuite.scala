@@ -1,11 +1,12 @@
 package io.github.khanr1.tedscraper
 
+import cats.effect.IO
 import weaver.*
 
 import io.github.khanr1.tedscraper.services.{AwardsTable, UsAwardsTable}
 import io.github.khanr1.tedscraper.services.AwardsTable.{Rates, VendorAliases}
-import io.github.khanr1.tedscraper.usaspending.UsAward
-import io.github.khanr1.tedscraper.usaspending.UsAwardFixtures.award
+import io.github.khanr1.tedscraper.usaspending.{UsAward, UsSubaward}
+import io.github.khanr1.tedscraper.usaspending.UsAwardFixtures.{award, subaward}
 
 object UsAwardsTableSuite extends SimpleIOSuite:
 
@@ -216,3 +217,115 @@ object UsAwardsTableSuite extends SimpleIOSuite:
       // Each at the rate of its own year.
       expect(rows.map(_("value_eur")) == List("554887.64", "554323.73"))
   }
+
+  // ── Subawards ───────────────────────────────────────────────────────────────
+
+  private def tableWith(awards: Seq[UsAward], subawards: Seq[UsSubaward]): List[Map[String, String]] =
+    UsAwardsTable.build(awards, aliases, rates, subawards).toList.map { line =>
+      val cells = cellsOf(line)
+      assert(cells.size == columns.size, s"${cells.size} cells for ${columns.size} columns: $line")
+      columns.zip(cells).toMap
+    }
+
+  test("a subaward is a row of the same table: the prime recipient buys, the sub-awardee sells") {
+    val row = tableWith(Nil, List(subaward())).head
+    IO(
+      expect(row("procedure_id") == "CONT_AWD_0001_9700_FA870215D0001_9700") and
+        expect(row("notice_oj_id") == "7000619031") and expect(row("notice_type") == "sub-contract") and
+        expect(row("buyer") == "MASSACHUSETTS INSTITUTE OF TECHNOLOGY – Department of the Air Force") and
+        expect(row("buyer_country") == "US") and expect(row("vendor") == "Bluefors") and
+        expect(row("winner_name") == "BLUEFORS INC") and expect(row("vendor_country") == "US") and
+        expect(row("award_date") == "2024-06-27") and expect(row("value") == "2232284.76") and
+        expect(row("currency") == "USD") and expect(row("value_eur") == "2062347.34") and
+        // "LABORATORY EQUIPMENT" says nothing: the row is in the table for its vendor only.
+        expect(row("category") == "cryo_vendor") and expect(flags(row) == Set("subaward")) and
+        // The codes of the record are the prime contract's (here research and development).
+        expect(row("psc") == "") and expect(row("naics") == "")
+    )
+  }
+
+  test("the subaward's own words decide its category; alpha-2 country codes are kept") {
+    val rows = tableWith(
+      Nil,
+      List(
+        subaward(subawardId = "S1", description = "DILUTION REFRIGERATOR SYSTEM", subawardType = "sub-grant",
+          recipient = "BLUEFORS OY", recipientCountry = "FI", primeRecipient = "HRL LABORATORIES, LLC"),
+        subaward(subawardId = "S2", description = "SPECIAL MODEL ST-500 CRYOSTAT DEWAR", recipient = "JANIS RESEARCH COMPANY, LLC",
+          primeRecipient = "THE AEROSPACE CORPORATION", date = "2024-07-01", amount = Some(BigDecimal("152810")))
+      )
+    )
+    IO(
+      expect(rows.map(_("category")) == List("dilution", "research_cryostat")) and
+        expect(rows.head("vendor_country") == "FI") and expect(rows.head("notice_type") == "sub-grant") and
+        expect(rows.forall(r => flags(r)("subaward")))
+    )
+  }
+
+  test("a subaward to a university or a hospital is a share of the research, not a sale") {
+    val rows = tableWith(
+      Nil,
+      List(
+        subaward(subawardId = "S1", subawardType = "sub-grant", recipient = "CALIFORNIA INSTITUTE OF TECHNOLOGY",
+          description = "RESEARCH ON QUBITS IN A DILUTION REFRIGERATOR"),
+        subaward(subawardId = "S2", subawardType = "sub-grant", recipient = "YALE UNIV",
+          description = "DILUTION REFRIGERATOR MEASUREMENTS"),
+        subaward(subawardId = "S3", recipient = "RUSH UNIVERSITY MEDICAL CENTER", description = "CRYOSTAT SECTIONS")
+      )
+    )
+    IO(expect(rows.isEmpty))
+  }
+
+  test("the cryostat a missile maker subcontracts is a seeker cooler, unless a laboratory supplier sells it") {
+    def under(prime: String, subAgency: String, recipient: String, description: String) =
+      subaward(subawardId = recipient.take(6), primeRecipient = prime, subAgency = subAgency, recipient = recipient,
+        description = description)
+    val army = "Department of the Army"
+    val rows = tableWith(
+      Nil,
+      List(
+        under("RAYTHEON COMPANY", army, "MISSION SYSTEMS ORCHARD PARK INC", "CRYOSTATS, METALLIC TUBING, NRE - OTHER."),
+        under("RAYTHEON/LOCKHEED MARTIN JAVELIN JOINT VENTURE", army, "THE HYMATIC ENGINEERING COMPANY LIMITED",
+          "CRYOSTAT, SEEKER GAS LINE, INFRARED DETECTOR COOLING"),
+        under("LOCKHEED MARTIN CORPORATION", "Missile Defense Agency", "BAE SYSTEMS INC", "BAE GAS BOTTLES CRYOSTAT"),
+        under("SOME INTEGRATOR LLC", "Missile Defense Agency", "TECOMET INC.", "CRYOSTATS."),
+        under("RAYTHEON COMPANY", army, "LAKE SHORE CRYOTRONICS, INC.", "ST-510 CRYOSTAT"),
+        under("NORTHROP GRUMMAN SYSTEMS CORPORATION", army, "BLUEFORS INC", "MILESTONE EVENT")
+      )
+    )
+    IO(
+      expect(rows.map(r => r("winner_name") -> r("category")) == List(
+        "BLUEFORS INC" -> "cryo_vendor",
+        "LAKE SHORE CRYOTRONICS, INC." -> "research_cryostat"
+      ))
+    )
+  }
+
+  test("several reports of one subaward are several rows; the same report served twice is one") {
+    val first = subaward(subawardId = "7000409391", date = "2018-04-26", amount = Some(BigDecimal("1161600")))
+    val increase = subaward(subawardId = "7000409391", date = "2018-11-05", amount = Some(BigDecimal("451400")))
+    val correction = subaward(subawardId = "7000409391", date = "2019-08-26", amount = Some(BigDecimal("-14917")))
+    val rows = tableWith(Nil, List(increase, first, correction, first))
+    IO(
+      expect(rows.map(_("award_date")) == List("2018-04-26", "2018-11-05", "2019-08-26")) and
+        expect(rows.map(_("value")) == List("1161600", "451400", "-14917")) and
+        // A correction is not a price: it is copied, never converted.
+        expect(rows(2)("value_eur") == "") and expect(flags(rows(2)) == Set("subaward", "deobligated"))
+    )
+  }
+
+  test("contracts and subawards are sorted together, and a description that is a whole document is cut") {
+    val contract = award(awardId = "CONT_AWD_X_1341_-NONE-_-NONE-", description = "DILUTION REFRIGERATOR",
+      dateSigned = "2024-06-28")
+    val long = "CRYOSTAT " + ("TISSUE PROCESSING PROTOCOL " * 200)
+    val rows = tableWith(
+      List(contract),
+      List(subaward(description = "DILUTION REFRIGERATOR"), subaward(subawardId = "S9", date = "2024-07-30",
+        description = long, recipient = "OXFORD INSTRUMENTS AMERICA, INC."))
+    )
+    IO(
+      expect(rows.map(_("award_date")) == List("2024-06-27", "2024-06-28", "2024-07-30")) and
+        expect(rows.map(r => flags(r)("subaward")) == List(true, false, true)) and
+        expect(rows(2)("contract_title").length == 1004) and expect(rows(2)("contract_title").endsWith(" […]"))
+    )
+  }
+

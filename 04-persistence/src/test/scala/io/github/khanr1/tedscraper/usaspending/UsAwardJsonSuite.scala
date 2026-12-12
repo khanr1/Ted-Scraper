@@ -73,3 +73,74 @@ object UsAwardJsonSuite extends SimpleIOSuite:
     expect(UsAwardJson.decode("""{"detail":"No Award found"}""").isLeft) and
       expect(UsAwardJson.decode("<html>busy</html>").isLeft)
   }
+
+  // A real grant record, from the same route.
+  private val realGrant: String =
+    scala.util
+      .Using(scala.io.Source.fromResource("usaspending/ASST_NON_2510580_049.json")(using scala.io.Codec.UTF8))(
+        _.mkString
+      )
+      .get
+
+  pureTest("a real grant record is decoded field by field") {
+    val decoded = UsGrantJson.decode(realGrant)
+    expect(decoded.map(_.description.take(46)) == Right("MRI: TRACK #1: DEVELOPMENT OF A SYSTEM FOR ULT")) and
+      expect(
+        decoded.map(_.copy(description = "")) == Right(
+          UsGrant(
+            awardId = "ASST_NON_2510580_049",
+            fain = "2510580",
+            awardType = "PROJECT GRANT (B)",
+            description = "",
+            dateSigned = "2026-02-26",
+            startDate = "2026-04-01",
+            endDate = "2029-03-31",
+            lastModified = "2026-03-04",
+            totalObligation = Some(BigDecimal("1393726.0")),
+            agency = "National Science Foundation",
+            subAgency = "National Science Foundation",
+            office = "DIVISION ELECTRICAL, COMMUNICATION",
+            recipient = "THE LELAND STANFORD JUNIOR UNIVERSITY",
+            recipientState = "CA",
+            recipientCountry = "USA",
+            program = "47.083 Integrative Activities"
+          )
+        )
+      )
+  }
+
+  pureTest("a contract record read as a grant has no grant number or programme, and still decodes") {
+    val decoded = UsGrantJson.decode(realRecord)
+    expect(decoded.map(g => (g.fain, g.program, g.recipient)) == Right(("", "", "BLUEFORS INC")))
+  }
+
+  pureTest("a subaward search row is decoded field by field") {
+    expect(
+      UsSubawardJson.decode(UsAwardFixtures.subawardJson()) == Right(
+        UsSubaward(
+          primeAwardId = "CONT_AWD_0001_9700_FA870215D0001_9700",
+          primeAwardNumber = "0001",
+          subawardId = "7000619031",
+          subawardType = "sub-contract",
+          description = "LABORATORY EQUIPMENT",
+          date = "2024-06-27",
+          amount = Some(BigDecimal("2232284.76")),
+          agency = "Department of Defense",
+          subAgency = "Department of the Air Force",
+          primeRecipient = "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+          recipient = "BLUEFORS INC",
+          recipientCountry = "USA",
+          primePsc = "AC61",
+          primeNaics = "541712"
+        )
+      )
+    )
+  }
+
+  pureTest("a subaward row without its prime award is refused; missing fields are empty") {
+    val bare = UsSubawardJson.decode("""{"prime_award_generated_internal_id":"ASST_NON_X_2100","Sub-Award Amount":-2000.0}""")
+    expect(UsSubawardJson.decode("""{"Sub-Award ID":"1"}""").isLeft) and
+      expect(bare.map(s => (s.recipient, s.recipientCountry, s.primePsc, s.amount)) ==
+        Right(("", "", "", Some(BigDecimal("-2000.0")))))
+  }
+

@@ -1,0 +1,167 @@
+{
+ "id": 67532103,
+ "generated_unique_award_id": "ASST_NON_2510580_049",
+ "fain": "2510580",
+ "uri": null,
+ "category": "grant",
+ "type": "04",
+ "type_description": "PROJECT GRANT (B)",
+ "description": "MRI: TRACK #1: DEVELOPMENT OF A SYSTEM FOR ULTRA-LOW TEMPERATURE SPECTROSCOPY OF QUANTUM EMITTERS IN SOLIDS AND 2-DIMENSIONAL MATERIALS -NON-TECHNICAL DESCRIPTION: QUANTUM SCIENCE AND ENGINEERING RESEARCH HAS MADE TREMENDOUS PROGRESS OVER THE PAST TWO DECADES, MOVING FROM SIMPLE DEMONSTRATIONS OF SINGLE QUANTUM BITS IN VARIOUS PLATFORMS TO PROOF-OF-CONCEPT DEMONSTRATIONS OF QUANTUM TECHNOLOGIES, INCLUDING QUANTUM COMPUTERS. THESE TECHNOLOGIES ARE ALSO OF GREAT NATIONAL IMPORTANCE BECAUSE OF THEIR PROMISE TO PROVIDE SECURE COMMUNICATION (QUANTUM NETWORKS), BETTER SENSORS FOR MEDICINE AND NAVIGATION (QUANTUM SENSORS), AND HARDWARE MUCH MORE POWERFUL THAN TODAY?S SUPERCOMPUTERS FOR CERTAIN TASKS (QUANTUM COMPUTERS AND SIMULATORS). HOWEVER, THE DISCOVERY AND DEVELOPMENT OF SUITABLE MATERIALS FOR SUCH TECHNOLOGIES HAS BEEN ONE OF THE MAIN BOTTLENECKS IN THEIR SCALING. WE PROPOSE TO DEVELOP AN EXPERIMENTAL SETUP FOR THE STUDY OF NEW QUANTUM MATERIALS. THIS WILL BE A UNIQUE AND INTERDISCIPLINARY SCIENTIFIC TOOL THAT BRINGS TOGETHER MULTIPLE EXPERIMENTAL TECHNIQUES (CRYOGENICS, OPTICS, ELECTRONICS) ACROSS SCIENCE AND ENGINEERING DISCIPLINES TO ACHIEVE GROUNDBREAKING ADVANCES IN QUANTUM SCIENCE AND TECHNOLOGY. THIS SYSTEM WILL BE USED AS A REGIONAL HUB FOR QUANTUM SPECTROSCOPY, AND WILL PROVIDE TRAINING AND MENTORSHIP FOR SEVERAL GENERATIONS OF PH.D. STUDENTS, POSTDOCS AND UNDERGRADUATES SPANNING MULTIPLE DEPARTMENTS AND INSTITUTIONS: STANFORD ELECTRICAL ENGINEERING, MATERIALS SCIENCE, APPLIED PHYSICS, AND SLAC, AS WELL SAN JOSE STATE UNIVERSITY AND SANTA CLARA UNIVERSITY. TECHNICAL DESCRIPTION: WE PROPOSE TO DEVELOP A STATE-OF-THE-ART EXPERIMENTAL SETUP FOR THE STUDY OF QUANTUM MATERIALS INCLUDING NOVEL COLOR CENTER SPIN QUBITS AND ELECTRO-OPTIC MATERIALS, AND THE APPLICATION OF THESE MATERIAL PLATFORMS TOWARD SCALABLE QUANTUM TECHNOLOGIES. THE CORE OF THE INSTRUMENT WILL BE A STATE-OF-THE-ART DILUTION REFRIGERATOR CAPABLE OF ACHIEVING MILLI-KELVIN BASE TEMPERATURES AND WITH 3D VECTOR MAGNETIC FIELDS OF UP TO 1 TESLA. IT WILL HAVE A CUSTOM-MADE CONFOCAL MICROSCOPE, COUPLED TO TUNABLE LASERS AND A HIGH-RESOLUTION SPECTROMETER, ALLOWING FOR THE STUDY OF QUANTUM EMITTERS OVER A BROAD RANGE OF FREQUENCIES. ADVANCED CONTROL ELECTRONICS WILL ENABLE SOPHISTICATED PROTOCOLS, SUCH AS REAL-TIME FEEDFORWARD AND DATA-DRIVEN FEEDBACK, FOR EXPLORING MULTI-QUBIT EXPERIMENTS WITH APPLICATIONS IN QUANTUM SENSING, NETWORKING, AND INFORMATION PROCESSING. THE UNIQUE PROPOSED SETUP WILL ULTIMATELY ENABLE THE RAPID DISCOVERY AND COMPREHENSIVE STUDY OF COLOR CENTER QUBITS AND CRYOGENIC ELECTRO-OPTIC MATERIALS, WHICH ARE ESSENTIAL BUILDING BLOCKS FOR TRANSDUCERS AND QUANTUM INTERCONNECTS, AS WELL AS THE STUDY OF MICROWAVE AND OPTICAL CAVITY QED SYSTEMS. MORE BROADLY, THIS ONE-OF-A-KIND INSTRUMENT WILL BE SET UP AS A SHARED FACILITY, WHOSE IMPACT WILL EXTEND BEYOND STANFORD. THE PROXIMITY TO SILICON VALLEY WILL OPEN THE DOOR FOR PARTNERSHIPS WITH INDUSTRY, ACCELERATING SCALING, SYSTEM INTEGRATION, AND REAL-WORLD DEPLOYMENT. IN ADDITION, PUBLICATIONS OF THE DESIGN OF OUR INSTRUMENT AND DETAILED EXPERIMENTAL PROTOCOLS WILL ACCELERATE THE DEVELOPMENT OF SIMILAR PLATFORMS IN ACADEMIC AND NATIONAL LAB SETTINGS. THIS AWARD REFLECTS NSF'S STATUTORY MISSION AND HAS BEEN DEEMED WORTHY OF SUPPORT THROUGH EVALUATION USING THE FOUNDATION'S INTELLECTUAL MERIT AND BROADER IMPACTS REVIEW CRITERIA.- SUBAWARDS ARE NOT PLANNED FOR THIS AWARD.",
+ "subaward_count": 0,
+ "total_subaward_amount": null,
+ "total_subsidy_cost": 0.0,
+ "total_loan_value": 0.0,
+ "total_obligation": 1393726.0,
+ "date_signed": "2026-02-26",
+ "base_and_all_options": null,
+ "base_exercised_options": null,
+ "non_federal_funding": null,
+ "total_funding": 1393726.0,
+ "total_account_outlay": 28936.17,
+ "total_account_obligation": 1393726.0,
+ "account_outlays_by_defc": [
+  {
+   "code": "Q",
+   "amount": 28936.17
+  }
+ ],
+ "account_obligations_by_defc": [
+  {
+   "code": "Q",
+   "amount": 1393726.0
+  }
+ ],
+ "record_type": 2,
+ "cfda_info": [
+  {
+   "applicant_eligibility": "Not Applicable",
+   "beneficiary_eligibility": "Not Applicable",
+   "cfda_federal_agency": "NATIONAL SCIENCE FOUNDATION, NATIONAL SCIENCE FOUNDATION",
+   "cfda_number": "47.083",
+   "cfda_objectives": "To work across disciplinary boundaries, leading and coordinating strategic programs and opportunities that: \nadvance interdisciplinary research and innovation across the U.S.; develop critical infrastructure for the nation's STEM enterprise; and foster the next generation of scientists and engineers.",
+   "cfda_obligations": "(Grant) FY 25$504,196,741.00; FY 26$516,493,496.00; FY 27 est $181,780,000.00; - ",
+   "cfda_popular_name": "IA",
+   "cfda_title": "Integrative Activities",
+   "cfda_website": "https://www.nsf.gov/od/oia",
+   "federal_action_obligation_amount": 1393726.0,
+   "non_federal_funding_amount": 0.0,
+   "sam_website": "https://sam.gov/fal/1aaa2def738848af8630d391e9d141e2/view",
+   "total_funding_amount": 1393726.0
+  }
+ ],
+ "transaction_obligated_amount": 1393726.0,
+ "funding_agency": {
+  "id": 655,
+  "has_agency_page": true,
+  "toptier_agency": {
+   "name": "National Science Foundation",
+   "code": "049",
+   "abbreviation": "NSF",
+   "slug": "national-science-foundation"
+  },
+  "subtier_agency": {
+   "name": "National Science Foundation",
+   "code": "4900",
+   "abbreviation": "NSF"
+  },
+  "office_agency_name": "OFFICE OF INTEGRATIVE ACTIVITIES (OIA)"
+ },
+ "awarding_agency": {
+  "id": 655,
+  "has_agency_page": true,
+  "toptier_agency": {
+   "name": "National Science Foundation",
+   "code": "049",
+   "abbreviation": "NSF",
+   "slug": "national-science-foundation"
+  },
+  "subtier_agency": {
+   "name": "National Science Foundation",
+   "code": "4900",
+   "abbreviation": "NSF"
+  },
+  "office_agency_name": "DIVISION ELECTRICAL, COMMUNICATION"
+ },
+ "period_of_performance": {
+  "start_date": "2026-04-01",
+  "end_date": "2029-03-31",
+  "last_modified_date": "2026-03-04"
+ },
+ "recipient": {
+  "recipient_hash": "0c13d643-4334-38ed-1952-0db7e2ac5e56-C",
+  "recipient_name": "THE LELAND STANFORD JUNIOR UNIVERSITY",
+  "recipient_uei": "HJD6G4D6TJY5",
+  "recipient_unique_id": null,
+  "parent_recipient_hash": "aa2b2713-56bd-841b-d23f-a3333f9a5a8e-P",
+  "parent_recipient_name": "THE STANFORD BOARD OF TRUSTEE",
+  "parent_recipient_uei": "EHZJU5ZHP968",
+  "parent_recipient_unique_id": null,
+  "business_categories": [
+   "Higher Education",
+   "Higher Education (Private)"
+  ],
+  "location": {
+   "location_country_code": "USA",
+   "country_name": "UNITED STATES",
+   "state_code": "CA",
+   "state_name": "CALIFORNIA",
+   "city_name": "STANFORD",
+   "county_code": "085",
+   "county_name": "SANTA CLARA",
+   "address_line1": "450 JANE STANFORD WAY",
+   "address_line2": null,
+   "address_line3": null,
+   "congressional_code": "16",
+   "zip4": "2004",
+   "zip5": "94305",
+   "foreign_postal_code": null,
+   "foreign_province": null
+  }
+ },
+ "executive_details": {
+  "officers": [
+   {
+    "name": null,
+    "amount": null
+   },
+   {
+    "name": null,
+    "amount": null
+   },
+   {
+    "name": null,
+    "amount": null
+   },
+   {
+    "name": null,
+    "amount": null
+   },
+   {
+    "name": null,
+    "amount": null
+   }
+  ]
+ },
+ "place_of_performance": {
+  "location_country_code": "USA",
+  "country_name": "UNITED STATES",
+  "county_code": "085",
+  "county_name": "SANTA CLARA",
+  "city_name": "STANFORD",
+  "state_code": "CA",
+  "state_name": "CALIFORNIA",
+  "congressional_code": "16",
+  "zip4": "2004",
+  "zip5": "94305",
+  "address_line1": null,
+  "address_line2": null,
+  "address_line3": null,
+  "foreign_province": null,
+  "foreign_postal_code": null
+ },
+ "total_outlay": 28936.17,
+ "funding_opportunity": {
+  "number": "23-519",
+  "goals": "THE GOAL OF THIS FUNDING OPPORTUNITY, \"MAJOR RESEARCH INSTRUMENTATION PROGRAM:\", IS IDENTIFIED IN THE LINK: HTTPS://WWW.NSF.GOV/PUBLICATIONS/PUB_SUMM.JSP?ODS_KEY=NSF23519"
+ }
+}

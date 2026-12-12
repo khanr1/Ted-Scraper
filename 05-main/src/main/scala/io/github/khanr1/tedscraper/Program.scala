@@ -17,10 +17,16 @@ import io.github.khanr1.tedscraper.services.{
   TedNoticeService,
   TedSyncService,
   UsAwardsTable,
+  UsGrantsTable,
   UsaSyncService
 }
 import io.github.khanr1.tedscraper.ted.{FileNoticeArchive, TedApiClient}
-import io.github.khanr1.tedscraper.usaspending.{FileUsAwardArchive, UsaSpendingApiClient}
+import io.github.khanr1.tedscraper.usaspending.{
+  FileUsAwardArchive,
+  FileUsGrantArchive,
+  FileUsSubawardArchive,
+  UsaSpendingApiClient
+}
 
 /** The whole application run: prepare the workspace in the launch folder, sync
   * notices from TED and US federal awards from USAspending into it, then parse
@@ -103,6 +109,10 @@ object Program {
   val usaDirName = "datadir-usa"
   val usaKeywordsFileName = "usa-sync-keywords.txt"
   val usAwardsFileName = "UsAwards.csv"
+  val usGrantsFileName = "UsGrants.csv"
+  // Inside the US data directory, next to the contract files.
+  val usaGrantsDirName = "grants"
+  val usaSubawardsDirName = "subawards"
 
   // Bundled in the jar (05-main/src/main/resources): the query and the vendor names a fresh
   // installation starts with, and the exchange rates used for TedAwards.csv.
@@ -122,8 +132,12 @@ object Program {
       awards: Path,
       usaDir: Path,
       usaKeywordsFile: Path,
-      usAwards: Path
-  )
+      usAwards: Path,
+      usGrants: Path
+  ):
+    def usaGrantsDir: Path = usaDir / usaGrantsDirName
+    def usaSubawardsDir: Path = usaDir / usaSubawardsDirName
+
 
   private def resource[F[_]: Async](name: String): F[String] =
     Async[F].blocking {
@@ -192,7 +206,8 @@ object Program {
       base / awardsFileName,
       usaDir,
       usaKeywordsFile,
-      base / usAwardsFileName
+      base / usAwardsFileName,
+      base / usGrantsFileName
     )
 
   private def pathFromEnv[F[_]: Async](variable: String): F[Option[Path]] =
@@ -269,22 +284,33 @@ object Program {
       case false => fail("US keyword file not found")
     }
 
-  /** Brings the US award archive up to date for the configured keywords. Like
-    * the TED sync, nothing here aborts the run: any failure is logged as a
-    * warning and the export goes on with what the archive holds.
+  /** Brings the US archives up to date for the configured keywords: the
+    * contracts, then the subawards, then the grants. Like the TED sync, nothing
+    * here aborts the run: a failure of one part is logged as a warning, the
+    * other parts still run and the export goes on with what the archives hold.
     */
   private def syncFromUsaSpending[F[_]: Async: Files: Network: Logger: Console](
       ws: Workspace
   ): F[Unit] =
+    def part(what: String)(run: F[Unit]): F[Unit] =
+      run.handleErrorWith(err => Logger[F].warn(err)(s"USAspending: $what not synced (continuing with local files)"))
     val attempt =
       for
         keywords <- readKeywords[F](ws.usaKeywordsFile)
         _ <- EmberClientBuilder.default[F].build.use { httpClient =>
-          val client = UsaSpendingApiClient[F](httpClient)
-          val archive = FileUsAwardArchive[F](ws.usaDir)
-          withCounter("Syncing from USAspending") {
-            UsaSyncService.make[F](client, archive).awards(keywords)
-          }.compile.drain
+          val sync = UsaSyncService.make[F](
+            UsaSpendingApiClient[F](httpClient),
+            FileUsAwardArchive[F](ws.usaDir),
+            FileUsGrantArchive[F](ws.usaGrantsDir),
+            FileUsSubawardArchive[F](ws.usaSubawardsDir)
+          )
+          part("contracts") {
+            withCounter("Syncing contracts from USAspending")(sync.awards(keywords)).compile.drain
+          } *> part("subawards") {
+            sync.subawards(keywords).flatMap(found => Console[F].println(s"Subawards from USAspending: ${found.size}"))
+          } *> part("grants") {
+            withCounter("Syncing grants from USAspending")(sync.grants(keywords)).compile.drain
+          }
         }
       yield ()
     attempt.attempt.flatMap {
@@ -300,7 +326,8 @@ object Program {
     * (header only when the directory holds no notice yet), then derives the
     * awards file from those rows with the workspace's vendor names and the
     * bundled exchange rates. The raw CSV is written first and as is. The US
-    * awards file is built the same way from the US award archive.
+    * awards file is built the same way from the US contract and subaward
+    * archives, and the US grants file from the US grant archive.
     */
   def exportCsv[F[_]: Async: Files: Logger: Console](ws: Workspace): F[Unit] =
     val tedRepo = TedXmlRepository.make[F](ws.dataDir.toString)
@@ -319,8 +346,11 @@ object Program {
       awards = AwardsTable.build(lines.drop(1), aliases, rates)
       _ <- writeLines[F](ws.awards, AwardsTable.header +: awards)
       usRecords <- FileUsAwardArchive[F](ws.usaDir).all.compile.toVector
-      usAwards = UsAwardsTable.build(usRecords, aliases, rates)
+      usSubawards <- FileUsSubawardArchive[F](ws.usaSubawardsDir).all.compile.toVector
+      usAwards = UsAwardsTable.build(usRecords, aliases, rates, usSubawards)
       _ <- writeLines[F](ws.usAwards, UsAwardsTable.header +: usAwards)
+      usGrantRecords <- FileUsGrantArchive[F](ws.usaGrantsDir).all.compile.toVector
+      _ <- writeLines[F](ws.usGrants, UsGrantsTable.header +: UsGrantsTable.build(usGrantRecords, rates))
     yield ()
 
   /** One full run in the folder the program was launched from: create the data
@@ -344,6 +374,7 @@ object Program {
         _ <- Console[F].println(s"CSV written to ${ws.output.absolute}")
         _ <- Console[F].println(s"Awards written to ${ws.awards.absolute}")
         _ <- Console[F].println(s"US awards written to ${ws.usAwards.absolute}")
+        _ <- Console[F].println(s"US grants written to ${ws.usGrants.absolute}")
       yield ()
     }
 }

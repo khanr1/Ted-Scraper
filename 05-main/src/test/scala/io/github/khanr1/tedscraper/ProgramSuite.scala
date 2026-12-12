@@ -104,7 +104,9 @@ object ProgramSuite extends SimpleIOSuite:
         keywords <- read(base / "usa-sync-keywords.txt")
       yield expect(dirExists) and expect(ws.usaDir == base / "datadir-usa") and
         expect(ws.usaKeywordsFile == base / "usa-sync-keywords.txt") and
-        expect(ws.usAwards == base / "UsAwards.csv") and
+        expect(ws.usAwards == base / "UsAwards.csv") and expect(ws.usGrants == base / "UsGrants.csv") and
+        expect(ws.usaGrantsDir == base / "datadir-usa" / "grants") and
+        expect(ws.usaSubawardsDir == base / "datadir-usa" / "subawards") and
         expect(Program.keywordsOf(keywords).contains("dilution refrigerator")) and
         expect(Program.keywordsOf(keywords).forall(k => k.length >= 3 && !k.startsWith("#")))
     }
@@ -149,6 +151,42 @@ object ProgramSuite extends SimpleIOSuite:
         expect(lines(1).contains(",Bluefors,BLUEFORS INC,US,")) and
         // 729305.06 USD at the bundled 2024 rate.
         expect(lines(1).contains(",729305.06,USD,"))
+    }
+  }
+
+  test("archived subawards are rows of the US awards CSV, and archived grants make the US grants CSV") {
+    val prime = "CONT_AWD_0001_9700_FA870215D0001_9700"
+    val subawards =
+      s"""[{"Sub-Award ID":"7000619031","Sub-Award Type":"sub-contract","Sub-Awardee Name":"BLUEFORS INC",
+         | "Sub-Award Date":"2024-06-27","Sub-Award Amount":2232284.76,"Sub-Award Description":"LABORATORY EQUIPMENT",
+         | "Awarding Sub Agency":"Department of the Air Force","Prime Recipient Name":"MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+         | "prime_award_generated_internal_id":"$prime"}]""".stripMargin
+    val grant =
+      """{"generated_unique_award_id":"ASST_NON_2510580_049","fain":"2510580",
+        | "description":"MRI: ACQUISITION OF A DILUTION REFRIGERATOR","date_signed":"2024-02-26",
+        | "total_obligation":500000,"recipient":{"recipient_name":"ACME UNIVERSITY"},
+        | "awarding_agency":{"toptier_agency":{"name":"National Science Foundation"}}}""".stripMargin
+    tempDir.use { base =>
+      for
+        ws <- Program.ensureWorkspace[IO](base)
+        _ <- Program.exportCsv[IO](ws)
+        noGrants <- read(ws.usGrants)
+        _ <- Files[IO].createDirectories(ws.usaSubawardsDir) *> Files[IO].createDirectories(ws.usaGrantsDir)
+        _ <- write(ws.usaSubawardsDir / s"$prime.json", subawards)
+        _ <- write(ws.usaGrantsDir / "ASST_NON_2510580_049.json", grant)
+        _ <- Program.exportCsv[IO](ws)
+        awards <- read(ws.usAwards)
+        grants <- read(ws.usGrants)
+        awardLines = awards.split("\n").toList.filter(_.nonEmpty)
+        grantLines = grants.split("\n").toList.filter(_.nonEmpty)
+      yield expect(noGrants.split("\n").toList.filter(_.nonEmpty) == List(grantLines.head)) and
+        expect(grantLines.head.startsWith("grant_id,category,flags,")) and expect(grantLines.size == 2) and
+        expect(grantLines(1).startsWith("2510580,dilution,equipment_grant,2024,2024-02-26,")) and
+        expect(grantLines(1).contains(",ACME UNIVERSITY,,National Science Foundation,")) and
+        expect(awardLines.size == 2) and
+        expect(awardLines(1).startsWith(s"$prime,,cryo_vendor,2024,2024-06-27,,")) and
+        expect(awardLines(1).contains(",Bluefors,BLUEFORS INC,,")) and
+        expect(awardLines(1).contains(",2232284.76,USD,")) and expect(awardLines(1).contains(",subaward,7000619031,sub-contract,"))
     }
   }
 

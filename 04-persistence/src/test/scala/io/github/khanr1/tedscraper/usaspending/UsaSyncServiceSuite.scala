@@ -11,7 +11,14 @@ import weaver.*
 
 import scala.concurrent.duration.Duration
 
-import io.github.khanr1.tedscraper.repositories.{UsAwardArchive, UsAwardRef, UsaSpendingClient}
+import io.github.khanr1.tedscraper.repositories.{
+  UsAwardArchive,
+  UsAwardRef,
+  UsGrantArchive,
+  UsSubawardArchive,
+  UsSubawardRow,
+  UsaSpendingClient
+}
 import io.github.khanr1.tedscraper.services.UsaSyncService
 
 // UsaSyncService against stub client and archive: no network, no files.
@@ -26,9 +33,13 @@ object UsaSyncServiceSuite extends SimpleIOSuite:
       refs: List[UsAwardRef],
       fetched: Ref[IO, List[String]],
       served: String => String = _ => "2024-06-13",
-      broken: Set[String] = Set.empty
+      broken: Set[String] = Set.empty,
+      grantRefs: List[UsAwardRef] = Nil,
+      subawardRows: Stream[IO, UsSubawardRow] = Stream.empty
   ): UsaSpendingClient[IO] = new UsaSpendingClient[IO]:
     def search(keywords: List[String]): Stream[IO, UsAwardRef] = Stream.emits(refs)
+    def searchGrants(keywords: List[String]): Stream[IO, UsAwardRef] = Stream.emits(grantRefs)
+    def searchSubawards(keywords: List[String]): Stream[IO, UsSubawardRow] = subawardRows
     def fetchAward(awardId: String): IO[String] =
       fetched.update(_ :+ awardId) *>
         (if broken(awardId) then IO.raiseError(new Exception(s"boom $awardId")) else IO.pure(served(awardId)))
@@ -45,6 +56,27 @@ object UsaSyncServiceSuite extends SimpleIOSuite:
       store.update(_.updated(awardId, award)).as(award)
     def all: Stream[IO, UsAward] = Stream.eval(store.get).flatMap(m => Stream.emits(m.values.toList))
 
+  /** In memory, like `stubArchive`: the "record" of a grant is its modification date. */
+  private def stubGrantArchive(store: Ref[IO, Map[String, UsGrant]]): UsGrantArchive[IO] = new UsGrantArchive[IO]:
+    def get(awardId: String): IO[Option[UsGrant]] = store.get.map(_.get(awardId))
+    def save(awardId: String, rawJson: String): IO[UsGrant] =
+      val grant = UsAwardFixtures.grant(awardId = awardId, lastModified = rawJson)
+      store.update(_.updated(awardId, grant)).as(grant)
+    def all: Stream[IO, UsGrant] = Stream.eval(store.get).flatMap(m => Stream.emits(m.values.toList))
+
+  /** In memory: prime award -> the rows saved for it. A prime in `refused` cannot be saved. */
+  private def stubSubawardArchive(
+      store: Ref[IO, Map[String, List[String]]],
+      refused: Set[String] = Set.empty
+  ): UsSubawardArchive[IO] = new UsSubawardArchive[IO]:
+    def save(primeAwardId: String, rawRows: List[String]): IO[List[UsSubaward]] =
+      if refused(primeAwardId) then IO.raiseError(new Exception("refused"))
+      else
+        store
+          .update(_.updated(primeAwardId, rawRows))
+          .as(rawRows.map(raw => UsAwardFixtures.subaward(primeAwardId = primeAwardId, subawardId = raw)))
+    def all: Stream[IO, UsSubaward] = Stream.empty
+
   private def run(
       refs: List[UsAwardRef],
       archived: Map[String, UsAward] = Map.empty,
@@ -56,10 +88,14 @@ object UsaSyncServiceSuite extends SimpleIOSuite:
     for
       fetched <- Ref.of[IO, List[String]](Nil)
       store <- Ref.of[IO, Map[String, UsAward]](archived)
+      grantStore <- Ref.of[IO, Map[String, UsGrant]](Map.empty)
+      subawardStore <- Ref.of[IO, Map[String, List[String]]](Map.empty)
       out <- UsaSyncService
         .make[IO](
           stubClient(refs, fetched, served, broken),
           stubArchive(store, unreadable),
+          stubGrantArchive(grantStore),
+          stubSubawardArchive(subawardStore),
           fetchDelay = Duration.Zero,
           maxConsecutiveFailures = maxConsecutiveFailures
         )
@@ -112,5 +148,76 @@ object UsaSyncServiceSuite extends SimpleIOSuite:
     val refs = List("A", "B", "C", "D", "E").map(UsAwardRef(_, ""))
     run(refs, broken = Set("B", "C", "D"), maxConsecutiveFailures = 2).map { (out, fetched, _) =>
       expect(out.map(_.awardId) == List("A")) and expect(fetched == List("A", "B", "C"))
+    }
+  }
+
+  test("grants are synced like contracts, into their own archive") {
+    val archived = Map("G1" -> UsAwardFixtures.grant(awardId = "G1", lastModified = "2024-06-13"))
+    val refs = List(UsAwardRef("G1", "2024-06-13 10:00:00"), UsAwardRef("G2", "2025-02-01"), UsAwardRef("G3", ""))
+    for
+      fetched <- Ref.of[IO, List[String]](Nil)
+      contracts <- Ref.of[IO, Map[String, UsAward]](Map.empty)
+      grants <- Ref.of[IO, Map[String, UsGrant]](archived)
+      subawards <- Ref.of[IO, Map[String, List[String]]](Map.empty)
+      out <- UsaSyncService
+        .make[IO](
+          stubClient(Nil, fetched, broken = Set("G3"), grantRefs = refs),
+          stubArchive(contracts),
+          stubGrantArchive(grants),
+          stubSubawardArchive(subawards),
+          fetchDelay = Duration.Zero
+        )
+        .grants(List("cryostat"))
+        .compile
+        .toList
+      f <- fetched.get
+      g <- grants.get
+      c <- contracts.get
+    yield expect(out.map(_.awardId) == List("G1", "G2")) and expect(f == List("G2", "G3")) and
+      expect(g.keySet == Set("G1", "G2")) and expect(c.isEmpty)
+  }
+
+  private def syncSubawards(
+      rows: Stream[IO, UsSubawardRow],
+      archived: Map[String, List[String]] = Map.empty,
+      refused: Set[String] = Set.empty
+  ): IO[(Either[Throwable, List[UsSubaward]], Map[String, List[String]])] =
+    for
+      fetched <- Ref.of[IO, List[String]](Nil)
+      contracts <- Ref.of[IO, Map[String, UsAward]](Map.empty)
+      grants <- Ref.of[IO, Map[String, UsGrant]](Map.empty)
+      subawards <- Ref.of[IO, Map[String, List[String]]](archived)
+      out <- UsaSyncService
+        .make[IO](
+          stubClient(Nil, fetched, subawardRows = rows),
+          stubArchive(contracts),
+          stubGrantArchive(grants),
+          stubSubawardArchive(subawards, refused),
+          fetchDelay = Duration.Zero
+        )
+        .subawards(List("bluefors"))
+        .attempt
+      s <- subawards.get
+    yield (out, s)
+
+  test("subawards are archived by prime award, replacing what was stored for that prime only") {
+    val rows = Stream.emits(List(UsSubawardRow("P1", "a"), UsSubawardRow("P2", "b"), UsSubawardRow("P1", "c")))
+    syncSubawards(rows, archived = Map("P1" -> List("old"), "P9" -> List("kept"))).map { (out, store) =>
+      expect(out.map(_.map(s => s.primeAwardId -> s.subawardId)) == Right(List("P1" -> "a", "P1" -> "c", "P2" -> "b"))) and
+        expect(store == Map("P1" -> List("a", "c"), "P2" -> List("b"), "P9" -> List("kept")))
+    }
+  }
+
+  test("a subaward search that fails half-way replaces nothing") {
+    val rows = Stream.emit(UsSubawardRow("P1", "a")) ++ Stream.raiseError[IO](new Exception("cut off"))
+    syncSubawards(rows, archived = Map("P1" -> List("old", "older"))).map { (out, store) =>
+      expect(out.isLeft) and expect(store == Map("P1" -> List("old", "older")))
+    }
+  }
+
+  test("a prime award whose subawards cannot be stored does not stop the others") {
+    val rows = Stream.emits(List(UsSubawardRow("P1", "a"), UsSubawardRow("P2", "b")))
+    syncSubawards(rows, refused = Set("P1")).map { (out, store) =>
+      expect(out.map(_.map(_.primeAwardId)) == Right(List("P2"))) and expect(store == Map("P2" -> List("b")))
     }
   }
