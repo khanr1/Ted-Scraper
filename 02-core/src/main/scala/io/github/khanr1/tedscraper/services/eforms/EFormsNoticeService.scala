@@ -117,7 +117,7 @@ object EFormsNoticeService:
     "USA" -> "US", "CAN" -> "CA", "JPN" -> "JP", "CHN" -> "CN",
     "AUS" -> "AU", "BRA" -> "BR", "IND" -> "IN", "KOR" -> "KR"
   )
-  private def toAlpha2(s: String): String = alpha3to2.getOrElse(s, s)
+  private[services] def toAlpha2(s: String): String = alpha3to2.getOrElse(s, s)
 
   // Format Amount as integer when the fractional part is zero (321000.0 → 321000)
   private def fmtAmount(a: Amount): String =

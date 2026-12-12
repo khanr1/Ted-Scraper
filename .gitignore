@@ -5,6 +5,7 @@
 !05-main/src/main/resources/*.csv
 05-main/src/main/resources/TED
 datadir/
+datadir-usa/
 
 # bloop and metals
 .bloop
@@ -14,6 +15,7 @@ datadir/
 .env
 .envrc
 ted-sync-query.txt
+usa-sync-keywords.txt
 
 # metals
 .metals

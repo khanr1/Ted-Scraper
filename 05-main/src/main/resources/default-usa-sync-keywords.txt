@@ -1,0 +1,39 @@
+# Keywords for the USAspending.gov search, one per line. A federal contract is fetched when its
+# record contains any of them (a keyword of several words must appear as that phrase). Lines
+# starting with # are ignored; a keyword needs at least three characters.
+
+# What is bought
+dilution refrigerator
+dilution fridge
+cryostat
+cryogen-free
+millikelvin
+adiabatic demagnetization
+closed cycle refrigerator
+cryogenic probe station
+physical property measurement system
+
+# Who sells it
+bluefors
+oxford instruments
+quantum design
+kiutra
+maybell quantum
+leiden cryogenics
+iceoxford
+high precision devices
+janis research
+american ult cryogenics
+montana instruments
+lake shore cryotronics
+cryomech
+four nine design
+advanced research systems
+cryo industries
+attocube
+american magnetics
+cryomagnetics
+photon spot
+quantum opus
+coldedge
+zero point cryogenics

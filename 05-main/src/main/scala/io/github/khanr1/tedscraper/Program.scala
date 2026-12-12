@@ -12,12 +12,20 @@ import org.typelevel.log4cats.Logger
 
 import scala.concurrent.duration.*
 
-import io.github.khanr1.tedscraper.services.{AwardsTable, TedNoticeService, TedSyncService}
+import io.github.khanr1.tedscraper.services.{
+  AwardsTable,
+  TedNoticeService,
+  TedSyncService,
+  UsAwardsTable,
+  UsaSyncService
+}
 import io.github.khanr1.tedscraper.ted.{FileNoticeArchive, TedApiClient}
+import io.github.khanr1.tedscraper.usaspending.{FileUsAwardArchive, UsaSpendingApiClient}
 
 /** The whole application run: prepare the workspace in the launch folder, sync
-  * notices from TED into it, then parse everything there into the raw CSV
-  * (TedNotice.csv) and the analysis file derived from it (TedAwards.csv).
+  * notices from TED and US federal awards from USAspending into it, then parse
+  * everything there into the raw CSV (TedNotice.csv), the analysis file derived
+  * from it (TedAwards.csv) and the US awards file (UsAwards.csv).
   */
 object Program {
 
@@ -92,11 +100,15 @@ object Program {
   val outputFileName = "TedNotice.csv"
   val awardsFileName = "TedAwards.csv"
   val aliasFileName = "vendor-aliases.csv"
+  val usaDirName = "datadir-usa"
+  val usaKeywordsFileName = "usa-sync-keywords.txt"
+  val usAwardsFileName = "UsAwards.csv"
 
   // Bundled in the jar (05-main/src/main/resources): the query and the vendor names a fresh
   // installation starts with, and the exchange rates used for TedAwards.csv.
   private val defaultQueryResource = "default-ted-sync-query.txt"
   private val defaultAliasResource = "default-vendor-aliases.csv"
+  private val defaultUsaKeywordsResource = "default-usa-sync-keywords.txt"
   private val ratesResource = "ecb-yearly-rates.csv"
 
   /** Where a run reads and writes. Everything lives in the folder the program
@@ -107,7 +119,10 @@ object Program {
       queryFile: Path,
       output: Path,
       aliasFile: Path,
-      awards: Path
+      awards: Path,
+      usaDir: Path,
+      usaKeywordsFile: Path,
+      usAwards: Path
   )
 
   private def resource[F[_]: Async](name: String): F[String] =
@@ -119,16 +134,20 @@ object Program {
 
   private def defaultQuery[F[_]: Async]: F[String] = resource[F](defaultQueryResource).map(_.trim)
 
-  /** Makes sure `base` holds a data directory, a query file and a vendor-alias
-    * file, creating whichever is missing — the two files with their bundled
-    * defaults. Anything already there is left untouched, so an edited query,
-    * edited vendor names or an existing archive are never overwritten. `queryOverride` (the
-    * TED_SYNC_QUERY_FILE environment variable in production) points the run
-    * at another query file, in which case none is created in `base`.
+  /** Makes sure `base` holds the two data directories (TED notices, US awards),
+    * a query file, a keyword file for the US search and a vendor-alias file,
+    * creating whichever is missing — the files with their bundled defaults.
+    * Anything already there is left untouched, so an edited query, edited
+    * keywords, edited vendor names or an existing archive are never
+    * overwritten. `queryOverride` and `usaKeywordsOverride` (the
+    * TED_SYNC_QUERY_FILE and USA_SYNC_KEYWORDS_FILE environment variables in
+    * production) point the run at another file, in which case none is created
+    * in `base`.
     */
   def ensureWorkspace[F[_]: Async: Files: Console](
       base: Path,
-      queryOverride: Option[Path] = None
+      queryOverride: Option[Path] = None,
+      usaKeywordsOverride: Option[Path] = None
   ): F[Workspace] =
     val dataDir = base / dataDirName
     val queryFile = queryOverride.getOrElse(base / queryFileName)
@@ -154,10 +173,30 @@ object Program {
         .flatMap(a => Stream.emit(a).through(Files[F].writeUtf8(aliasFile)).compile.drain)
         .unlessA(hadAliases)
       _ <- report("Vendor names", aliasFile, !hadAliases)
-    yield Workspace(dataDir, queryFile, base / outputFileName, aliasFile, base / awardsFileName)
+      usaDir = base / usaDirName
+      hadUsaDir <- Files[F].exists(usaDir)
+      _ <- Files[F].createDirectories(usaDir).unlessA(hadUsaDir)
+      _ <- report("US data directory", usaDir, !hadUsaDir)
+      usaKeywordsFile = usaKeywordsOverride.getOrElse(base / usaKeywordsFileName)
+      hadKeywords <- Files[F].exists(usaKeywordsFile)
+      createKeywords = !hadKeywords && usaKeywordsOverride.isEmpty
+      _ <- resource[F](defaultUsaKeywordsResource)
+        .flatMap(k => Stream.emit(k).through(Files[F].writeUtf8(usaKeywordsFile)).compile.drain)
+        .whenA(createKeywords)
+      _ <- report("US keyword file", usaKeywordsFile, createKeywords)
+    yield Workspace(
+      dataDir,
+      queryFile,
+      base / outputFileName,
+      aliasFile,
+      base / awardsFileName,
+      usaDir,
+      usaKeywordsFile,
+      base / usAwardsFileName
+    )
 
-  private def queryOverrideFromEnv[F[_]: Async]: F[Option[Path]] =
-    Async[F].delay(sys.env.get("TED_SYNC_QUERY_FILE").filter(_.nonEmpty).map(Path(_)))
+  private def pathFromEnv[F[_]: Async](variable: String): F[Option[Path]] =
+    Async[F].delay(sys.env.get(variable).filter(_.nonEmpty).map(Path(_)))
 
   private def readQuery[F[_]: Async: Files](path: Path): F[String] =
     def fail(reason: String): F[String] = Async[F].raiseError(
@@ -210,13 +249,58 @@ object Program {
         )
     }
 
+  /** The keywords of a keyword file: one per line, `#` comments and blank lines skipped. */
+  def keywordsOf(text: String): List[String] =
+    text.linesIterator.map(_.trim).filter(l => l.nonEmpty && !l.startsWith("#")).toList
+
+  private def readKeywords[F[_]: Async: Files](path: Path): F[List[String]] =
+    def fail(reason: String): F[List[String]] = Async[F].raiseError(
+      new Exception(
+        s"$reason ('$path'). Put one search keyword per line in it, or set " +
+          "USA_SYNC_KEYWORDS_FILE to point elsewhere."
+      )
+    )
+    Files[F].exists(path).flatMap {
+      case true =>
+        Files[F].readUtf8(path).compile.string.map(keywordsOf).flatMap {
+          case Nil => fail("US keyword file holds no keyword")
+          case ks  => ks.pure[F]
+        }
+      case false => fail("US keyword file not found")
+    }
+
+  /** Brings the US award archive up to date for the configured keywords. Like
+    * the TED sync, nothing here aborts the run: any failure is logged as a
+    * warning and the export goes on with what the archive holds.
+    */
+  private def syncFromUsaSpending[F[_]: Async: Files: Network: Logger: Console](
+      ws: Workspace
+  ): F[Unit] =
+    val attempt =
+      for
+        keywords <- readKeywords[F](ws.usaKeywordsFile)
+        _ <- EmberClientBuilder.default[F].build.use { httpClient =>
+          val client = UsaSpendingApiClient[F](httpClient)
+          val archive = FileUsAwardArchive[F](ws.usaDir)
+          withCounter("Syncing from USAspending") {
+            UsaSyncService.make[F](client, archive).awards(keywords)
+          }.compile.drain
+        }
+      yield ()
+    attempt.attempt.flatMap {
+      case Right(_) => Async[F].unit
+      case Left(err) =>
+        Logger[F].warn(err)("Skipping USAspending sync (continuing with local files only)")
+    }
+
   private def writeLines[F[_]: Async: Files](path: Path, lines: Seq[String]): F[Unit] =
     Stream.emits(lines).map(_ + "\n").through(Files[F].writeUtf8(path)).compile.drain
 
   /** Parses every notice in the workspace's data directory into the output CSV
     * (header only when the directory holds no notice yet), then derives the
     * awards file from those rows with the workspace's vendor names and the
-    * bundled exchange rates. The raw CSV is written first and as is.
+    * bundled exchange rates. The raw CSV is written first and as is. The US
+    * awards file is built the same way from the US award archive.
     */
   def exportCsv[F[_]: Async: Files: Logger: Console](ws: Workspace): F[Unit] =
     val tedRepo = TedXmlRepository.make[F](ws.dataDir.toString)
@@ -230,30 +314,36 @@ object Program {
       hasAliases <- Files[F].exists(ws.aliasFile)
       aliasText <- if hasAliases then Files[F].readUtf8(ws.aliasFile).compile.string else "".pure[F]
       ratesText <- resource[F](ratesResource)
-      awards = AwardsTable.build(
-        lines.drop(1),
-        AwardsTable.VendorAliases.parse(aliasText.linesIterator.toSeq),
-        AwardsTable.Rates.parse(ratesText.linesIterator.toSeq)
-      )
+      aliases = AwardsTable.VendorAliases.parse(aliasText.linesIterator.toSeq)
+      rates = AwardsTable.Rates.parse(ratesText.linesIterator.toSeq)
+      awards = AwardsTable.build(lines.drop(1), aliases, rates)
       _ <- writeLines[F](ws.awards, AwardsTable.header +: awards)
+      usRecords <- FileUsAwardArchive[F](ws.usaDir).all.compile.toVector
+      usAwards = UsAwardsTable.build(usRecords, aliases, rates)
+      _ <- writeLines[F](ws.usAwards, UsAwardsTable.header +: usAwards)
     yield ()
 
   /** One full run in the folder the program was launched from: create the data
-    * directory and the query file if they are missing, sync from TED, export.
+    * directories and the files if they are missing, sync from TED and from
+    * USAspending, export.
     */
   def make[F[_]: Console: Async: Files: Network: Logger]: F[Unit] =
     timed("Total") {
       for
         _ <- Console[F].println("Starting TED Scraper...")
         base <- Files[F].currentWorkingDirectory
-        queryOverride <- queryOverrideFromEnv[F]
-        ws <- ensureWorkspace[F](base, queryOverride)
+        queryOverride <- pathFromEnv[F]("TED_SYNC_QUERY_FILE")
+        usaKeywordsOverride <- pathFromEnv[F]("USA_SYNC_KEYWORDS_FILE")
+        ws <- ensureWorkspace[F](base, queryOverride, usaKeywordsOverride)
         _ <- Console[F].println("TED sync...")
         _ <- timed("TED sync")(syncFromTed[F](ws))
+        _ <- Console[F].println("USAspending sync...")
+        _ <- timed("USAspending sync")(syncFromUsaSpending[F](ws))
         _ <- Console[F].println("Loading & CSV write...")
         _ <- timed("Loading & CSV write")(exportCsv[F](ws))
         _ <- Console[F].println(s"CSV written to ${ws.output.absolute}")
         _ <- Console[F].println(s"Awards written to ${ws.awards.absolute}")
+        _ <- Console[F].println(s"US awards written to ${ws.usAwards.absolute}")
       yield ()
     }
 }

@@ -168,9 +168,6 @@ object AwardsTable:
   private def lotKey(f: Fields): String =
     f.col(Col.LotNumber).toUpperCase.stripPrefix("LOT-").dropWhile(_ == '0')
 
-  private def value(f: Fields): Option[BigDecimal] =
-    scala.util.Try(BigDecimal(f.col(Col.Value))).toOption
-
   /** One awarded lot: the rows of the notice that was kept for it, and the award rows of the
     * same lot in the other notices of the procedure.
     */
@@ -234,6 +231,118 @@ object AwardsTable:
 
   private def plain(n: BigDecimal): String = n.bigDecimal.toPlainString
 
+  // ── Awards, whatever their source ───────────────────────────────────────────
+
+  /** One awarded contract before the vendor name, the euro value and the flags are worked out.
+    * `TedAwards.csv` rows are made from the rows of `TedNotice.csv`; another source of awards
+    * (see [[UsAwardsTable]]) fills the same fields and gets the same treatment.
+    *
+    * @param value        the amount as published; empty or not a number means "no value"
+    * @param text         what the contract says it buys, for the keyword flags
+    * @param serviceCode  the classification code is one for repair or maintenance services
+    * @param lowValueFlag the flag for a value at or below the placeholder limit
+    * @param sourceFlags  flags only this source can tell, added after the common ones
+    * @param extraCells   cells this source adds after the common columns
+    */
+  final case class Candidate(
+      procedureId: String,
+      lotNumber: String,
+      category: String,
+      awardDate: String,
+      publicationDate: String,
+      buyer: String,
+      buyerCountry: String,
+      contractTitle: String,
+      lotTitle: String,
+      code: String,
+      winner: String,
+      winnerCountry: String,
+      offers: String,
+      procedureType: String,
+      value: String,
+      currency: String,
+      text: String,
+      serviceCode: Boolean,
+      noticeId: String,
+      noticeType: String,
+      otherNotices: Vector[String],
+      lowValueFlag: String = PlaceholderValue,
+      sourceFlags: List[String] = Nil,
+      extraCells: List[String] = Nil
+  )
+
+  /** The CSV rows of `candidates`, in the order given — oldest first, since of several rows with
+    * the same buyer, vendor and value all but the last one are flagged `possible_duplicate`.
+    */
+  def render(candidates: Vector[Candidate], aliases: VendorAliases, rates: Rates): Seq[String] =
+    // A winner no alias applies to is reported under its most frequent spelling.
+    val spellings: Map[String, String] = candidates
+      .map(_.winner)
+      .filter(_.nonEmpty)
+      .groupBy(spellingKey)
+      .view
+      .mapValues(_.map(tidy).groupBy(identity).toVector.sortBy((name, all) => (-all.size, name)).head._1)
+      .toMap
+    def vendorOf(winner: String): String =
+      if winner.isEmpty || noAward.matcher(winner).find() then ""
+      else aliases.vendor(winner).getOrElse(spellings.getOrElse(spellingKey(winner), tidy(winner)))
+
+    val rows = candidates.map { c =>
+      val publicationYear = c.publicationDate.take(4).toIntOption
+      val awardYear = c.awardDate.take(4).toIntOption
+        .filter(y => y >= 2000 && publicationYear.forall(y <= _))
+        .orElse(publicationYear)
+      val hasWinner = c.winner.nonEmpty && !noAward.matcher(c.winner).find()
+      val vendor = vendorOf(c.winner)
+      val amount = scala.util.Try(BigDecimal(c.value)).toOption
+      val real = amount.filter(_ > placeholderLimit)
+      val currency = c.currency.toUpperCase
+      val valueEur = for
+        v <- real
+        year <- awardYear
+        eur <- rates.toEur(v, currency, year)
+      yield eur
+
+      val flags = List(
+        Option.when(amount.isEmpty)(ValueMissing),
+        Option.when(amount.nonEmpty && real.isEmpty)(c.lowValueFlag),
+        Option.when(real.nonEmpty && valueEur.isEmpty)(NoRate),
+        Option.when(framework.matcher(c.text).find())(Framework),
+        Option.when(upgradeOrService.matcher(c.text).find() || c.serviceCode)(UpgradeOrService),
+        Option.when(c.winner.contains("; "))(SeveralWinners),
+        Option.when(!hasWinner)(NoWinner)
+      ).flatten ++ c.sourceFlags
+
+      // Same buyer, vendor and value: possibly the same contract (see possible_duplicate).
+      val sameContract =
+        for v <- real if vendor.nonEmpty
+        yield (c.buyer.toLowerCase.filter(_.isLetterOrDigit), vendor, v, currency)
+
+      def cells(allFlags: List[String]): List[String] = List(
+        c.procedureId, c.lotNumber, c.category,
+        awardYear.fold("")(_.toString), c.awardDate, c.publicationDate,
+        c.buyer, c.buyerCountry,
+        c.contractTitle, c.lotTitle, c.code,
+        vendor, c.winner, c.winnerCountry,
+        c.offers, c.procedureType,
+        if amount.isEmpty then "" else c.value, if amount.isEmpty then "" else currency,
+        valueEur.fold("")(plain), allFlags.mkString("; "),
+        c.noticeId, c.noticeType, c.otherNotices.mkString("; ")
+      ) ++ c.extraCells
+      (sameContract, flags, cells)
+    }
+
+    // Rows are oldest first: every row of a group but the last one is the possible duplicate.
+    val latestOfGroup: Map[Any, Int] =
+      rows.zipWithIndex.collect { case ((Some(key), _, _), i) => key -> i }.toMap
+    rows.zipWithIndex.map { case ((sameContract, flags, cells), i) =>
+      val duplicate = sameContract.exists(key => latestOfGroup(key) != i)
+      val allFlags = if duplicate then flags :+ PossibleDuplicate else flags
+      cells(allFlags).map(escape).mkString(",")
+    }
+
+  // ── TedAwards.csv ───────────────────────────────────────────────────────────
+
   /** `lines` are the finished data rows of `TedNotice.csv` (no header). Returns the data rows of
     * `TedAwards.csv` (no header either — see [[header]]), oldest publication first.
     */
@@ -252,79 +361,36 @@ object AwardsTable:
       .flatMap(award => award.rows.filter(f => categories(f.col(Col.Category))).map(_ -> award))
       .sortBy((f, _) => (f.col(Col.PublicationDate), f.col(Col.NoticeId)))
 
-    // A winner no alias applies to is reported under its most frequent spelling.
-    val spellings: Map[String, String] = kept
-      .map((f, _) => f.col(Col.Winner))
-      .filter(_.nonEmpty)
-      .groupBy(spellingKey)
-      .view
-      .mapValues(_.map(tidy).groupBy(identity).toVector.sortBy((name, all) => (-all.size, name)).head._1)
-      .toMap
-    def vendorOf(winner: String): String =
-      if winner.isEmpty || noAward.matcher(winner).find() then ""
-      else aliases.vendor(winner).getOrElse(spellings.getOrElse(spellingKey(winner), tidy(winner)))
-
-    val rows = kept.map { (f, award) =>
-      val publicationYear = f.col(Col.PublicationDate).take(4).toIntOption
-      val awardYear = f.col(Col.AwardDate).take(4).toIntOption
-        .filter(y => y >= 2000 && publicationYear.forall(y <= _))
-        .orElse(publicationYear)
-      val winner = f.col(Col.Winner)
-      val hasWinner = winner.nonEmpty && !noAward.matcher(winner).find()
-      val vendor = vendorOf(winner)
-      val amount = value(f)
-      val real = amount.filter(_ > placeholderLimit)
-      val currency = f.col(Col.Currency).toUpperCase
-      val valueEur = for
-        v <- real
-        year <- awardYear
-        eur <- rates.toEur(v, currency, year)
-      yield eur
-
-      val text = List(Col.Title, Col.ShortDescription, Col.AwardTitle, Col.LotDescription)
-        .map(f.col)
-        .mkString(" ")
+    val candidates = kept.map { (f, award) =>
       val lotCpv = if f.col(Col.LotCpv).nonEmpty then f.col(Col.LotCpv) else f.col(Col.Cpv)
-      val flags = List(
-        Option.when(amount.isEmpty)(ValueMissing),
-        Option.when(amount.nonEmpty && real.isEmpty)(PlaceholderValue),
-        Option.when(real.nonEmpty && valueEur.isEmpty)(NoRate),
-        Option.when(framework.matcher(text).find())(Framework),
-        Option.when(upgradeOrService.matcher(text).find() || lotCpv.startsWith("50"))(UpgradeOrService),
-        Option.when(winner.contains("; "))(SeveralWinners),
-        Option.when(!hasWinner)(NoWinner),
-        Option.when(f.col(Col.NoticeType) == VeatNotice)(TransparencyNotice)
-      ).flatten
-
-      val otherNotices = (award.rows ++ award.others)
-        .map(_.col(Col.NoticeId))
-        .distinct
-        .filterNot(_ == f.col(Col.NoticeId))
-
-      // Same buyer, vendor and value: possibly the same contract (see possible_duplicate).
-      val sameContract =
-        for v <- real if vendor.nonEmpty
-        yield (f.col(Col.CaName).toLowerCase.filter(_.isLetterOrDigit), vendor, v, currency)
-
-      def cells(allFlags: List[String]): List[String] = List(
-        f.col(Col.ProcedureId), f.col(Col.LotNumber), f.col(Col.Category),
-        awardYear.fold("")(_.toString), f.col(Col.AwardDate), f.col(Col.PublicationDate),
-        f.col(Col.CaName), f.col(Col.CaCountry),
-        f.col(Col.Title), f.col(Col.AwardTitle), lotCpv,
-        vendor, winner, f.col(Col.WinnerCountry),
-        f.col(Col.Offers), f.col(Col.ProcedureType),
-        if amount.isEmpty then "" else f.col(Col.Value), if amount.isEmpty then "" else currency,
-        valueEur.fold("")(plain), allFlags.mkString("; "),
-        f.col(Col.NoticeId), f.col(Col.NoticeType), otherNotices.mkString("; ")
+      Candidate(
+        procedureId = f.col(Col.ProcedureId),
+        lotNumber = f.col(Col.LotNumber),
+        category = f.col(Col.Category),
+        awardDate = f.col(Col.AwardDate),
+        publicationDate = f.col(Col.PublicationDate),
+        buyer = f.col(Col.CaName),
+        buyerCountry = f.col(Col.CaCountry),
+        contractTitle = f.col(Col.Title),
+        lotTitle = f.col(Col.AwardTitle),
+        code = lotCpv,
+        winner = f.col(Col.Winner),
+        winnerCountry = f.col(Col.WinnerCountry),
+        offers = f.col(Col.Offers),
+        procedureType = f.col(Col.ProcedureType),
+        value = f.col(Col.Value),
+        currency = f.col(Col.Currency),
+        text = List(Col.Title, Col.ShortDescription, Col.AwardTitle, Col.LotDescription)
+          .map(f.col)
+          .mkString(" "),
+        serviceCode = lotCpv.startsWith("50"),
+        noticeId = f.col(Col.NoticeId),
+        noticeType = f.col(Col.NoticeType),
+        otherNotices = (award.rows ++ award.others)
+          .map(_.col(Col.NoticeId))
+          .distinct
+          .filterNot(_ == f.col(Col.NoticeId)),
+        sourceFlags = Option.when(f.col(Col.NoticeType) == VeatNotice)(TransparencyNotice).toList
       )
-      (sameContract, flags, cells)
     }
-
-    // Rows are oldest first: every row of a group but the last one is the possible duplicate.
-    val latestOfGroup: Map[Any, Int] =
-      rows.zipWithIndex.collect { case ((Some(key), _, _), i) => key -> i }.toMap
-    rows.zipWithIndex.map { case ((sameContract, flags, cells), i) =>
-      val duplicate = sameContract.exists(key => latestOfGroup(key) != i)
-      val allFlags = if duplicate then flags :+ PossibleDuplicate else flags
-      cells(allFlags).map(escape).mkString(",")
-    }
+    render(candidates, aliases, rates)

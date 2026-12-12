@@ -95,3 +95,64 @@ object ProgramSuite extends SimpleIOSuite:
       yield expect(awards.startsWith("procedure_id,"))
     }
   }
+
+  test("first launch also creates the US data directory and the default US keyword file") {
+    tempDir.use { base =>
+      for
+        ws <- Program.ensureWorkspace[IO](base)
+        dirExists <- Files[IO].isDirectory(base / "datadir-usa")
+        keywords <- read(base / "usa-sync-keywords.txt")
+      yield expect(dirExists) and expect(ws.usaDir == base / "datadir-usa") and
+        expect(ws.usaKeywordsFile == base / "usa-sync-keywords.txt") and
+        expect(ws.usAwards == base / "UsAwards.csv") and
+        expect(Program.keywordsOf(keywords).contains("dilution refrigerator")) and
+        expect(Program.keywordsOf(keywords).forall(k => k.length >= 3 && !k.startsWith("#")))
+    }
+  }
+
+  test("an existing US archive and edited US keywords are left untouched; an override creates no file") {
+    tempDir.use { base =>
+      val custom = base / "my-keywords.txt"
+      for
+        _ <- Files[IO].createDirectories(base / "datadir-usa")
+        _ <- write(base / "datadir-usa" / "CONT_AWD_X_1_-NONE-_-NONE-.json", "{}")
+        _ <- write(base / "usa-sync-keywords.txt", "my keyword\n")
+        _ <- Program.ensureWorkspace[IO](base)
+        keywords <- read(base / "usa-sync-keywords.txt")
+        kept <- read(base / "datadir-usa" / "CONT_AWD_X_1_-NONE-_-NONE-.json")
+        _ <- Files[IO].delete(base / "usa-sync-keywords.txt")
+        ws <- Program.ensureWorkspace[IO](base, usaKeywordsOverride = Some(custom))
+        created <- Files[IO].exists(base / "usa-sync-keywords.txt")
+      yield expect(keywords == "my keyword\n") and expect(kept == "{}") and
+        expect(ws.usaKeywordsFile == custom) and expect(!created)
+    }
+  }
+
+  test("the US awards CSV has only its header for an empty archive, and one row per archived market award") {
+    val id = "CONT_AWD_P1_1341_-NONE-_-NONE-"
+    val record =
+      s"""{"generated_unique_award_id":"$id","piid":"P1","description":"DILUTION REFRIGERATOR",
+         | "date_signed":"2024-06-13","total_obligation":729305.06,
+         | "recipient":{"recipient_name":"BLUEFORS INC","location":{"location_country_code":"USA"}}}""".stripMargin
+    tempDir.use { base =>
+      for
+        ws <- Program.ensureWorkspace[IO](base)
+        _ <- Program.exportCsv[IO](ws)
+        empty <- read(ws.usAwards)
+        _ <- write(ws.usaDir / s"$id.json", record)
+        _ <- Program.exportCsv[IO](ws)
+        one <- read(ws.usAwards)
+        lines = one.split("\n").toList.filter(_.nonEmpty)
+      yield expect(empty.split("\n").toList.filter(_.nonEmpty) == List(lines.head)) and
+        expect(lines.head.endsWith(",psc,naics")) and expect(lines.size == 2) and
+        expect(lines(1).contains(",dilution,2024,2024-06-13,")) and
+        expect(lines(1).contains(",Bluefors,BLUEFORS INC,US,")) and
+        // 729305.06 USD at the bundled 2024 rate.
+        expect(lines(1).contains(",729305.06,USD,"))
+    }
+  }
+
+  pureTest("a keyword file: one keyword per line, comments and blank lines skipped") {
+    expect(Program.keywordsOf("# what\n dilution refrigerator \n\n#who\nbluefors\n") ==
+      List("dilution refrigerator", "bluefors"))
+  }
