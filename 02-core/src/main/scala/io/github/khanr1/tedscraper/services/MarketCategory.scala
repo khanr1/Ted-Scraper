@@ -58,27 +58,43 @@ object MarketCategory:
 
   // Dilution refrigerators and other sub-kelvin systems.
   private val dilution = re(
-    """dilution|dilución|dilucion|diluizione|diluição|dilucijsk|verdünnungs|verdunnings|entmischung""" +
+    """dilution|diluci[oóò]|diluizione|diluição|dilucijsk|verdünnungs|verdunnings|entmischung""" +
       """|misch(ungs)?-?kryostat|atšķaidīšan|rozcieńcz|ředicí|rozpouštěcí|laimennus|utspädning|fortynding""" +
-      """|m ?kelvin|milli[- ]?kelvin|atskiest|sub[- ]?kelvin|\bmk\b|3he\b|he-?3\b|helium-3|hélium 3""" +
+      """|m ?kelvin|milli[- ]?kelvin|atskiest|sub[- ]?kelvin|sub[- ]k\b|\bmk\b|3he\b|he-?3\b|helium-3|hélium 3""" +
       """|adiabatic demag|\badr\b"""
   )
   // "Dilution" in the laboratory-reagent sense.
-  private val notDilution = re("""microdilu|mikrodilu|tampon|anticorp|antibio|antikörper""")
+  // … and a "millikelvin thermometer" is a precise thermometer, not a sub-kelvin one.
+  private val notDilution = re(
+    """microdilu|mikrodilu|tampon|anticorp|antibio|antikörper|millikelvin[- ]thermomet"""
+  )
   private val cold = re("""refrig|réfrig|kühl|[ck]r[yi]o|fridge|kelvin""")
   private val cryostat = re(
-    """[ck]r[yi]ost|kryosystem|cryo-?system|kriosztát|cryogen[- ]?free|pulse[- ]tube|cryocooler""" +
+    """[ck]r[yi][oò]st|kryosystem|cryo-?system|kriosztát|pulse[- ]tube|cryocooler""" +
       """|kryokühler|closed[- ]cycle"""
+  )
+  // Cryogenic systems described without the word cryostat. These wordings also turn up in the
+  // long description of unrelated equipment, so they only count in a title.
+  private val cryogenicSystem = re(
+    """sistema criog[eéè]nic|sistema de criogenia|syst[eè]me cryog[eé]nique|cryogenic (measurement )?system""" +
+      """|cryogen(ic)?s?[- ]?free|cryo[- ]?free|kryogenfrei|tubo de pulso|tubo pulsato|crioenfri|criorefriger""" +
+      """|[ck]r[yi]o[- ]?magn|cryogenic probe|puntas criog""" +
+      """|\bppms\b|physical propert(y|ies) measurement|dynacool"""
   )
   // Histology: microtomes, tissue, pathology, blades, embedding media, the usual makes.
   private val medical = re(
-    """mi[ck]rotom|histol|histop|histoch|patolog|patholog|anatom|criotom|cryotom|kryotom|cryosect""" +
+    """mi[ck]rotom|histol|histop|histoch|patol[oò]g|patholog|teixit|anatom|criotom|cryotom|kryotom|cryosect""" +
       """|frozen section|sectioning|secțion|sectionare|gefrierschnitt|schnellschnitt|tissue|țesut|tesut""" +
       """|tessut|gewebe|biops|parafin|paraffin|morfopat|krio[ck]omor|cryoabl|crioabl|kryoabl|dermat""" +
       """|chirurg|surger|surgic|coloran|stain(?!less)|slide|autops|necrops|laborator clinic|spital""" +
       """|hospital|klinik|szpital|nemocnic|shandon|cryocut|leica|\bmicrom\b|wolnostoj|półautomat""" +
       """|noż[ea]|ostrz|sasaldēt|blade|klinge|cuchill|griešan|taglio|schnittdick|snij|krojen|skrawa""" +
-      """|embedding|einbett|inclusione"""
+      """|embedding|einbett|inclusione""" +
+      // Histology cryostats named by their model only.
+      """|\bCM ?(1\d{3}|3050)|cryostar|\bHM ?5\d\d|tissue[- ]?tek|\bNX ?[57]0\b""" +
+      // Cryogen-free medical imaging.
+      """|\bMRI\b|\bPET[/-]|magnetic resonance (imaging|scanner)|risonanza magnetica per imaging""" +
+      """|kernspintomogra|ganzkörper"""
   )
   private val medicalBuyer = re(
     """szpital|spital|hospital|hôpital|hopital|ospedal|krankenhaus|klinik|clinic|kórház|nemocnic""" +
@@ -99,51 +115,94 @@ object MarketCategory:
   )
   // Makers whose whole business is cryogenic systems.
   private val cryoVendor = re(
-    """blue ?fors|bleufors|blufors|kiutra|qu?inu\b|maybell|leiden cryogenics|ice ?oxford|cryoconcept""" +
+    """blue ?fors|bleufors|blufors|kiutra|qu?inu\b|maybell quantum|leiden cryogenics|ice ?oxford|cryoconcept""" +
       """|entropy gmbh|zero ?point cryo|cryogenic (ltd|limited)|cryovac|cryomech|montana instruments""" +
-      """|advanced research systems|coldedge|gvl cryo|lake ?shore cryo|janis research"""
+      """|(?<!and )advanced research systems|coldedge|gvl cryo|lake ?shore cryo|janis research""" +
+      // American ULT Cryogenics is the company behind the Janis name.
+      """|american ult cryo|cryo industries of america"""
   )
   // Makers of cryostats that also sell etchers, detectors, microscopes, …
   private val otherVendor = re("""oxford instr|quantum ?design|attocube""")
 
   private def namesCryostat(text: String): Boolean = dilution.in(text) || cryostat.in(text)
 
+  private def titleNamesCryostat(title: String): Boolean =
+    namesCryostat(title) || cryogenicSystem.in(title)
+
   private def lotText(f: Vector[String]): String =
     f.lift(AwardTitleCol).getOrElse("") + " " + f.lift(LotDescriptionCol).getOrElse("")
 
-  /** The category of one row, given the text it is judged on. */
-  private def categoryOf(f: Vector[String], text: String): String =
-    def col(i: Int): String = f.lift(i).getOrElse("")
-    val lotCpv = if col(LotCpvCol).nonEmpty then col(LotCpvCol) else col(CpvCol)
-    val medicalCpv =
-      Set("33", "85")(lotCpv.take(2)) || Set("33", "85")(col(CpvCol).take(2)) ||
-        Set("5040", "5041", "5042")(lotCpv.take(4))
-    val reagentCpv = medicalCpv || lotCpv.take(2) == "24"
-    val winner = col(WinnerCol)
-    if dilution.in(text) && !notDilution.in(text) && (!reagentCpv || cold.in(text)) then Dilution
-    else if cryostat.in(text) then
-      if medicalCpv || medical.in(text) || medicalBuyer.in(col(CaNameCol) + " " + text) ||
+  /** What a category is decided on, whatever the source of the contract.
+    *
+    * @param text        everything the contract says about what is bought
+    * @param titles      the titles within `text` (see `cryogenicSystem`)
+    * @param medicalCode the contract carries a classification code for medical goods or services
+    * @param reagentCode the code is one under which "dilution" means a laboratory reagent
+    * @param researchBuyer the buyer is known to be a physics laboratory, whatever its name says
+    */
+  final case class Subject(
+      text: String,
+      titles: String,
+      buyer: String,
+      winner: String,
+      medicalCode: Boolean,
+      reagentCode: Boolean,
+      researchBuyer: Boolean = false
+  )
+
+  def classify(s: Subject): String =
+    import s.*
+    if dilution.in(text) && !notDilution.in(text) && (!reagentCode || cold.in(text)) then Dilution
+    else if cryostat.in(text) || cryogenicSystem.in(titles) then
+      // A maker of research cryostats does not win a histology or imaging contract: its cryostat
+      // is a research one, whatever the code and however little the text says.
+      val researchMaker = cryoVendor.in(winner) || otherVendor.in(winner)
+      if researchMaker then ResearchCryostat
+      else if medicalCode || medical.in(text) || medicalBuyer.in(buyer + " " + text) ||
         medicalWinner.in(winner)
       then MedicalCryostat
-      else if physics.in(text + " " + col(CaNameCol)) then ResearchCryostat
+      else if physics.in(text + " " + buyer) || researchBuyer then ResearchCryostat
       else CryostatUnclear
     else if cryoVendor.in(winner + " " + text) then CryoVendor
     else if otherVendor.in(winner + " " + text) then OtherVendorProduct
     else Other
 
+  /** The category of one row, given the text it is judged on and the titles within that text. */
+  private def categoryOf(f: Vector[String], text: String, titles: String): String =
+    def col(i: Int): String = f.lift(i).getOrElse("")
+    val lotCpv = if col(LotCpvCol).nonEmpty then col(LotCpvCol) else col(CpvCol)
+    val medicalCpv =
+      Set("33", "85")(lotCpv.take(2)) || Set("33", "85")(col(CpvCol).take(2)) ||
+        Set("5040", "5041", "5042")(lotCpv.take(4))
+    classify(
+      Subject(
+        text = text,
+        titles = titles,
+        buyer = col(CaNameCol),
+        winner = col(WinnerCol),
+        medicalCode = medicalCpv,
+        reagentCode = medicalCpv || lotCpv.take(2) == "24"
+      )
+    )
+
   /** The categories of the rows of one notice, in order. */
   private def categoriesOfNotice(rows: Seq[Vector[String]]): Seq[String] =
     def col(f: Vector[String], i: Int): String = f.lift(i).getOrElse("")
-    val anyLotNamesCryostat = rows.exists(f => namesCryostat(lotText(f)))
+    val anyLotNamesCryostat = rows.exists { f =>
+      namesCryostat(lotText(f)) || cryogenicSystem.in(col(f, AwardTitleCol))
+    }
     rows.map { f =>
-      val text =
-        if rows.sizeIs == 1 then
-          lotText(f) + " " + col(f, TitleCol) + " " + col(f, ShortDescriptionCol) + " " +
-            col(f, JustificationCol)
-        else if !anyLotNamesCryostat && namesCryostat(col(f, TitleCol)) then
-          lotText(f) + " " + col(f, TitleCol)
-        else lotText(f)
-      categoryOf(f, text)
+      val lotTitle = col(f, AwardTitleCol)
+      val noticeTitle = col(f, TitleCol)
+      if rows.sizeIs == 1 then
+        categoryOf(
+          f,
+          lotText(f) + " " + noticeTitle + " " + col(f, ShortDescriptionCol) + " " + col(f, JustificationCol),
+          lotTitle + " " + noticeTitle
+        )
+      else if !anyLotNamesCryostat && titleNamesCryostat(noticeTitle) then
+        categoryOf(f, lotText(f) + " " + noticeTitle, lotTitle + " " + noticeTitle)
+      else categoryOf(f, lotText(f), lotTitle)
     }
 
   /** `lines` are complete data rows (no header). Returns them, in order, with the category

@@ -1,4 +1,4 @@
-# Vendor names for TedAwards.csv.
+# Vendor names for TedAwards.csv and UsAwards.csv.
 #
 # A winner whose name contains the text of "winner_contains" is reported under "vendor".
 # Upper/lower case, spaces and punctuation are ignored, and the first line that applies wins.
@@ -16,7 +16,7 @@ Leiden Cryogenics,leiden cryogenics
 Qinu,qinu
 Qinu,quinu
 kiutra,kiutra
-Maybell Quantum,maybell
+Maybell Quantum,maybell quantum
 Cryoconcept,cryoconcept
 Entropy,entropy gmbh
 Zero Point Cryogenics,zero point cryo
@@ -27,8 +27,10 @@ Pasqal,pasqal
 My Cryo Firm,my cryo firm
 Cryogenic Ltd,cryogenic limited
 Cryogenic Ltd,cryogenic ltd
+Cryogenic Ltd,cryogenic u.s.
 CryoVac,cryovac
 ColdEdge,coldedge
+Space Technology and Advanced Research Systems,space technology and advanced research
 Advanced Research Systems,advanced research systems
 GVL Cryoengineering,gvl cryo
 Cryomech,cryomech
@@ -45,3 +47,17 @@ Mirion (Canberra),canberra
 OptiXs,optixs
 OptiXs,oprixs
 Spectro-Lab,spectro-lab
+Lake Shore Cryotronics,lake shore cryo
+Lake Shore Cryotronics,lakeshore cryo
+Janis Research,janis
+Janis Research,american ult cryogenics
+Montana Instruments,montana instruments
+High Precision Devices,high precision devices
+Four Nine Design,four nine design
+Space Cryomagnetics,space cryomagnetics
+Cryomagnetics,cryomagnetics
+American Magnetics,american magnetics
+Cryo Industries of America,cryo industries
+Sumitomo Cryogenics,sumitomo (shi) cryo
+Sumitomo Cryogenics,sumitomo cryo
+Quantum Opus,quantum opus

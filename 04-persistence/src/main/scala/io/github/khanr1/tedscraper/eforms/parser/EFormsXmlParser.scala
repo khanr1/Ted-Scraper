@@ -141,6 +141,11 @@ object EFormsXmlParser:
 
   // ── ND-ContractingParty / ND-Buyer → BuyerRef ────────────────────────────────
 
+  private def isServiceProviderOnly(cp: Node): Boolean =
+    val party = child(NodeSeq.fromSeq(Seq(cp)), CAC, "Party")
+    child(child(party, CAC, "PartyIdentification"), CBC, "ID").isEmpty &&
+      child(party, CAC, "ServiceProviderParty").nonEmpty
+
   private def parseBuyer(cp: Node): Either[ParseError, BuyerRef] =
     val party    = child(NodeSeq.fromSeq(Seq(cp)), CAC, "Party")
     val idNode   = child(child(party, CAC, "PartyIdentification"), CBC, "ID")
@@ -495,8 +500,12 @@ object EFormsXmlParser:
   private def parseNotice(root: Elem): Either[ParseError, Notice] =
     val ext      = eformsExt(root)
 
-    // ND-ContractingParty (all buyers at root level)
-    val buyersE  = elmts(NodeSeq.fromSeq(Seq(root)), CAC, "ContractingParty").map(parseBuyer)
+    // ND-ContractingParty (all buyers at root level). Some notices add a ContractingParty that
+    // only names a service provider (the TED eSender, ND-ServiceProvider) and no buyer: it is not
+    // a buyer and is skipped. One with neither is still an error (parseBuyer).
+    val buyersE  = elmts(NodeSeq.fromSeq(Seq(root)), CAC, "ContractingParty")
+                     .filterNot(isServiceProviderOnly)
+                     .map(parseBuyer)
 
     // ND-Organization (inside efac:Organizations)
     val orgsE    = child(ext, EFAC, "Organizations")

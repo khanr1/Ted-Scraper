@@ -39,6 +39,7 @@ object MarketCategorySuite extends FunSuite:
       "Criostato a diluizione",
       "Refrigerador de dilución 3He-4He",
       "Réfrigérateur à dilution",
+      "Criòstat de dilució per a mesures de transport",
       "100mKelvin Refrigerator",
       "SubKelvin fridge"
     )
@@ -57,16 +58,54 @@ object MarketCategorySuite extends FunSuite:
       row("2-2024", title = "Kriostat", buyer = "Szpital Uniwersytecki w Krakowie"),
       row("3-2024", title = "Kryostat mit Mikrotom"),
       row("4-2024", title = "Kryostat", cpv = "33100000"),
-      row("5-2024", title = "Kriostats")
+      row("5-2024", title = "Kriostats"),
+      row("6-2024", title = "Criòstat per al servei d'anatomia patològica")
     )
     expect(out == List(
-      "research_cryostat", "medical_cryostat", "medical_cryostat", "medical_cryostat", "cryostat_unclear"
+      "research_cryostat", "medical_cryostat", "medical_cryostat", "medical_cryostat", "cryostat_unclear",
+      "medical_cryostat"
     ))
+  }
+
+  test("cryogenic systems described without the word cryostat") {
+    val out = categories(
+      row("1-2024", title = "Fornitura di un sistema criogenico a ciclo chiuso con magnete superconduttore"),
+      row("2-2024", title = "PPMS DynaCool 9 Tesla", winner = "Quantum Design GmbH"),
+      row("3-2024", title = "Tres sistemas de crioenfriamiento por tubo de pulsos"),
+      row("4-2024", title = "Plataforma sub-K de Medidas Físicas Cryofree"),
+      row("5-2024", title = "Cryogen-free 3T MRI scanner"),
+      row("6-2024", title = "GC-MS system", description = "with a cryogen-free modulator"),
+      row("7-2024", title = "12 T cryomagnetic system for nuclear magnetic resonance"),
+      // A medical CPV code does not make a research maker's system a medical one.
+      row("8-2024", title = "Système cryomagnétique 12 T", cpv = "33158100", winner = "ICEoxford Limited")
+    )
+    expect(out == List(
+      "research_cryostat", "research_cryostat", "research_cryostat", "dilution", "medical_cryostat",
+      "other", "research_cryostat", "research_cryostat"
+    ))
+  }
+
+  test("histology cryostats named by their model, and a thermometer that only resolves millikelvins") {
+    val out = categories(
+      row("1-2024", title = "CM1860UV cryostat bundle"),
+      row("2-2024", title = "Cryostat CryoStar NX50 with vacutome"),
+      row("3-2024", title = "MKT 50 Millikelvin-Thermometer")
+    )
+    expect(out == List("medical_cryostat", "medical_cryostat", "other"))
+  }
+
+  test("a cryostat with nothing else said: research when a research-cryostat maker wins it") {
+    val out = categories(
+      row("1-2024", title = "Kryostat", winner = "Bluefors Oy"),
+      row("2-2024", title = "Kryostat", winner = "Maybell Enterprises"),
+      row("3-2024", title = "Kryostat")
+    )
+    expect(out == List("research_cryostat", "cryostat_unclear", "cryostat_unclear"))
   }
 
   test("with no cryostat named, the winner decides between the two vendor categories") {
     val out = categories(
-      row("1-2024", title = "Cryogenic probe station", winner = "Bluefors Oy"),
+      row("1-2024", title = "Measurement platform for the quantum lab", winner = "Bluefors Oy"),
       row("2-2024", title = "ICP plasma etcher", winner = "Oxford Instruments GmbH"),
       row("3-2024", title = "ICP plasma etcher", winner = "Some Company Ltd")
     )
